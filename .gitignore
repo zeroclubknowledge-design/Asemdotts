@@ -1,2 +1,4 @@
-# Videos are hosted separately, not in this repo
+# Only the two web videos the page plays are kept; any other video stays out of the repo
 *.mp4
+!media/asemdotts-intro.mp4
+!media/dottscript-explained.mp4
