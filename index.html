@@ -318,6 +318,8 @@ h1{transition:font-size .9s var(--ease)}
 @media (max-width:560px){
   .gift{gap:12px;padding:10px}
   .giftwrap.counting .gift{padding-right:96px}
+  .wm{position:relative;left:auto;right:auto;bottom:auto;z-index:0;width:calc(100% + 40px);height:auto;margin:2px -20px 0;padding-bottom:64px;overflow:visible} /* room for the pause button below the word */
+  .wm svg{position:static;display:block;width:100%;transform:none}
   .field input{font-size:16px} /* 16px: iPhone won't zoom in when the field is tapped */
   .row{flex-direction:column}
   .row .btn,.cta{width:100%}
@@ -821,16 +823,20 @@ function drawFX(dt,now){
 
 /* ---------- Wordmark liquid ---------- */
 const wave=$('#wave'),wave2=$('#wave2'),wm=$('#wm')
+// Phones: frame the whole word (edge to edge, no cropping) instead of letting it bleed off the sides.
+const wmPhone=matchMedia('(max-width:560px)')
+const fitWordmark=()=>wm.setAttribute('viewBox',wmPhone.matches?'-96 34 1792 316':'0 0 1600 360')
+fitWordmark();wmPhone.addEventListener('change',fitWordmark)
 function drawWave(){
   const f=state.f
   if(f<=.001){wave.setAttribute('d','');wave2.setAttribute('d','');return}
   const top=338-f*292,ph=state.clock*1.6,amp=7+5*(1-f)
-  let a='M0 360 L0 '+top,b=a
-  for(let x=0;x<=1600;x+=40){
+  let a='M-120 360 L-120 '+top,b=a
+  for(let x=-120;x<=1720;x+=40){ // wider than the viewBox: on phones the whole word is shown
     a+=' L'+x+' '+(top+Math.sin(x*.011+ph)*amp+Math.sin(x*.027-ph*1.3)*amp*.45).toFixed(1)
     b+=' L'+x+' '+(top+6+Math.sin(x*.013-ph*1.1+1)*amp*.8).toFixed(1)
   }
-  wave.setAttribute('d',a+' L1600 360 Z');wave2.setAttribute('d',b+' L1600 '+(top+30)+' L0 '+(top+30)+' Z')
+  wave.setAttribute('d',a+' L1720 360 Z');wave2.setAttribute('d',b+' L1720 '+(top+30)+' L-120 '+(top+30)+' Z')
 }
 
 /* ---------- Main loop ---------- */
