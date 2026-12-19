@@ -113,7 +113,7 @@ h1 .wd{display:inline-block;white-space:nowrap}
 @keyframes letter{from{opacity:0;transform:translateY(.42em) scale(.96);filter:blur(12px)}to{opacity:1}}
 
 /* ---------- Glass card ---------- */
-.card{position:relative;z-index:1;width:min(100%,560px);margin-top:calc(clamp(48px,10vw,128px) * -.2);padding:34px clamp(20px,5vw,40px) 26px;
+.card{position:relative;z-index:1;width:min(100%,560px);margin-top:clamp(14px,2.6vh,26px);padding:34px clamp(20px,5vw,40px) 26px;
   border-radius:28px;border:1px solid rgba(255,255,255,.12);overflow:hidden;opacity:0;
   background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.018));
   backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
@@ -244,9 +244,16 @@ h1{transition:font-size .9s var(--ease)}
 .go .foot{animation:rise .8s var(--ease) 1.7s both}
 .foot>*{text-shadow:0 1px 14px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.8)}
 .foot .sep{width:3px;height:3px;border-radius:50%;background:currentColor}
-.foot .linkbtn{display:inline;margin:0;min-height:32px;padding:0 4px;font-size:inherit;color:var(--mute);text-decoration-color:rgba(201,180,255,.5)}
-.joined .foot{color:var(--ink);margin-bottom:14px;padding-top:18px;padding-bottom:4px}
-.joined .foot::before{content:'';position:absolute;inset:12px -18px -6px;z-index:-1;border-radius:99px;background:rgba(8,6,14,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08)}
+.foot-actions{display:flex;flex-wrap:nowrap;justify-content:center;gap:8px;margin-left:4px}
+/* Footer actions: two buttons on one line, softly rounded, no underline */
+.fbtn{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:10px;white-space:nowrap;cursor:pointer;text-decoration:none;
+  font:500 12.5px/1 var(--body);color:var(--ink);border:1px solid rgba(255,255,255,.16);background:rgba(16,14,22,.55);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-shadow:none;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.fbtn:hover{transform:translateY(-2px);background:rgba(91,46,240,.28);border-color:rgba(201,180,255,.45)}
+.fbtn:active{transform:scale(.97)}
+.fbtn svg{flex:none;width:13px;height:13px;color:var(--lilac)}
+.joined .foot{color:var(--ink);margin-bottom:10px;padding-top:18px;padding-bottom:4px}
+.joined .foot::before{content:'';position:absolute;inset:12px -18px -6px;z-index:-1;border-radius:18px;background:rgba(8,6,14,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08)}
 
 /* The giant wordmark: an outline that draws in, then fills with brand liquid once you join. */
 .wm{position:absolute;left:0;right:0;bottom:0;z-index:-1;height:min(23vw,310px);overflow:hidden;pointer-events:none}
@@ -315,7 +322,16 @@ h1{transition:font-size .9s var(--ease)}
 #scc[aria-pressed="false"]{opacity:.6}
 .surprise .ibar{z-index:2}
 
+/* Short desktop/laptop screens: keep the whole page on one screen */
+@media (min-width:561px) and (max-height:820px){
+  html:not(.joined) .page{padding-top:clamp(18px,3vh,30px)}
+  html:not(.joined) .mark{width:clamp(56px,6vw,68px)}
+  html:not(.joined) .foot{padding:22px 0 12px}
+}
 @media (max-width:560px){
+  .fbtn{padding:0 12px;gap:6px}
+  .foot{flex-direction:column;gap:4px}.foot .sep{display:none}
+  .foot-actions{margin:8px 0 0}
   .gift{gap:12px;padding:10px}
   .giftwrap.counting .gift{padding-right:96px}
   .wm{position:relative;left:auto;right:auto;bottom:auto;z-index:0;width:calc(100% + 40px);height:auto;margin:2px -20px 0;padding-bottom:64px;overflow:visible} /* room for the pause button below the word */
@@ -330,6 +346,7 @@ h1{transition:font-size .9s var(--ease)}
   .card{border-radius:24px}
   .intro-ui{left:16px;right:16px;justify-content:center}
 }
+@media (max-width:380px){.fbtn{padding:0 10px;gap:5px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .pause{display:none}
@@ -390,7 +407,7 @@ h1{transition:font-size .9s var(--ease)}
 
   <nav class="social" id="social" aria-label="Asemdotts elsewhere" hidden></nav>
 
-  <footer class="foot"><span>© 2026 Asemdotts</span><span class="sep" aria-hidden="true"></span><span>We only email you about early access.</span><span class="sep" aria-hidden="true"></span><button class="linkbtn" id="replay" type="button">Watch the intro</button><span class="sep" aria-hidden="true"></span><a class="linkbtn" href="playground.html">DottScript Playground</a></footer>
+  <footer class="foot"><span>© 2026 Asemdotts</span><span class="sep" aria-hidden="true"></span><span>We only email you about early access.</span><span class="foot-actions"><button class="fbtn" id="replay" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Watch the intro</button><a class="fbtn" href="playground.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>DottScript Playground</a></span></footer>
 
   <div class="wm" aria-hidden="true">
     <svg viewBox="0 0 1600 360" id="wm">
