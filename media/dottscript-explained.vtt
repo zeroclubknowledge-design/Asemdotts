@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:00.700 --> 00:00:03.233
+Your best prompt works. Until it doesn’t.
+
+2
+00:00:04.400 --> 00:00:05.699
+There’s a sturdier way.
+
+3
+00:00:06.245 --> 00:00:07.145
+Meet
+
+4
+00:00:07.168 --> 00:00:08.071
+DottScript.
+
+5
+00:00:08.091 --> 00:00:10.209
+The language behind every Dott.
+
+6
+00:00:10.860 --> 00:00:13.825
+One small file that says what an AI app can do,
+
+7
+00:00:14.553 --> 00:00:17.072
+what it needs, and how far it’s allowed to go.
+
+8
+00:00:18.245 --> 00:00:20.202
+Not a wish. A contract.
+
+9
+00:00:21.937 --> 00:00:23.015
+Here’s how it works.
+
+10
+00:00:23.783 --> 00:00:25.761
+Give your Dott a name and a version.
+
+11
+00:00:27.476 --> 00:00:32.271
+Each capability is one job: what it requires, and what it returns.
+
+12
+00:00:33.014 --> 00:00:39.930
+The workflow sets the order: two jobs in parallel, then a strategy step, only when you ask for detail.
+
+13
+00:00:40.399 --> 00:00:44.280
+A model block names the traits a step needs. Not a vendor.
+
+14
+00:00:45.937 --> 00:00:49.044
+And resources cap how much it can do at once.
+
+15
+00:00:51.476 --> 00:00:54.096
+Press Run, and nothing is improvised.
+
+16
+00:00:55.168 --> 00:01:00.353
+DottScript compiles to a plan, checks every step, and signs the package.
+
+17
+00:01:00.706 --> 00:01:04.927
+The engine enforces your limits, and writes every run to history.
+
+18
+00:01:06.245 --> 00:01:07.356
+Three ways to run it.
+
+19
+00:01:08.091 --> 00:01:12.086
+In Studio: write it, switch on Detailed, and press Run.
+
+20
+00:01:13.630 --> 00:01:18.377
+In your terminal: compile, pack, install, grant, and run.
+
+21
+00:01:19.168 --> 00:01:24.686
+Or from Claude Code and other coding tools, through the Asemdotts MCP server.
+
+22
+00:01:24.706 --> 00:01:25.968
+So why not just a prompt?
+
+23
+00:01:27.476 --> 00:01:31.223
+A prompt is a request. It can drift and skip steps.
+
+24
+00:01:32.091 --> 00:01:37.264
+A Skill adds instructions. Better, but the model still decides what to follow.
+
+25
+00:01:37.630 --> 00:01:40.263
+A Dott is a contract the engine enforces.
+
+26
+00:01:41.322 --> 00:01:45.744
+Same steps. Same order. Only what you allow. Every single run.
+
+27
+00:01:46.860 --> 00:01:47.760
+Predictable.
+
+28
+00:01:48.706 --> 00:01:49.606
+Permissioned.
+
+29
+00:01:50.553 --> 00:01:51.453
+Portable.
+
+30
+00:01:52.399 --> 00:01:53.299
+Provable.
+
+31
+00:01:54.245 --> 00:01:55.150
+DottScript.
+
+32
+00:01:55.730 --> 00:01:58.146
+Write it once. Trust every run.
+
+33
+00:01:58.399 --> 00:01:59.552
+Connect the Dotts.
