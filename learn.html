@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asemdotts · Learn DottScript</title>
+<meta name="description" content="How to build a Dott and write DottScript: the parts of a Dott, workflows, models, limits, running it, and fixes for every error. With a live checker.">
+<meta name="theme-color" content="#060606">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b2ef0'/%3E%3Cstop offset='.55' stop-color='%23a77bff'/%3E%3Cstop offset='1' stop-color='%23ff9ad5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='19' cy='21' r='11.5' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Ccircle cx='32' cy='8' r='4.6' fill='%23c9b4ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Hero */
+.hero{position:relative;overflow:hidden;overflow:clip;width:min(100% - 40px,1180px);margin:0 auto;padding:56px 0 34px}
+.hero h1{margin-top:14px;font:600 clamp(38px,6vw,72px)/.98 var(--head);letter-spacing:-.05em;max-width:14ch}
+.hero h1 em{font-style:normal;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:16px;max-width:58ch;color:var(--mute);font-size:16px}
+.search{position:relative;max-width:520px;margin-top:26px}
+.search input{width:100%;height:52px;padding:0 20px 0 48px;border-radius:99px;border:1px solid var(--line2);background:rgba(0,0,0,.4);outline:none;font-size:15px;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:rgba(167,123,255,.75);box-shadow:0 0 0 4px rgba(91,46,240,.22)}
+.search svg{position:absolute;left:18px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--faint)}
+.search kbd{position:absolute;right:16px;top:50%;translate:0 -50%;padding:3px 8px;border-radius:6px;border:1px solid var(--line2);font:500 11px var(--body);color:var(--faint)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quick a{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;text-decoration:none;color:var(--mute);transition:all .2s}
+.quick a:hover{color:var(--ink);border-color:rgba(201,180,255,.45);background:rgba(167,123,255,.1)}
+/* floating dots behind the hero */
+.hero canvas{position:absolute;right:0;top:0;width:min(46vw,560px);height:100%;pointer-events:none;opacity:.9;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+
+/* Layout */
+.wrap{width:min(100% - 40px,1180px);margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;align-items:start}
+.toc{position:sticky;top:86px;max-height:calc(100svh - 100px);overflow:auto;padding-bottom:20px;scrollbar-width:none}
+.toc p{font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:20px 0 10px 12px}
+.toc p:first-child{margin-top:0}
+.toc a{position:relative;display:block;padding:7px 12px;border-radius:10px;font-size:13.5px;text-decoration:none;color:var(--mute);transition:color .2s,background .2s}
+.toc a:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.toc a.on{color:var(--ink);background:rgba(167,123,255,.12)}
+.toc a.on::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--brand)}
+.toc a[hidden]{display:none}
+.nores{display:none;padding:20px;color:var(--mute)}
+.nores.on{display:block}
+
+/* Articles */
+article{padding:0 0 64px;scroll-margin-top:84px}
+article[hidden]{display:none}
+article h2{font:600 clamp(26px,3vw,34px)/1.1 var(--head);letter-spacing:-.03em;margin-top:8px}
+article h3{font:600 18px/1.3 var(--head);letter-spacing:-.01em;margin:28px 0 8px}
+article>p,article li{color:var(--mute);max-width:70ch}
+article>p{margin-top:12px}
+article ul,article ol{margin-top:10px;padding-left:20px}
+article li{margin-top:6px}
+article li::marker{color:var(--violet)}
+article b,article strong{color:var(--ink);font-weight:600}
+code{font:500 .88em var(--mono);padding:2px 6px;border-radius:6px;background:rgba(167,123,255,.12);color:#e6dcff}
+.num-eyebrow{font:600 12px/1 var(--head);letter-spacing:.1em;color:var(--violet)}
+
+pre.code{position:relative;margin-top:16px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:#09070f;overflow:auto;font:500 13.5px/1.7 var(--mono);color:#d8d2e6;tab-size:2}
+pre.code .ln{display:block;padding:0 10px;margin:0 -10px;border-radius:6px;transition:background .25s}
+pre.code .ln.hl{background:rgba(167,123,255,.16)}
+.copy{position:absolute;top:10px;right:10px;height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font:500 12px var(--body);cursor:pointer;color:var(--mute)}
+.copy:hover{color:var(--ink)}
+.k{color:#c9b4ff}.s{color:#ffb8de}.c{color:#6f6886;font-style:italic}.n{color:#7dffb0}.t{color:#9fd8ff}
+
+/* Anatomy: callouts light up their lines */
+.anat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
+.anat pre.code{margin:0}
+.calls{display:grid;gap:10px}
+.call{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025);cursor:default;transition:border-color .25s,background .25s,transform .25s var(--ease)}
+.call:hover,.call:focus,.call.on{border-color:rgba(201,180,255,.45);background:rgba(167,123,255,.08);transform:translateX(4px)}
+.call b{display:flex;align-items:center;gap:10px;font:600 14.5px var(--head)}
+.call b i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--brand);font:700 11px var(--body);font-style:normal;color:#fff}
+.call p{margin-top:5px;font-size:13.5px;color:var(--mute)}
+
+/* Tables */
+.tbl{margin-top:16px;width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13.5px}
+.tbl th,.tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);background:rgba(255,255,255,.03)}
+.tbl td{color:var(--mute)}
+.tbl-wrap{overflow:auto}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good)}
+.dot.no{background:rgba(255,255,255,.12);box-shadow:none}
+
+/* Callout */
+.note{margin-top:18px;padding:14px 18px;border-radius:14px;border:1px solid rgba(201,180,255,.25);background:linear-gradient(120deg,rgba(91,46,240,.16),rgba(255,154,213,.06));font-size:14px;color:var(--mute);max-width:70ch}
+.note b{color:var(--lilac)}
+
+/* Steps */
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:18px}
+.step{position:relative;padding:16px 18px 16px 62px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:16px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(201,180,255,.4);font:600 13px var(--head);color:var(--lilac)}
+.step b{font:600 15px var(--head)}
+.step p{margin-top:4px;font-size:14px;color:var(--mute)}
+
+/* Workflow diagram (used in the article and the playground) */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:18px;padding:18px;border-radius:16px;border:1px solid var(--line);background:#09070f;overflow:auto}
+.stage{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:170px;padding:12px;border-radius:14px;border:1px dashed transparent}
+.stage.opt{border-color:rgba(255,211,110,.4)}
+.stage .lbl{font:600 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.stage.opt .lbl{color:#ffd36e}
+.node{padding:10px 12px;border-radius:12px;border:1px solid rgba(201,180,255,.3);background:linear-gradient(180deg,rgba(91,46,240,.24),rgba(91,46,240,.08));font:600 13px var(--head);opacity:0;transform:scale(.85);animation:nodeIn .6s var(--spring) forwards;animation-delay:calc(var(--i) * 110ms)}
+.node small{display:block;margin-top:3px;font:500 11px var(--body);color:var(--mute)}
+.node small b{color:#9fd8ff;font-weight:500}
+@keyframes nodeIn{to{opacity:1;transform:none}}
+.arrow{flex:none;align-self:center;width:44px;height:2px;margin:0 4px;background:linear-gradient(90deg,rgba(167,123,255,.2),rgba(167,123,255,.8));position:relative;overflow:hidden}
+.arrow::after{content:'';position:absolute;top:-1px;left:-30%;width:30%;height:4px;background:linear-gradient(90deg,transparent,#ffe1f3,transparent);animation:flowDot 1.8s linear infinite}
+@keyframes flowDot{to{left:100%}}
+
+/* Playground */
+.play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.ed{position:relative;border-radius:16px;border:1px solid var(--line);background:#09070f;overflow:hidden}
+.ed-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--faint)}
+.ed-bar select{min-width:0;max-width:150px}
+.ed-bar select,.ed-bar button{height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font:500 12px var(--body);color:var(--ink);cursor:pointer}
+.ed-bar .sp{flex:1}
+.ed-body{position:relative;height:440px;overflow:auto}
+.ed-body pre,.ed-body textarea{margin:0;padding:16px 16px 16px 52px;font:500 13px/1.7 var(--mono);white-space:pre;tab-size:2;min-height:100%;border:0}
+.ed-body pre{position:absolute;inset:0;pointer-events:none;color:#d8d2e6;overflow:visible}
+.ed-body textarea{position:relative;display:block;width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:#fff;outline:none;overflow:hidden}
+.ed-body textarea::selection{background:rgba(167,123,255,.35);color:transparent}
+.gut{position:absolute;left:0;top:0;width:40px;padding:16px 0;text-align:right;font:500 13px/1.7 var(--mono);color:rgba(255,255,255,.2);pointer-events:none}
+.gut span{display:block;padding-right:8px}
+.gut span.bad{color:#ff8c8c;background:rgba(255,90,90,.12)}
+.out{display:grid;gap:14px;align-content:start}
+.status{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
+.status.ok{border-color:rgba(125,255,176,.35);background:rgba(125,255,176,.06)}
+.status.bad{border-color:rgba(255,120,120,.4);background:rgba(255,90,90,.07)}
+.status i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 13px var(--body);font-style:normal}
+.status.ok i{background:var(--good);color:#06210f}
+.status.bad i{background:#ff7d7d;color:#2a0606}
+.status b{font:600 14.5px var(--head)}
+.status p{margin-top:3px;font-size:13px;color:var(--mute)}
+.status code{font-size:12px}
+.out .flow{margin:0;min-height:120px;transition:opacity .3s,filter .3s}
+.stale{opacity:.3;filter:grayscale(1)}
+.out .stage{min-width:0;flex:1}
+.node{overflow-wrap:anywhere}
+.plan{font-size:13px}
+
+/* Builder */
+.build{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.bopt{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.bopt>span{display:block;font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.bopt input[type=text]{width:100%;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:rgba(0,0,0,.35);outline:none;font-size:14px}
+.bopt input[type=text]:focus{border-color:rgba(167,123,255,.7)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);font-size:12.5px;color:var(--mute);transition:all .2s}
+.seg input:checked+span{color:#fff;border-color:rgba(201,180,255,.6);background:rgba(91,46,240,.35)}
+.seg input:focus-visible+span{outline:2px solid var(--lilac);outline-offset:2px}
+.build .wide{grid-column:1/-1}
+.build-go{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+/* Errors accordion */
+.errs{margin-top:16px;display:grid;gap:8px}
+.errs details{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .2s}
+.errs details[open]{border-color:rgba(201,180,255,.35)}
+.errs summary{list-style:none;cursor:pointer;padding:13px 16px;font:500 13px var(--mono);color:#ffb3b3;display:flex;justify-content:space-between;gap:12px}
+.errs summary::-webkit-details-marker{display:none}
+.errs summary::after{content:'+';color:var(--faint);font:400 18px/1 var(--body);transition:transform .3s var(--ease)}
+.errs details[open] summary::after{transform:rotate(45deg)}
+.errs details>div{padding:0 16px 14px;font-size:14px;color:var(--mute)}
+
+.tabs{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.tabs button{height:36px;padding:0 16px;border-radius:99px;border:1px solid var(--line2);background:transparent;font-size:13px;color:var(--mute);cursor:pointer;transition:all .2s}
+.tabs button[aria-selected=true]{color:#fff;background:rgba(91,46,240,.35);border-color:rgba(201,180,255,.55)}
+.panel[hidden]{display:none}
+
+@media (max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}.toc{display:none}.anat,.play{grid-template-columns:1fr}.hero canvas{opacity:.4}}
+@media (max-width:560px){.ed-body pre,.ed-body textarea,.gut{font-size:16px}.bopt input[type=text],.search input{font-size:16px}.build{grid-template-columns:1fr}.hero{padding-top:36px}.ed-body{height:360px}.search kbd{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2ef0"/><stop offset=".55" stop-color="#a77bff"/><stop offset="1" stop-color="#ff9ad5"/></linearGradient></defs><circle cx="19" cy="21" r="11.5" fill="none" stroke="url(#lg)" stroke-width="7"/><circle cx="32" cy="8" r="4.6" fill="#c9b4ff"/></svg><span>Asemdotts</span></a>
+  <nav aria-label="Site"><a href="./">Waitlist</a><a href="invites.html">Invites</a><a href="learn.html" aria-current="page">Learn</a><a href="playground.html">Playground</a></nav>
+</header>
+
+<section class="hero">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <span class="eyebrow reveal">Knowledge base · DottScript 0.5</span>
+  <h1 class="reveal" style="--d:1">Build a Dott in <em>minutes</em>.</h1>
+  <p class="reveal" style="--d:2">A Dott is an AI workflow written down as a contract: which steps run, in what order, on which kind of model, within which limits. Here is everything you need to write one, check it, and run it.</p>
+  <div class="search reveal" style="--d:3">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <label class="sr" for="q">Search the knowledge base</label>
+    <input id="q" type="search" placeholder="Search: parallel, models, errors…" autocomplete="off"><kbd>/</kbd>
+  </div>
+  <div class="quick reveal" style="--d:4"><a href="playground.html" style="color:#fff;border-color:rgba(201,180,255,.55);background:rgba(91,46,240,.3)">Practise in the Playground →</a><a href="#first">Your first Dott</a><a href="#playground">Try the live checker</a><a href="#builder">Build one in clicks</a><a href="#errors">Fix an error</a></div>
+</section>
+
+<div class="wrap">
+  <nav class="toc" id="toc" aria-label="Contents">
+    <p>Start here</p>
+    <a href="#what">What is a Dott?</a>
+    <a href="#first">Your first Dott</a>
+    <a href="#anatomy">Anatomy of a Dott</a>
+    <p>Writing DottScript</p>
+    <a href="#capabilities">Capabilities</a>
+    <a href="#workflow">Workflows and stages</a>
+    <a href="#models">Choosing models</a>
+    <a href="#limits">Memory and limits</a>
+    <p>Hands on</p>
+    <a href="#builder">Build one in clicks</a>
+    <a href="#playground">Live checker</a>
+    <a href="#run">Run your Dott</a>
+    <p>Reference</p>
+    <a href="#errors">Errors and fixes</a>
+    <a href="#cheatsheet">Cheat sheet</a>
+    <a href="#vs">Dotts vs prompts and Skills</a>
+  </nav>
+
+  <main id="kb">
+    <p class="nores" id="nores">Nothing matches that. Try “parallel”, “model” or “error”.</p>
+
+    <article id="what" data-k="intro contract dott what is basics">
+      <span class="num-eyebrow">01</span>
+      <h2>What is a Dott?</h2>
+      <p>A prompt asks a model to do something and hopes it goes well. A <b>Dott</b> describes the job instead: the steps, the order they run in, what each step needs from a model, and how much it may do. You write it in <b>DottScript</b>, a small language made for exactly this.</p>
+      <p>Before anything runs, Asemdotts compiles the Dott, checks it, signs it and enforces it. So the same Dott does the same steps every time, on a model that fits, and every run is recorded.</p>
+      <div class="steps">
+        <div class="step"><b>Write it</b><p>A short <code>.dott</code> file. Usually 20 to 30 lines.</p></div>
+        <div class="step"><b>Check it</b><p>The compiler rejects anything unclear, with the exact line and column.</p></div>
+        <div class="step"><b>Run it</b><p>From Asemdotts Studio, the command line, or your coding agent over MCP.</p></div>
+      </div>
+    </article>
+
+    <article id="first" data-k="first start tutorial example quickstart research">
+      <span class="num-eyebrow">02</span>
+      <h2>Your first Dott</h2>
+      <p>This Dott prepares a research brief for a business idea. Market research and competitor analysis run side by side, then a strategy is written from both. Copy it, or open it in the <a href="#playground">live checker</a>.</p>
+      <pre class="code" data-src="research"></pre>
+      <h3>Write it in four moves</h3>
+      <div class="steps">
+        <div class="step"><b>Name it</b><p><code>dott BusinessResearch {</code>, then a <code>version</code> like <code>"0.1.0"</code> and a one-line <code>description</code>.</p></div>
+        <div class="step"><b>List what it can do</b><p>One <code>capability</code> block per step, each with what it <code>requires</code> and the <code>output</code> it returns.</p></div>
+        <div class="step"><b>Put the steps in order</b><p>A <code>workflow</code> whose <code>execute</code> block lists stages: <code>parallel { … }</code> for steps that run together, <code>then { … }</code> for one that waits.</p></div>
+        <div class="step"><b>Set its limits</b><p>A <code>resources</code> block with <code>max_parallel_tasks</code> from 1 to 4.</p></div>
+      </div>
+    </article>
+
+    <article id="anatomy" data-k="anatomy structure parts order fields header">
+      <span class="num-eyebrow">03</span>
+      <h2>Anatomy of a Dott</h2>
+      <p>Every Dott has the same parts, always in this order. Point at a part to see its lines.</p>
+      <div class="anat">
+        <pre class="code" id="anatCode" data-src="adaptive"></pre>
+        <div class="calls">
+          <div class="call" tabindex="0" data-lines="1-3"><b><i>1</i>Header</b><p>The name, a <code>version</code> with three numbers (<code>0.3.0</code>, no leading zeros) and a <code>description</code> that isn’t empty.</p></div>
+          <div class="call" tabindex="0" data-lines="4-15"><b><i>2</i>Capabilities</b><p>The steps this Dott can take. Each says what it requires and what it returns.</p></div>
+          <div class="call" tabindex="0" data-lines="16-22"><b><i>3</i>Workflow</b><p>The input it takes and the stages, in the order they run. <code>if detailed</code> makes a stage optional.</p></div>
+          <div class="call" tabindex="0" data-lines="23"><b><i>4</i>Memory (optional)</b><p>Lets a run, when asked to, add one to your personal run counter.</p></div>
+          <div class="call" tabindex="0" data-lines="24"><b><i>5</i>Resources</b><p>How many steps may run at the same time.</p></div>
+        </div>
+      </div>
+      <div class="note"><b>Order matters.</b> Fields must appear exactly in this order: header, capabilities, workflow, memory, resources. Comments start with <code>//</code> and can go anywhere.</div>
+    </article>
+
+    <article id="capabilities" data-k="capability capabilities requires output contract market_research competitor_analysis business_strategy local_catalog">
+      <span class="num-eyebrow">04</span>
+      <h2>Capabilities</h2>
+      <p>A capability is one step, with a fixed contract: what it needs before it can run, and the type of result it gives back. In this version, three capabilities are available, and each must be declared exactly as below.</p>
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th>Capability</th><th>requires</th><th>output</th></tr>
+        <tr><td><code>market_research</code></td><td><code>[local_catalog]</code></td><td><code>MarketReport</code></td></tr>
+        <tr><td><code>competitor_analysis</code></td><td><code>[local_catalog]</code></td><td><code>CompetitorReport</code></td></tr>
+        <tr><td><code>business_strategy</code></td><td><code>[market_research, competitor_analysis]</code></td><td><code>StrategyDocument</code></td></tr>
+      </table></div>
+      <pre class="code" data-raw>capability market_research {
+  requires: [local_catalog]
+  output: MarketReport
+}</pre>
+      <p><code>local_catalog</code> is the data source a workspace grants. A capability that requires another capability can only run after it, which the compiler checks for you. The order inside <code>requires: [ … ]</code> doesn’t matter.</p>
+    </article>
+
+    <article id="workflow" data-k="workflow stages execute parallel then if detailed optional order dependency BusinessBrief input">
+      <span class="num-eyebrow">05</span>
+      <h2>Workflows and stages</h2>
+      <p>The <code>workflow</code> takes a <code>BusinessBrief</code> (your idea, as text) and runs the stages in its <code>execute</code> block from top to bottom. Each stage waits for the one before it.</p>
+      <div class="flow" aria-label="Stages: market research and competitor analysis in parallel, then business strategy only when Detailed is on">
+        <div class="stage"><span class="lbl">Stage 1 · parallel</span><div class="node" style="--i:0">market_research</div><div class="node" style="--i:1">competitor_analysis</div></div>
+        <div class="arrow"></div>
+        <div class="stage opt"><span class="lbl">Stage 2 · if detailed</span><div class="node" style="--i:2">business_strategy</div></div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th>Write</th><th>Means</th></tr>
+        <tr><td><code>parallel { a b }</code></td><td>Run these steps at the same time. Separate names with spaces.</td></tr>
+        <tr><td><code>then { c }</code></td><td>Run exactly one step on its own.</td></tr>
+        <tr><td><code>if detailed then { c }</code></td><td>Run this stage only when the run asks for Detailed. Works before <code>parallel</code> too.</td></tr>
+      </table></div>
+      <h3>The rules the compiler checks</h3>
+      <ul>
+        <li>Every capability you declared runs <b>exactly once</b>.</li>
+        <li>A step runs only after everything it requires, in an <b>earlier</b> stage.</li>
+        <li>At least one stage is <b>not</b> optional, and a step that always runs can’t depend on an optional one.</li>
+        <li>A <code>parallel</code> stage can’t hold more steps than <code>max_parallel_tasks</code>.</li>
+      </ul>
+    </article>
+
+    <article id="models" data-k="model models needs prefer fallback traits reasoning fast web_search long_context vision structured_output claude binding">
+      <span class="num-eyebrow">06</span>
+      <h2>Choosing models</h2>
+      <p>Instead of hard-wiring a model, a capability can say what it <b>needs</b>. Asemdotts then picks a model that has every need. Add an optional <code>model</code> block after <code>output</code>:</p>
+      <pre class="code" data-raw>capability market_research {
+  requires: [local_catalog]
+  output: MarketReport
+  model {
+    needs: [reasoning, web_search]
+    prefer: "claude-sonnet-5-5"
+    fallback: "claude-opus-5-5"
+  }
+}</pre>
+      <p><code>needs</code> takes one or more of these traits, each once: <code>reasoning</code>, <code>fast</code>, <code>web_search</code>, <code>long_context</code>, <code>vision</code>, <code>structured_output</code>. <code>prefer</code> and <code>fallback</code> are optional model ids and must differ.</p>
+      <h3>How a model gets picked</h3>
+      <div class="steps">
+        <div class="step"><b>Your own pick</b><p>If you chose a model for this step when running, and it fits, that one.</p></div>
+        <div class="step"><b>prefer, then fallback</b><p>The Dott’s preferred model, then its fallback, if connected and they have every need.</p></div>
+        <div class="step"><b>Workspace default</b><p>The default model of your workspace, if it fits.</p></div>
+        <div class="step"><b>Cheapest that fits</b><p>Otherwise the lowest-cost connected model with every need. If none fits, the plan tells you what to connect.</p></div>
+      </div>
+      <div class="tbl-wrap"><table class="tbl" id="modelTbl"></table></div>
+      <div class="note"><b>Good to know:</b> a step that needs <code>web_search</code> can be tried locally, but can’t run inside a workspace yet, since workspaces can only grant <code>local_catalog</code>.</div>
+    </article>
+
+    <article id="limits" data-k="memory limits resources max_parallel_tasks run_count user_workspace budget remember">
+      <span class="num-eyebrow">07</span>
+      <h2>Memory and limits</h2>
+      <h3>Resources (required)</h3>
+      <pre class="code" data-raw>resources { max_parallel_tasks: 2 }</pre>
+      <p>A whole number from 1 to 4: the most steps that may run at once. The workspace owner also sets a step budget when granting a Dott; a run stops if it would go over.</p>
+      <h3>Memory (optional)</h3>
+      <pre class="code" data-raw>memory { scope: user_workspace retain: run_count }</pre>
+      <p>This is the only memory form today. It keeps a run counter per person, per workspace, per Dott, and only for runs started with <i>remember</i>. No idea text or report content is stored, and it can be cleared at any time.</p>
+    </article>
+
+    <article id="builder" data-k="builder generate clicks no code create wizard">
+      <span class="num-eyebrow">08</span>
+      <h2>Build one in clicks</h2>
+      <p>Pick what your Dott should do. The DottScript writes itself, always valid, and opens in the live checker.</p>
+      <form class="build" id="build">
+        <label class="bopt"><span>Name</span><input type="text" id="bName" value="MyResearch" maxlength="40" pattern="[A-Za-z_]\w*"></label>
+        <label class="bopt"><span>Description</span><input type="text" id="bDesc" value="Research a business idea and plan next steps." maxlength="120"></label>
+        <div class="bopt wide"><span>Steps</span><div class="seg">
+          <label><input type="checkbox" name="cap" value="market_research" checked><span>Market research</span></label>
+          <label><input type="checkbox" name="cap" value="competitor_analysis" checked><span>Competitor analysis</span></label>
+          <label><input type="checkbox" name="cap" value="business_strategy" checked><span>Strategy (needs both)</span></label>
+        </div></div>
+        <div class="bopt"><span>Strategy runs</span><div class="seg">
+          <label><input type="radio" name="when" value="always" checked><span>Always</span></label>
+          <label><input type="radio" name="when" value="detailed"><span>Detailed only</span></label>
+        </div></div>
+        <div class="bopt"><span>Research steps run</span><div class="seg">
+          <label><input type="radio" name="par" value="2" checked><span>Side by side</span></label>
+          <label><input type="radio" name="par" value="1"><span>One at a time</span></label>
+        </div></div>
+        <div class="bopt"><span>Research needs</span><div class="seg" id="needsR"></div></div>
+        <div class="bopt"><span>Strategy needs</span><div class="seg" id="needsS"></div></div>
+        <div class="bopt wide"><span>Memory</span><div class="seg">
+          <label><input type="checkbox" id="bMem"><span>Keep a run counter when asked to remember</span></label>
+        </div></div>
+      </form>
+      <div class="build-go"><button class="btn" id="toPlay" type="button">Open in the live checker</button><button class="btn ghost" id="copyBuilt" type="button">Copy DottScript</button></div>
+    </article>
+
+    <article id="playground" data-k="playground checker live editor validate compile try test">
+      <span class="num-eyebrow">09</span>
+      <h2>Live checker</h2>
+      <p>Type or paste DottScript. It is checked as you type, with the same rules as the Asemdotts compiler, and shows the workflow and which model each step would get with Anthropic connected. Nothing leaves your browser.</p>
+      <div class="play">
+        <div class="ed">
+          <div class="ed-bar"><span>my.dott</span><span class="sp"></span>
+            <label class="sr" for="ex">Load an example</label>
+            <select id="ex"><option value="">Examples…</option><option value="research">Business research</option><option value="adaptive">Adaptive (Detailed + memory)</option><option value="models">With model needs</option><option value="broken">Broken, to practise fixing</option></select>
+            <button type="button" id="edCopy">Copy</button></div>
+          <div class="ed-body" id="edBody"><div class="gut" id="gut"></div><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="DottScript editor" aria-describedby="status"></textarea></div>
+        </div>
+        <div class="out">
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <div class="flow" id="pFlow"></div>
+          <div class="tbl-wrap"><table class="tbl plan" id="pPlan"></table></div>
+        </div>
+      </div>
+    </article>
+
+    <article id="run" data-k="run studio cli command line mcp claude code agent terminal install grant pack compile try plan">
+      <span class="num-eyebrow">10</span>
+      <h2>Run your Dott</h2>
+      <p>The same Dott runs three ways. Pick the one that fits how you work.</p>
+      <div class="tabs" role="tablist" aria-label="Ways to run a Dott">
+        <button role="tab" aria-selected="true" aria-controls="r1" id="t1">Studio</button>
+        <button role="tab" aria-selected="false" aria-controls="r2" id="t2" tabindex="-1">Command line</button>
+        <button role="tab" aria-selected="false" aria-controls="r3" id="t3" tabindex="-1">Coding agent (MCP)</button>
+      </div>
+      <div class="panel" role="tabpanel" id="r1" aria-labelledby="t1">
+        <div class="steps">
+          <div class="step"><b>Open Asemdotts Studio</b><p>Write or open a <code>.dott</code> file. Errors show as you type.</p></div>
+          <div class="step"><b>Shape the workflow</b><p>Drag stages, Split parallel tasks, Merge neighbours, or switch a stage between Always and Detailed only. The code updates with you.</p></div>
+          <div class="step"><b>Press Run</b><p>Toggle Detailed if you want optional stages, then run the simulation and watch each step complete.</p></div>
+        </div>
+      </div>
+      <div class="panel" role="tabpanel" id="r2" aria-labelledby="t2" hidden>
+        <p style="margin-top:14px;color:var(--mute)">Check, sign and install once. Then anyone in the workspace can run it.</p>
+        <pre class="code" data-raw><span class="c">// check it and see which model each step gets</span>
+node src/cli.ts compile my.dott
+node src/cli.ts models my.dott
+<span class="c">// try it locally</span>
+node src/cli.ts try my.dott "Coffee cart for office parks"
+<span class="c">// sign it, install it, allow up to 3 steps, run it</span>
+node src/cli.ts pack my.dott my.dottpkg
+$id = node src/cli.ts install personal my.dottpkg
+node src/cli.ts grant personal $id 3 local_catalog
+node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
+      </div>
+      <div class="panel" role="tabpanel" id="r3" aria-labelledby="t3" hidden>
+        <p style="margin-top:14px;color:var(--mute)">Add the Asemdotts server once. Then ask your agent things like “check my.dott” or “run it on this idea”.</p>
+        <pre class="code" data-raw>claude mcp add --scope user -e ASEMDOTS_ROOT=C:\path\to\project -e ASEMDOTS_PROVIDERS=anthropic asemdotts -- node C:\path\to\engine\src\mcp.ts</pre>
+        <div class="tbl-wrap"><table class="tbl">
+          <tr><th>Tool</th><th>What your agent can do</th></tr>
+          <tr><td><code>list_dotts</code></td><td>List the Dotts in your project and workspace.</td></tr>
+          <tr><td><code>check_dott</code></td><td>Compile a Dott and report errors as line:column.</td></tr>
+          <tr><td><code>plan_models</code></td><td>Show the model each step would run on, and its backups.</td></tr>
+          <tr><td><code>route_task</code></td><td>Rank connected models that have every trait a task needs.</td></tr>
+          <tr><td><code>run_dott</code></td><td>Run an installed Dott, or simulate a local file.</td></tr>
+        </table></div>
+        <div class="note"><b>Safe by design:</b> your agent can’t install Dotts or grant permissions. Those stay with the workspace owner.</div>
+      </div>
+    </article>
+
+    <article id="errors" data-k="errors error fix expected got invalid missing dependency parallel limit exceeded unconditional repeated version contract">
+      <span class="num-eyebrow">11</span>
+      <h2>Errors and fixes</h2>
+      <p>The compiler stops at the first problem and says what it expected. Here is what each message means.</p>
+      <div class="errs" id="errList"></div>
+    </article>
+
+    <article id="cheatsheet" data-k="cheat sheet grammar syntax reference summary">
+      <span class="num-eyebrow">12</span>
+      <h2>Cheat sheet</h2>
+      <pre class="code" data-raw><span class="k">dott</span> Name {
+  <span class="k">version</span>: <span class="s">"1.0.0"</span>
+  <span class="k">description</span>: <span class="s">"What it does, in one line."</span>
+  <span class="k">capability</span> step_name {              <span class="c">// one or more</span>
+    <span class="k">requires</span>: [a, b]
+    <span class="k">output</span>: <span class="t">ResultType</span>
+    <span class="k">model</span> {                            <span class="c">// optional</span>
+      <span class="k">needs</span>: [reasoning, fast]
+      <span class="k">prefer</span>: <span class="s">"model-id"</span>                <span class="c">// optional</span>
+      <span class="k">fallback</span>: <span class="s">"other-model-id"</span>        <span class="c">// optional</span>
+    }
+  }
+  <span class="k">workflow</span> name {
+    <span class="k">input</span>: <span class="t">BusinessBrief</span>
+    <span class="k">execute</span> {
+      <span class="k">parallel</span> { a b }                  <span class="c">// together</span>
+      <span class="k">then</span> { c }                        <span class="c">// one step</span>
+      <span class="k">if detailed then</span> { d }            <span class="c">// optional stage</span>
+    }
+  }
+  <span class="k">memory</span> { <span class="k">scope</span>: user_workspace <span class="k">retain</span>: run_count }   <span class="c">// optional</span>
+  <span class="k">resources</span> { <span class="k">max_parallel_tasks</span>: <span class="n">2</span> }                 <span class="c">// 1 to 4</span>
+}</pre>
+      <ul>
+        <li>Names: letters, digits and <code>_</code>, starting with a letter or <code>_</code>.</li>
+        <li>Strings use double quotes. Files can be up to 64 KB.</li>
+      </ul>
+    </article>
+
+    <article id="vs" data-k="prompt skills compare why difference versus vs">
+      <span class="num-eyebrow">13</span>
+      <h2>Dotts vs prompts and Skills</h2>
+      <div class="tbl-wrap"><table class="tbl">
+        <tr><th></th><th>Prompt</th><th>Skill</th><th>Dott</th></tr>
+        <tr><td>Steps and order</td><td>Hoped for</td><td>Described in text</td><td><span class="dot"></span> Enforced</td></tr>
+        <tr><td>Checked before it runs</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Compiled with line:column errors</td></tr>
+        <tr><td>Model choice</td><td>Whatever you’re using</td><td>Whatever you’re using</td><td><span class="dot"></span> By needs, with fallbacks</td></tr>
+        <tr><td>Limits</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Parallel limit and step budget</td></tr>
+        <tr><td>Signed, with run history</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Every run recorded</td></tr>
+      </table></div>
+      <div class="note"><b>Short version:</b> prompts and Skills tell a model what you’d like. A Dott is a contract the system enforces. Write it once, trust every run.</div>
+    </article>
+  </main>
+</div>
+<p class="foot">© 2026 Asemdotts · <a href="./">Join the waitlist</a></p>
+
+<script src="assets/dottscript.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+
+function fillCode(pre,src){pre.innerHTML=hl(src).split('\n').map((l,i)=>'<span class="ln" data-l="'+(i+1)+'">'+(l||' ')+'</span>').join('');addCopy(pre,src)}
+function addCopy(pre,text){const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copy'
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(text)}catch(_){}b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1600)};pre.appendChild(b)}
+$$('pre[data-src]').forEach(p=>fillCode(p,EX[p.dataset.src]))
+$$('pre[data-raw]').forEach(p=>{const t=p.textContent;if(!p.querySelector('span'))p.innerHTML=hl(t);addCopy(p,t)})
+
+/* Anatomy callouts */
+$$('.call').forEach(c=>{const[a,b]=c.dataset.lines.split('-').map(Number)
+  const on=v=>{$$('#anatCode .ln').forEach(l=>{const n=+l.dataset.l;l.classList.toggle('hl',v&&n>=a&&n<=(b||a))});c.classList.toggle('on',v)}
+  c.onmouseenter=c.onfocus=()=>on(true);c.onmouseleave=c.onblur=()=>on(false)})
+
+/* Model table */
+$('#modelTbl').innerHTML='<tr><th>Model</th>'+TRAITS.map(t=>'<th>'+t.replace('_',' ')+'</th>').join('')+'</tr>'+MODELS.map(m=>'<tr><td><b>'+m.name+'</b><br><code>'+m.id+'</code></td>'+TRAITS.map(t=>'<td><span class="dot'+(m.traits.includes(t)?'':' no')+'" role="img" aria-label="'+(m.traits.includes(t)?'yes':'no')+'"></span></td>').join('')+'</tr>').join('')
+
+/* Errors list */
+const ERRS=[['1:5 expected {, got :','A missing brace, colon or keyword, or a field out of order.'],['Invalid version','Use three numbers: <code>"1.0.0"</code>.'],['Invalid capability contract business_strategy','The requires list or output doesn’t match the capability’s contract.'],['Missing earlier dependency market_research','A step runs before something it needs.'],['Parallel limit exceeded','A parallel stage is bigger than max_parallel_tasks.'],['Unknown or repeated task market_reserch','A typo, or the same step twice.'],['Workflow must execute each capability once','A declared step never runs.'],['Expected an unconditional stage','Every stage is if detailed.'],['Unknown or repeated model need in market_research','A trait name is wrong or listed twice.'],['Fallback must differ from prefer in market_research','prefer and fallback are the same.']]
+$('#errList').innerHTML=ERRS.map(([m,s])=>'<details><summary>'+esc(m)+'</summary><div><p>'+s+'</p><p style="margin-top:6px">'+helpFor(m)+'</p></div></details>').join('')
+
+/* ---------- Playground ---------- */
+const src=$('#src'),hlPre=$('#hl'),gut=$('#gut')
+function renderFlow(el,a){
+  el.innerHTML=a.stages.map((st,k)=>{const cond=a.detailed.includes(k)
+    return(k?'<div class="arrow"></div>':'')+'<div class="stage'+(cond?' opt':'')+'"><span class="lbl">Stage '+(k+1)+' · '+(cond?'if detailed':st.length>1?'parallel':'then')+'</span>'+
+      st.map((t,j)=>{const c=a.caps.find(x=>x.name===t),b=bind(c);return'<div class="node" style="--i:'+(k*2+j)+'">'+t+'<small>→ <b>'+(b.m?b.m.name:'no model fits')+'</b></small></div>'}).join('')+'</div>'}).join('')
+}
+let lastOk=''
+function check(){
+  const v=src.value,lines=v.split('\n')
+  hlPre.innerHTML=hl(v)+'\n'
+  let bad=0,st=$('#status')
+  try{
+    const a=compile(v)
+    $('#pFlow').classList.remove('stale');$('#pPlan').classList.remove('stale')
+    st.className='status ok';st.innerHTML='<i>✓</i><div><b>'+esc(a.name)+' '+esc(a.version)+' compiles</b><p>'+a.caps.length+' steps in '+a.stages.length+' stages'+(a.detailed.length?', '+a.detailed.length+' only when Detailed':'')+'. Up to '+a.limit+' at once'+(a.memory?'. Keeps a run counter':'')+'.</p></div>'
+    const key=JSON.stringify([a.stages,a.detailed,a.caps.map(c=>c.model)])
+    if(key!==lastOk){renderFlow($('#pFlow'),a);lastOk=key}
+    $('#pPlan').innerHTML='<tr><th>Step</th><th>Needs</th><th>Runs on</th><th>Why</th></tr>'+a.caps.map(c=>{const b=bind(c);return'<tr><td><code>'+c.name+'</code></td><td>'+(c.model?.needs.join(', ')||'anything')+'</td><td>'+(b.m?b.m.name:'none')+'</td><td>'+b.via+'</td></tr>'}).join('')
+  }catch(e){
+    bad=e.line||+(String(e.message).match(/^(\d+):/)||[])[1]||0
+    $('#pFlow').classList.add('stale');$('#pPlan').classList.add('stale') // last good version, greyed out
+    st.className='status bad';st.innerHTML='<i>!</i><div><b>'+(bad?'Line '+bad+': ':'')+esc(e.message.replace(/^\d+:\d+ /,''))+'</b><p>'+helpFor(e.message)+'</p></div>'
+  }
+  gut.innerHTML=lines.map((_,i)=>'<span'+(i+1===bad?' class="bad"':'')+'>'+(i+1)+'</span>').join('')
+  src.style.height='auto';src.style.height=Math.max(src.scrollHeight,$('#edBody').clientHeight)+'px'
+  src.style.width='auto';src.style.width=Math.max(src.scrollWidth,$('#edBody').clientWidth)+'px'
+}
+src.addEventListener('input',check)
+src.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey){e.preventDefault();document.execCommand('insertText',false,'  ')}})
+$('#ex').onchange=e=>{if(!e.target.value)return;src.value=EX[e.target.value];check();e.target.value=''}
+$('#edCopy').onclick=async()=>{try{await navigator.clipboard.writeText(src.value)}catch(_){}$('#edCopy').textContent='Copied';setTimeout(()=>$('#edCopy').textContent='Copy',1500)}
+src.value=EX.models;check()
+
+/* ---------- Builder ---------- */
+const needsUI=(el,name,def)=>el.innerHTML=TRAITS.map(t=>'<label><input type="checkbox" name="'+name+'" value="'+t+'"'+(def.includes(t)?' checked':'')+'><span>'+t.replace('_',' ')+'</span></label>').join('')
+needsUI($('#needsR'),'nr',['fast']);needsUI($('#needsS'),'ns',['reasoning'])
+function built(){
+  const f=$('#build'),caps=$$('input[name=cap]:checked').map(x=>x.value)
+  if(caps.includes('business_strategy')){if(!caps.includes('market_research'))caps.unshift('market_research');if(!caps.includes('competitor_analysis'))caps.splice(1,0,'competitor_analysis')}
+  $$('input[name=cap]').forEach(x=>x.checked=caps.includes(x.value))
+  if(!caps.length){caps.push('market_research');$('input[value=market_research]').checked=true}
+  let name=$('#bName').value.replace(/[^\w]/g,'')||'MyDott';if(/^\d/.test(name))name='D'+name
+  const desc=($('#bDesc').value.trim()||'A Dott.').replace(/["\\]/g,''),when=f.when.value,par=+f.par.value
+  const nr=$$('input[name=nr]:checked').map(x=>x.value),ns=$$('input[name=ns]:checked').map(x=>x.value)
+  const model=(n)=>n.length?'\n    model { needs: ['+n.join(', ')+'] }':''
+  const capSrc=caps.map(c=>'  capability '+c+' {\n    requires: ['+CONTRACTS[c].requires.join(', ')+']\n    output: '+CONTRACTS[c].output+model(c==='business_strategy'?ns:nr)+'\n  }').join('\n')
+  const research=caps.filter(c=>c!=='business_strategy')
+  const stages=[]
+  if(research.length>1&&par>1)stages.push('      parallel { '+research.join(' ')+' }');else research.forEach(r=>stages.push('      then { '+r+' }'))
+  if(caps.includes('business_strategy'))stages.push('      '+(when==='detailed'?'if detailed then':'then')+' { business_strategy }')
+  return'dott '+name+' {\n  version: "0.1.0"\n  description: "'+desc+'"\n'+capSrc+'\n  workflow plan {\n    input: BusinessBrief\n    execute {\n'+stages.join('\n')+'\n    }\n  }\n'+($('#bMem').checked?'  memory { scope: user_workspace retain: run_count }\n':'')+'  resources { max_parallel_tasks: '+(research.length>1&&par>1?2:1)+' }\n}'
+}
+$('#build').addEventListener('input',built)
+$('#toPlay').onclick=()=>{src.value=built();check();$('#playground').scrollIntoView({behavior:still.matches?'auto':'smooth'});setTimeout(()=>src.focus({preventScroll:true}),600)}
+$('#copyBuilt').onclick=async()=>{try{await navigator.clipboard.writeText(built())}catch(_){}$('#copyBuilt').textContent='Copied';setTimeout(()=>$('#copyBuilt').textContent='Copy DottScript',1500)}
+
+/* ---------- Run tabs ---------- */
+const tabs=$$('[role=tab]')
+tabs.forEach((t,i)=>{t.onclick=()=>sel(i);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();sel((i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length,true)}}})
+function sel(i,focus){tabs.forEach((t,k)=>{const on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});if(focus)tabs[i].focus()}
+
+/* ---------- Search ---------- */
+const arts=$$('article')
+$('#q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();let n=0
+  arts.forEach(a=>{const hit=!q||(a.dataset.k+' '+a.textContent).toLowerCase().includes(q);a.hidden=!hit;if(hit)n++;const l=$('.toc a[href="#'+a.id+'"]');if(l)l.hidden=!hit})
+  $('#nores').classList.toggle('on',!n)
+})
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();$('#q').focus()}})
+
+/* ---------- Reveal and contents highlight ---------- */
+requestAnimationFrame(()=>$$('.hero .reveal').forEach(e=>e.classList.add('in')))
+arts.forEach(a=>{a.classList.add('reveal')})
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
+arts.forEach(a=>io.observe(a))
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.toc a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-30% 0px -60% 0px'})
+arts.forEach(a=>spy.observe(a))
+
+/* ---------- Hero: dots that connect ---------- */
+;(()=>{const cv=$('#dots'),c=cv.getContext('2d');let W,H,pts=[],raf
+  function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)
+    pts=Array.from({length:26},(_,i)=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:1.2+Math.random()*2.2,hue:i%3}))}
+  function draw(){c.clearRect(0,0,W,H)
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<130){c.strokeStyle='rgba(167,123,255,'+(1-d/130)*.45+')';c.lineWidth=1;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()}}
+    for(const p of pts){c.fillStyle=['#c9b4ff','#ff9ad5','#a77bff'][p.hue];c.shadowBlur=10;c.shadowColor=c.fillStyle;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}c.shadowBlur=0
+    if(!still.matches)raf=requestAnimationFrame(draw)}
+  size();draw();addEventListener('resize',()=>{cancelAnimationFrame(raf);size();draw()})})()
+</script>
+</body>
+</html>

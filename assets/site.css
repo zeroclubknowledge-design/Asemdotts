@@ -1,0 +1,50 @@
+/* Shared look for the invites dashboard and the knowledge base. Same brand as index.html. */
+@font-face{font-family:'Space Grotesk';src:url(../fonts/space-grotesk-latin-wght.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(../fonts/montserrat-latin-wght.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{
+  --bg:#060606;--panel:#0d0b14;--ink:#f4f2f7;--mute:rgba(240,236,248,.66);--faint:rgba(240,236,248,.44);
+  --line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.16);
+  --deep:#5b2ef0;--violet:#a77bff;--pink:#ff9ad5;--lilac:#c9b4ff;--good:#7dffb0;
+  --brand:linear-gradient(90deg,#5b2ef0,#a77bff 55%,#ff9ad5);
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --head:'Space Grotesk',system-ui,sans-serif;--body:Montserrat,system-ui,sans-serif;--mono:ui-monospace,'Cascadia Code',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);color-scheme:dark;scroll-behavior:smooth}
+body{min-height:100svh;color:var(--ink);font:400 15px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  background:radial-gradient(60% 40% at 50% -6%,rgba(91,46,240,.32),transparent 70%),radial-gradient(40% 30% at 85% 8%,rgba(255,154,213,.1),transparent 70%),var(--bg)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 10%,transparent 75%)}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+::selection{background:rgba(167,123,255,.4)}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:18px;height:64px;padding:0 max(20px,env(safe-area-inset-left));
+  background:rgba(6,6,6,.62);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 16px/1 var(--head);letter-spacing:-.02em}
+.logo svg{width:26px;height:26px}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{padding:8px 14px;border-radius:99px;text-decoration:none;font-size:13.5px;color:var(--mute);transition:color .2s,background .2s}
+.top nav a:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.top nav a[aria-current=page]{color:var(--ink);background:rgba(167,123,255,.14)}
+
+/* Shared pieces */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--lilac)}
+.glass{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px -30px rgba(0,0,0,.8)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border:0;border-radius:99px;cursor:pointer;white-space:nowrap;
+  background:#fff;color:#0b0b10;font:600 14px/1 var(--body);text-decoration:none;transition:transform .2s var(--ease),background .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{background:rgba(167,123,255,.16);border-color:rgba(201,180,255,.45)}
+.btn svg{width:16px;height:16px}
+.reveal{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .8s var(--ease),transform .8s var(--ease),filter .8s var(--ease);transition-delay:calc(var(--d,0) * 80ms)}
+.reveal.in{opacity:1;transform:none;filter:none}
+.foot{padding:40px 20px 30px;text-align:center;font-size:12.5px;color:var(--faint)}
+@media (max-width:560px){.top{gap:10px}.top nav a{padding:8px 10px;font-size:13px}.logo span{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none;filter:none}}

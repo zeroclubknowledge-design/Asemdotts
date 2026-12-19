@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asemdotts · Your invites</title>
+<meta name="description" content="See how many people joined the Asemdotts waitlist with your invite link.">
+<meta name="theme-color" content="#060606">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b2ef0'/%3E%3Cstop offset='.55' stop-color='%23a77bff'/%3E%3Cstop offset='1' stop-color='%23ff9ad5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='19' cy='21' r='11.5' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Ccircle cx='32' cy='8' r='4.6' fill='%23c9b4ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+main{width:min(100% - 40px,1080px);margin:0 auto;padding:44px 0 0}
+h1{font:600 clamp(34px,5.4vw,60px)/1 var(--head);letter-spacing:-.045em;margin-top:14px}
+h1 em{font-style:normal;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:12px;max-width:56ch;color:var(--mute)}
+
+/* Find your pass */
+.find{max-width:560px;margin-top:30px;padding:22px}
+.find form{display:flex;gap:10px}
+.find input{flex:1;min-width:0;height:50px;padding:0 20px;border-radius:99px;border:1px solid var(--line2);background:rgba(0,0,0,.35);outline:none;font-size:14.5px;transition:border-color .2s,box-shadow .2s}
+.find input:focus{border-color:rgba(167,123,255,.75);box-shadow:0 0 0 4px rgba(91,46,240,.22)}
+.find .btn{height:50px}
+.find p{margin:10px 0 0 6px;font-size:13px;color:var(--faint)}
+.find .err{color:#ffa3a3}
+
+/* Dashboard */
+.dash{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:30px}
+.hero{position:relative;grid-row:span 2;min-height:440px;overflow:hidden;display:flex;flex-direction:column}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-tx{position:relative;z-index:1;padding:24px 26px 0;pointer-events:none}
+.passchip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:rgba(0,0,0,.35);font:600 12.5px/1 var(--head);letter-spacing:.08em}
+.passchip i{width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
+.count{display:flex;align-items:flex-end;gap:14px;margin-top:18px}
+.num{display:inline-flex;font:600 clamp(72px,11vw,128px)/.9 var(--head);letter-spacing:-.06em;color:#fff;filter:drop-shadow(0 0 24px rgba(167,123,255,.45))}
+.num .dg{display:inline-block;height:.9em;overflow:hidden}
+.num .dg span{display:block;transition:transform 1.4s var(--ease);transition-delay:calc(var(--i) * 120ms)}
+.num .dg b{display:block;height:.9em;font-weight:inherit;background:linear-gradient(180deg,#fff 35%,#c9b4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.count p{padding-bottom:10px;max-width:15ch;color:var(--mute);font-size:14px;line-height:1.35}
+.hero-foot{position:relative;z-index:1;margin-top:auto;padding:0 26px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--faint);pointer-events:none}
+.hero-foot button{pointer-events:auto}
+.more{font:600 12.5px var(--head);color:var(--lilac)}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tile{padding:20px 22px;min-height:120px;display:flex;flex-direction:column}
+.tile small{font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.tile strong{margin-top:auto;font:600 clamp(30px,3.4vw,40px)/1 var(--head);letter-spacing:-.04em}
+.tile span{margin-top:6px;font-size:12.5px;color:var(--mute)}
+.tile strong#latest{font-size:clamp(22px,2.4vw,28px);line-height:1.1}
+.tile strong sup{font-size:.5em;vertical-align:.7em;margin-right:2px;color:var(--lilac)}
+
+.share{padding:20px 22px}
+.share label{display:block;font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.share .row{display:flex;gap:8px}
+.share input{flex:1;min-width:0;height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:rgba(0,0,0,.32);color:var(--mute);font-size:13px;outline:none}
+
+.chart{grid-column:1/-1;padding:22px 24px 18px}
+.chart-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.chart-h h2{font:600 18px/1.2 var(--head);letter-spacing:-.02em}
+.chart-h p{font-size:12.5px;color:var(--faint)}
+.plot{position:relative;margin-top:16px;height:190px}
+.plot svg{display:block;width:100%;height:100%;overflow:visible}
+.plot .bar{fill:url(#barG);transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .9s var(--spring),opacity .2s;transition-delay:calc(var(--i) * 22ms)}
+.plot.in .bar{transform:none}
+.plot .bar.zero{fill:rgba(255,255,255,.08)}
+.plot .hit{fill:transparent;cursor:default}
+.plot .hit:hover+.bar,.plot .hit:focus+.bar{opacity:.75}
+.plot .grid{stroke:rgba(255,255,255,.06);stroke-width:1}
+.plot .base{stroke:rgba(255,255,255,.22);stroke-width:1}
+.plot text{font:500 11px var(--body);fill:var(--faint)}
+.tip{position:absolute;z-index:3;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(16,13,26,.92);font-size:12.5px;white-space:nowrap;pointer-events:none;
+  opacity:0;transform:translate(-50%,calc(-100% - 10px));transition:opacity .15s}
+.tip b{font:600 14px var(--head)}
+.tip.on{opacity:1}
+details.table{margin-top:12px;font-size:12.5px;color:var(--faint)}
+details.table summary{cursor:pointer;width:max-content}
+details.table table{margin-top:8px;border-collapse:collapse}
+details.table td,details.table th{padding:3px 14px 3px 0;text-align:left;font-weight:400}
+
+.state{margin-top:30px;max-width:560px;padding:22px 24px}
+.state h2{font:600 19px/1.25 var(--head)}
+.state p{margin-top:6px;color:var(--mute);font-size:14px}
+.state .btn{margin-top:14px}
+.demo{position:fixed;left:50%;bottom:16px;z-index:30;translate:-50% 0;padding:8px 16px;border-radius:99px;background:#ffd36e;color:#1a1200;font:600 12.5px/1 var(--body);box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap}
+.skel{background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04));background-size:200% 100%;animation:sk 1.2s linear infinite;border-radius:22px}
+@keyframes sk{to{background-position:-200% 0}}
+[hidden]{display:none!important}
+
+@media (max-width:860px){.dash{grid-template-columns:1fr}.hero{grid-row:auto;min-height:400px}}
+@media (max-width:560px){main{padding-top:30px}.find input{font-size:16px}.find form,.share .row{flex-direction:column}.find .btn,.share .btn{width:100%}.tiles{gap:12px}.tile{padding:16px;min-height:104px}.hero-tx{padding:20px 20px 0}.hero-foot{padding:0 20px 18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2ef0"/><stop offset=".55" stop-color="#a77bff"/><stop offset="1" stop-color="#ff9ad5"/></linearGradient></defs><circle cx="19" cy="21" r="11.5" fill="none" stroke="url(#lg)" stroke-width="7"/><circle cx="32" cy="8" r="4.6" fill="#c9b4ff"/></svg><span>Asemdotts</span></a>
+  <nav aria-label="Site"><a href="./">Waitlist</a><a href="invites.html" aria-current="page">Invites</a><a href="learn.html">Learn</a><a href="playground.html">Playground</a></nav>
+</header>
+
+<main>
+  <span class="eyebrow reveal" style="--d:0">Invites dashboard</span>
+  <h1 class="reveal" style="--d:1">Everyone you <em>brought in</em>.</h1>
+  <p class="sub reveal" style="--d:2">Each person who joins the waitlist with your invite link shows up here. Counts only: we never show who they are.</p>
+
+  <section class="find glass reveal" id="find" style="--d:3" aria-label="Find your pass">
+    <form id="findForm" novalidate>
+      <label class="sr" for="who">Your email or pass code</label>
+      <input id="who" autocomplete="email" placeholder="Your email or pass code (ASD-…)" required>
+      <button class="btn" type="submit">Show my invites</button>
+    </form>
+    <p id="findMsg">Use the email you joined with. It stays in your browser; only your pass code is looked up.</p>
+  </section>
+
+  <div class="state glass" id="state" hidden role="status"></div>
+  <div class="dash" id="skel" hidden aria-hidden="true"><div class="hero skel"></div><div class="skel" style="min-height:250px"></div><div class="skel" style="min-height:170px"></div></div>
+
+  <section class="dash" id="dash" hidden aria-label="Your invites">
+    <div class="hero glass reveal">
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <div class="hero-tx">
+        <span class="passchip"><i></i><span id="passCode"></span></span>
+        <div class="count"><span class="num" id="num" role="img"></span><p id="numLabel">people joined with your link</p></div>
+      </div>
+      <div class="hero-foot"><span id="updated"></span><span class="more" id="more"></span></div>
+    </div>
+    <div class="tiles">
+      <div class="tile glass reveal" style="--d:1"><small>Your rank</small><strong id="rank">–</strong><span id="rankNote"></span></div>
+      <div class="tile glass reveal" style="--d:2"><small>Last 7 days</small><strong id="week">0</strong><span id="weekNote">new from your link</span></div>
+      <div class="tile glass reveal" style="--d:3"><small>Waitlist</small><strong id="total">0</strong><span>people in line so far</span></div>
+      <div class="tile glass reveal" style="--d:4"><small>Latest join</small><strong id="latest">–</strong><span id="latestNote">from your link</span></div>
+    </div>
+    <div class="share glass reveal" style="--d:5">
+      <label for="link">Your invite link</label>
+      <div class="row"><input id="link" readonly><button class="btn" id="copy" type="button">Copy link</button><button class="btn ghost" id="shareBtn" type="button" hidden>Share</button></div>
+    </div>
+    <div class="chart glass reveal" style="--d:6">
+      <div class="chart-h"><h2>Joins from your link, last 30 days</h2><p><button class="btn ghost" id="refresh" type="button" style="height:34px;padding:0 14px;font-size:12.5px">Refresh</button></p></div>
+      <div class="plot" id="plot"><div class="tip" id="tip"></div></div>
+      <details class="table"><summary>Show as a table</summary><table id="tbl"></table></details>
+    </div>
+  </section>
+</main>
+<p class="foot">© 2026 Asemdotts · <a href="#" id="switch">Use a different pass</a></p>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script>
+const CONFIG={
+  // Same Apps Script web app as CONFIG.googleSheet in index.html. It must be the version with invite counts
+  // (google-sheets/Code.gs, doGet with ?ref=). After pasting the new code: Deploy > Manage deployments > Edit > New version.
+  googleSheet:'https://script.google.com/macros/s/AKfycbxlw7dKTEcoPXFMRHx6f3fTt05YXJ0DuAGyVZ2zFCNnfUOTfsfX1pnUurySfBo4Znne/exec',
+}
+const $=s=>document.querySelector(s)
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+const KEY='asemdotts.pass'
+
+// Pass codes are made from the email exactly as on the waitlist page.
+function hash32(s){let h=2166136261>>>0;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+function passCode(email){const r=rng(hash32(email.toLowerCase()));let s='';for(let i=0;i<8;i++)s+=ALPH[Math.floor(r()*ALPH.length)];return'ASD-'+s.slice(0,4)+'-'+s.slice(4)}
+function toPass(v){
+  v=v.trim()
+  const m=v.toUpperCase().replace(/\s/g,'').match(/^(?:ASD-?)?([A-Z2-9]{4})-?([A-Z2-9]{4})$/)
+  if(m)return'ASD-'+m[1]+'-'+m[2]
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return passCode(v)
+  return null
+}
+const refOf=pass=>pass.replace(/^ASD-/,'').replace('-','')
+
+// Reveal on load
+requestAnimationFrame(()=>document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in')))
+
+/* ---------- Data ---------- */
+const params=new URLSearchParams(location.search)
+const DEMO=params.has('demo')
+function demoData(ref){
+  const r=rng(hash32(ref)),days=[],now=Date.now();let invited=0
+  for(let i=29;i>=0;i--){const n=r()<.55?Math.floor(r()*r()*6):0;if(n){days.push({day:new Date(now-i*864e5).toISOString().slice(0,10),joined:n});invited+=n}}
+  return{ok:true,ref,invited,rank:3,inviters:41,total:1287,days}
+}
+async function fetchStats(ref){
+  if(DEMO){await new Promise(r=>setTimeout(r,500));return demoData(ref)}
+  const r=await fetch(CONFIG.googleSheet+'?ref='+encodeURIComponent(ref))
+  const j=await r.json()
+  if(!j.ok)throw Error(j.error||'error')
+  if(!('invited' in j)){const e=Error('outdated');e.outdated=true;throw e}
+  return j
+}
+
+/* ---------- Views ---------- */
+let current=null,timer=0
+function show(view){
+  $('#find').hidden=view!=='find';$('#dash').hidden=view!=='dash';$('#skel').hidden=view!=='load';$('#state').hidden=view!=='state'
+}
+function stateMsg(title,body,retry){
+  $('#state').innerHTML='<h2>'+title+'</h2><p>'+body+'</p>'+(retry?'<button class="btn ghost" type="button" id="retry">Try again</button>':'')
+  show('state');if(retry)$('#retry').onclick=()=>load(current,true)
+}
+async function load(pass,first){
+  current=pass
+  if(first)show('load')
+  try{
+    const d=await fetchStats(refOf(pass))
+    show('dash') // first, so the chart and the sky can measure themselves
+    render(pass,d,first)
+  }catch(e){
+    console.warn('[invites]',e)
+    if(e.outdated)stateMsg('Invite counts are almost ready','The sign-up sheet needs a small update before it can show invites. Please check back soon.',true)
+    else if(first)stateMsg('We couldn’t load your invites','Check your connection and try again.',true)
+  }
+}
+
+/* Big number: each digit rolls into place */
+function setNumber(n){
+  const el=$('#num'),s=String(n)
+  el.setAttribute('aria-label',n+(n===1?' person':' people'))
+  el.innerHTML=[...s].map((c,i)=>'<span class="dg" style="--i:'+i+'"><span>'+[0,1,2,3,4,5,6,7,8,9].map(k=>'<b>'+k+'</b>').join('')+'</span></span>').join('')
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.dg>span').forEach((sp,i)=>sp.style.transform='translateY(-'+(+s[i]*10)+'%)')))
+}
+const fmtDay=d=>new Date(d+'T00:00:00Z').toLocaleDateString(undefined,{month:'short',day:'numeric',timeZone:'UTC'})
+function ago(day){
+  const t=new Date(day+'T00:00:00Z'),today=new Date(new Date().toISOString().slice(0,10)+'T00:00:00Z'),d=Math.round((today-t)/864e5)
+  return d<=0?'Today':d===1?'Yesterday':d<7?d+' days ago':fmtDay(day)
+}
+function render(pass,d,first){
+  $('#passCode').textContent=pass
+  if(first||$('#num').dataset.n!=String(d.invited)){setNumber(d.invited);$('#num').dataset.n=d.invited}
+  $('#numLabel').textContent=d.invited===1?'person joined with your link':'people joined with your link'
+  $('#rank').innerHTML=d.rank?'<sup>#</sup>'+d.rank:'–'
+  $('#rankNote').textContent=d.rank?'of '+d.inviters+' people inviting':'Invite one person to get ranked'
+  const cut=new Date(Date.now()-6*864e5).toISOString().slice(0,10)
+  $('#week').textContent=d.days.filter(x=>x.day>=cut).reduce((a,x)=>a+x.joined,0)
+  $('#total').textContent=d.total.toLocaleString()
+  const last=d.days.at(-1);$('#latest').textContent=last?ago(last.day):'–';$('#latestNote').textContent=last?'from your link':'No one yet'
+  $('#updated').textContent='Updated '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+(DEMO?' · demo':'')
+  $('#link').value=location.origin+location.pathname.replace(/invites\.html$/,'')+'?ref='+refOf(pass)
+  chart(d.days)
+  sky.set(d.invited)
+  $('#live').textContent=d.invited+' people joined with your link.'
+}
+
+/* ---------- Bar chart: one series, so no legend; hover or focus a day for its count ---------- */
+function chart(days){
+  const plot=$('#plot'),tip=$('#tip'),map=Object.fromEntries(days.map(x=>[x.day,x.joined]))
+  const list=[];for(let i=29;i>=0;i--){const day=new Date(Date.now()-i*864e5).toISOString().slice(0,10);list.push({day,n:map[day]||0})}
+  const max=Math.max(3,...list.map(x=>x.n)),step=max<=5?1:Math.ceil(max/4)
+  const W=plot.clientWidth||600,H=plot.clientHeight||190,L=26,B=22,cw=(W-L)/30,bw=Math.max(3,cw-2)
+  const y=v=>(H-B)-(v/max)*(H-B-8)
+  let g='';for(let v=step;v<=max;v+=step)g+='<line class="grid" x1="'+L+'" x2="'+W+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'</text>'
+  let bars='',labels=''
+  list.forEach((x,i)=>{
+    const bx=L+i*cw+1,top=x.n?y(x.n):H-B-2,h=(H-B)-top
+    bars+='<rect class="hit" tabindex="0" data-i="'+i+'" x="'+(L+i*cw)+'" y="0" width="'+cw+'" height="'+(H-B)+'" aria-label="'+fmtDay(x.day)+': '+x.n+' joined"/>'
+      +'<path class="bar'+(x.n?'':' zero')+'" style="--i:'+i+'" d="'+roundTop(bx,top,bw,h,Math.min(4,bw/2))+'"/>'
+    if(i%7===1||i===29)labels+='<text x="'+(bx+bw/2)+'" y="'+(H-5)+'" text-anchor="middle">'+(i===29?'Today':fmtDay(x.day))+'</text>'
+  })
+  plot.querySelector('svg')?.remove()
+  plot.insertAdjacentHTML('afterbegin','<svg aria-hidden="false" role="group" aria-label="Joins per day"><defs><linearGradient id="barG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9ad5"/><stop offset=".45" stop-color="#a77bff"/><stop offset="1" stop-color="#5b2ef0"/></linearGradient></defs>'+g+bars+'<line class="base" x1="'+L+'" x2="'+W+'" y1="'+(H-B)+'" y2="'+(H-B)+'"/>'+labels+'</svg>')
+  plot.classList.remove('in');requestAnimationFrame(()=>requestAnimationFrame(()=>plot.classList.add('in')))
+  const showTip=el=>{const x=list[el.dataset.i],r=el.getBoundingClientRect(),p=plot.getBoundingClientRect()
+    tip.innerHTML='<b>'+x.n+'</b> joined · '+fmtDay(x.day);tip.style.left=(r.left-p.left+r.width/2)+'px';tip.style.top=(x.n?y(x.n):H-B)+'px';tip.classList.add('on')}
+  plot.querySelectorAll('.hit').forEach(el=>{el.onmouseenter=el.onfocus=()=>showTip(el);el.onmouseleave=el.onblur=()=>tip.classList.remove('on')})
+  $('#tbl').innerHTML='<tr><th>Day</th><th>Joined</th></tr>'+list.filter(x=>x.n).map(x=>'<tr><td>'+fmtDay(x.day)+'</td><td>'+x.n+'</td></tr>').join('')||'<tr><td>No joins yet</td></tr>'
+}
+function roundTop(x,y,w,h,r){if(h<=0)return'';r=Math.min(r,h);return'M'+x+','+(y+h)+'V'+(y+r)+'Q'+x+','+y+' '+(x+r)+','+y+'H'+(x+w-r)+'Q'+(x+w)+','+y+' '+(x+w)+','+(y+r)+'V'+(y+h)+'Z'}
+
+/* ---------- Constellation: you in the middle, one dot flies in for each person you invited ---------- */
+const sky=(()=>{
+  const cv=$('#sky'),ctx=cv.getContext('2d');let W=0,H=0,dpr=1,dots=[],target=0,raf=0,t0=performance.now()
+  const MAX=64
+  function size(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr}
+  function center(){return{x:W*(W<520?.5:.66),y:H*(W<520?.62:.56)}}
+  function add(i){
+    const r=rng(9001+i),ring=i<8?0:i<24?1:2
+    dots.push({a:r()*Math.PI*2,k:[.2,.31,.42][ring],off:(r()-.5)*24,sp:(.04+r()*.05)*(r()<.5?-1:1)*(ring?.7:1),sz:2+r()*2.2,born:performance.now()+i*(still.matches?0:110),
+      from:{x:(r()<.5?-.2:1.2),y:r()}})
+  }
+  function set(n){target=n;const shown=Math.min(n,MAX);dots.length=Math.min(dots.length,shown);while(dots.length<shown)add(dots.length)
+    $('#more').textContent=n>MAX?'+'+(n-MAX)+' more':'';if(!raf)loop()}
+  function loop(){raf=requestAnimationFrame(loop);draw(performance.now())}
+  function draw(now){
+    if(!W||!H)size();if(!W||!H)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H)
+    const c=center(),t=(now-t0)/1000
+    // orbits
+    ctx.lineWidth=1
+    for(const k of [.2,.31,.42]){ctx.beginPath();ctx.setLineDash([2,6]);ctx.strokeStyle='rgba(201,180,255,.13)';ctx.arc(c.x,c.y,k*Math.min(W,H)*(W<520?.92:1.15),0,7);ctx.stroke()}
+    ctx.setLineDash([])
+    for(const d of dots){
+      const p=Math.max(0,Math.min(1,(now-d.born)/1400));if(p<=0)continue
+      const e=1-Math.pow(1-p,3),a=d.a+t*d.sp
+      const rad=d.k*Math.min(W,H)*(W<520?.92:1.15)+d.off,tx=c.x+Math.cos(a)*rad,ty=c.y+Math.sin(a)*rad
+      const x=d.from.x*W+(tx-d.from.x*W)*e,y=d.from.y*H+(ty-d.from.y*H)*e
+      // link to you, with a spark travelling inward
+      const g=ctx.createLinearGradient(c.x,c.y,x,y);g.addColorStop(0,'rgba(167,123,255,.5)');g.addColorStop(1,'rgba(255,154,213,'+(.12+.25*e)+')')
+      ctx.strokeStyle=g;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(c.x,c.y);ctx.lineTo(x,y);ctx.stroke()
+      const s=((t*.35+d.sz)%1)
+      ctx.fillStyle='rgba(255,225,243,'+(.7*e)+')';ctx.beginPath();ctx.arc(x+(c.x-x)*s,y+(c.y-y)*s,1.2,0,7);ctx.fill()
+      // dot
+      ctx.shadowBlur=14;ctx.shadowColor='#a77bff';ctx.fillStyle=p<1?'#ffe1f3':'#e6dcff';ctx.beginPath();ctx.arc(x,y,d.sz*(p<1?1.4-0.4*e:1),0,7);ctx.fill();ctx.shadowBlur=0
+    }
+    // you
+    const pulse=1+Math.sin(t*2)*.06
+    const rg=ctx.createRadialGradient(c.x,c.y,0,c.x,c.y,70*pulse);rg.addColorStop(0,'rgba(167,123,255,.55)');rg.addColorStop(1,'rgba(167,123,255,0)')
+    ctx.fillStyle=rg;ctx.beginPath();ctx.arc(c.x,c.y,70*pulse,0,7);ctx.fill()
+    const og=ctx.createRadialGradient(c.x-5,c.y-6,1,c.x,c.y,17);og.addColorStop(0,'#fff');og.addColorStop(.3,'#c9b4ff');og.addColorStop(.75,'#5b2ef0');og.addColorStop(1,'#2a1180')
+    ctx.fillStyle=og;ctx.beginPath();ctx.arc(c.x,c.y,17,0,7);ctx.fill()
+    ctx.fillStyle='rgba(240,236,248,.7)';ctx.font='600 11px Montserrat,system-ui';ctx.textAlign='center';ctx.fillText(target?'YOU':'YOUR FIRST INVITE LANDS HERE',c.x,c.y+(target?38:44))
+    if(still.matches&&dots.every(d=>now-d.born>1400)){cancelAnimationFrame(raf);raf=0}
+  }
+  addEventListener('resize',()=>{W=0})
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf)loop()})
+  return{set}
+})()
+
+/* ---------- Wiring ---------- */
+$('#findForm').onsubmit=e=>{
+  e.preventDefault()
+  const pass=toPass($('#who').value)
+  if(!pass){$('#findMsg').textContent='Enter the email you joined with, or a pass code like ASD-ABCD-2345.';$('#findMsg').classList.add('err');return}
+  $('#findMsg').classList.remove('err')
+  try{localStorage.setItem(KEY,pass)}catch(_){}
+  history.replaceState(null,'','?pass='+pass+(DEMO?'&demo':''))
+  load(pass,true)
+}
+$('#switch').onclick=e=>{e.preventDefault();try{localStorage.removeItem(KEY)}catch(_){}current=null;history.replaceState(null,'',location.pathname+(DEMO?'?demo':''));$('#who').value='';show('find');$('#who').focus()}
+$('#refresh').onclick=()=>current&&load(current)
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#link').value)}catch(_){$('#link').select();document.execCommand('copy')}
+  $('#copy').textContent='Copied';$('#live').textContent='Invite link copied.';setTimeout(()=>$('#copy').textContent='Copy link',2000)}
+if(navigator.share){$('#shareBtn').hidden=false;$('#shareBtn').onclick=()=>navigator.share({title:'Join the Asemdotts waitlist',url:$('#link').value}).catch(()=>{})}
+
+let start=params.get('pass');start=start&&toPass(start)
+if(!start){try{start=localStorage.getItem(KEY)}catch(_){}}
+if(DEMO&&!start)start='ASD-DEMQ-2345'
+if(start)load(start,true);else show('find')
+timer=setInterval(()=>{if(current&&!document.hidden&&!$('#dash').hidden)load(current)},60000) // keeps the count fresh while open
+if(DEMO)document.body.insertAdjacentHTML('beforeend','<p class="demo">Demo data · not your real invites</p>')
+</script>
+</body>
+</html>

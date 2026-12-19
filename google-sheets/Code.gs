@@ -42,8 +42,38 @@ function doPost(e) {
 }
 
 // Opening the /exec URL in a browser shows this, which is a quick way to check the deployment works.
-function doGet() {
-  return reply({ ok: true, service: 'Asemdotts waitlist', rows: Math.max(0, getSheet().getLastRow() - 1) });
+// With ?ref=XXXXXXXX (a pass code without "ASD-" and the dash) it answers the invites dashboard:
+// how many people that pass brought in, by day, and its rank. It never returns anyone's email.
+function doGet(e) {
+  const sheet = getSheet();
+  const rows = Math.max(0, sheet.getLastRow() - 1);
+  const ref = String((e && e.parameter && e.parameter.ref) || '').trim().toUpperCase();
+  if (!ref) return reply({ ok: true, service: 'Asemdotts waitlist', rows: rows });
+  if (!/^[A-Z2-9]{8}$/.test(ref)) return reply({ ok: false, error: 'invalid ref' });
+
+  const data = rows ? sheet.getRange(2, 1, rows, 4).getValues() : [];
+  const perRef = {};
+  const days = {};
+  for (const r of data) {
+    const by = String(r[3] || '').toUpperCase();
+    if (!by) continue;
+    perRef[by] = (perRef[by] || 0) + 1;
+    if (by === ref && r[0] instanceof Date) {
+      const d = Utilities.formatDate(r[0], 'UTC', 'yyyy-MM-dd');
+      days[d] = (days[d] || 0) + 1;
+    }
+  }
+  const invited = perRef[ref] || 0;
+  const counts = Object.keys(perRef).map(k => perRef[k]);
+  return reply({
+    ok: true,
+    ref: ref,
+    invited: invited,
+    rank: invited ? 1 + counts.filter(n => n > invited).length : null, // ties share a rank
+    inviters: counts.length,
+    total: rows,
+    days: Object.keys(days).sort().map(d => ({ day: d, joined: days[d] }))
+  });
 }
 
 function getSheet() {

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Asemdotts · DottScript Playground</title>
+<meta name="description" content="Learn to write DottScript by doing: ten guided lessons, live checking, and a simulated run, right in your browser.">
+<meta name="theme-color" content="#060606">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b2ef0'/%3E%3Cstop offset='.55' stop-color='%23a77bff'/%3E%3Cstop offset='1' stop-color='%23ff9ad5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='19' cy='21' r='11.5' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Ccircle cx='32' cy='8' r='4.6' fill='%23c9b4ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+html,body{height:100%}
+body{overflow:hidden}
+.app{display:grid;grid-template-columns:330px minmax(0,1fr) 390px;gap:14px;height:calc(100svh - 64px);padding:14px}
+.pane{position:relative;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 80px -40px rgba(0,0,0,.9);animation:paneIn .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms)}
+@keyframes paneIn{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}}
+.ph{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border-bottom:1px solid var(--line)}
+.ph h2{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.scroll{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.12) transparent}
+
+/* ---------- Lesson pane ---------- */
+.course{position:relative;width:100%;display:flex;align-items:center;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left;transition:background .2s}
+.course:hover{background:rgba(255,255,255,.03)}
+.ring{flex:none;width:44px;height:44px}
+.ring circle{fill:none;stroke-width:4}
+.ring .bg{stroke:rgba(255,255,255,.08)}
+.ring .fg{stroke:url(#ringG);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 1s var(--ease)}
+.ring text{font:600 11px var(--head);fill:var(--ink)}
+.course b{display:block;font:600 14.5px/1.2 var(--head)}
+.course small{display:block;margin-top:3px;font-size:12px;color:var(--faint)}
+.course .chev{margin-left:auto;width:18px;height:18px;color:var(--faint);transition:transform .3s var(--ease)}
+.course[aria-expanded=true] .chev{transform:rotate(180deg)}
+.list{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease);border-bottom:1px solid transparent}
+.list.open{grid-template-rows:1fr;border-bottom-color:var(--line)}
+.list>div{min-height:0;overflow:hidden}
+.list ol{list-style:none;padding:8px;margin:0}
+.list button{width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:10px;background:none;cursor:pointer;text-align:left;font-size:13.5px;color:var(--mute);transition:background .2s,color .2s}
+.list button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
+.list button[aria-current=true]{background:rgba(167,123,255,.14);color:var(--ink)}
+.list .st{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line2);font:600 10.5px var(--head);color:var(--faint)}
+.list .done .st{border:0;background:var(--good);color:#06210f}
+
+.lesson{padding:20px 18px 24px}
+.lesson .eyebrow{font-size:10.5px}
+.lesson h1{margin-top:10px;font:600 26px/1.1 var(--head);letter-spacing:-.03em}
+.lesson .lead{margin-top:10px;color:var(--mute);font-size:14px}
+.lesson .body{margin-top:10px;font-size:13.5px;color:var(--mute)}
+.lesson .body p+p{margin-top:8px}
+.lesson code,.hint code{font:500 .86em var(--mono);padding:1px 6px;border-radius:6px;background:rgba(167,123,255,.12);color:#e6dcff}
+.goals{margin-top:18px;display:grid;gap:8px}
+.goals h3,.hints h3{font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.2);font-size:13.5px;color:var(--mute);transition:border-color .4s,background .4s,color .4s}
+.goal i{flex:none;position:relative;width:20px;height:20px;margin-top:1px;border-radius:50%;border:1.5px solid var(--line2);transition:all .4s var(--spring)}
+.goal i::after{content:'';position:absolute;left:6px;top:3px;width:5px;height:9px;border:solid #06210f;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);transition:transform .35s var(--spring) .1s}
+.goal.ok{border-color:rgba(125,255,176,.3);background:rgba(125,255,176,.05);color:var(--ink)}
+.goal.ok i{border-color:var(--good);background:var(--good);box-shadow:0 0 14px rgba(125,255,176,.5)}
+.goal.ok i::after{transform:rotate(45deg) scale(1)}
+.hints{margin-top:18px}
+.hint{margin-top:8px;padding:11px 13px;border-radius:12px;border:1px dashed rgba(201,180,255,.3);font-size:13px;color:var(--mute);animation:rise .5s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lesson-actions .btn{height:38px;padding:0 14px;font-size:13px}
+.next{position:relative;overflow:hidden}
+.next.ready{background:var(--brand);color:#fff;box-shadow:0 0 0 0 rgba(167,123,255,.7);animation:glow 1.8s ease-out infinite}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(167,123,255,.7)}80%,100%{box-shadow:0 0 0 14px rgba(167,123,255,0)}}
+
+/* ---------- Editor pane ---------- */
+.tabs-e{display:flex;align-items:flex-end;gap:2px;height:52px;padding:0 10px;border-bottom:1px solid var(--line)}
+.ftab{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;background:#09070f;font:500 12.5px var(--mono);color:var(--ink);margin-bottom:-1px}
+.ftab i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good);transition:background .3s,box-shadow .3s}
+.ftab i.bad{background:#ff7d7d;box-shadow:0 0 8px #ff7d7d}
+.tools{margin-left:auto;display:flex;gap:6px;align-self:center}
+.ib{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font:500 12px var(--body);color:var(--mute);cursor:pointer;transition:all .2s}
+.ib:hover{color:var(--ink);border-color:rgba(201,180,255,.45);background:rgba(167,123,255,.12)}
+.ib svg{width:14px;height:14px}
+.ed{position:relative;flex:1;min-height:0;overflow:auto;background:#09070f;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.12) transparent}
+.ed pre,.ed textarea{margin:0;padding:18px 20px 40px 60px;font:500 14px/1.75 var(--mono);white-space:pre;tab-size:2;border:0}
+.ed pre{position:absolute;left:0;top:0;min-width:100%;pointer-events:none;color:#d8d2e6}
+.ed textarea{position:relative;display:block;min-width:100%;min-height:100%;resize:none;background:transparent;color:transparent;caret-color:#ffe1f3;outline:none;overflow:hidden}
+.ed textarea::selection{background:rgba(167,123,255,.35)}
+.ed .ln{display:block;margin:0 -20px 0 -60px;padding:0 20px 0 60px}
+.ed .ln.cur{background:rgba(255,255,255,.03)}
+.ed .ln.err{background:linear-gradient(90deg,rgba(255,90,90,.16),rgba(255,90,90,.04));box-shadow:inset 2px 0 #ff7d7d}
+.gut{position:absolute;left:0;top:0;width:44px;padding:18px 0 40px;text-align:right;font:500 14px/1.75 var(--mono);color:rgba(255,255,255,.18);pointer-events:none;user-select:none}
+.gut span{display:block;padding-right:8px}
+.gut .cur{color:rgba(255,255,255,.55)}
+.gut .err{color:#ff8c8c}
+.k{color:#c9b4ff}.s{color:#ffb8de}.c{color:#6f6886;font-style:italic}.n{color:#7dffb0}.t{color:#9fd8ff}
+.chips{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:none;background:rgba(0,0,0,.25)}
+.chips span{flex:none;align-self:center;font:600 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-right:4px}
+.chips button{flex:none;height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font:500 12px var(--mono);color:#e6dcff;cursor:pointer;transition:all .2s}
+.chips button:hover{border-color:rgba(201,180,255,.5);background:rgba(167,123,255,.14);transform:translateY(-1px)}
+.sbar{display:flex;align-items:center;gap:14px;min-height:34px;padding:0 14px;border-top:1px solid var(--line);font:500 12px var(--body);color:var(--faint)}
+.sbar .msg{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbar .msg.ok{color:var(--good)}
+.sbar .msg.bad{color:#ff9c9c}
+.errbox{display:none;margin:0;padding:12px 16px;border-top:1px solid rgba(255,120,120,.3);background:rgba(255,90,90,.08);font-size:13px;color:var(--mute)}
+.errbox.on{display:block;animation:rise .35s var(--ease) both}
+.errbox b{color:#ffb3b3;font-weight:600}
+.errbox code{font:500 .9em var(--mono);color:#e6dcff}
+
+/* ---------- Output pane ---------- */
+.runbar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.run{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border:0;border-radius:99px;cursor:pointer;
+  background:var(--brand);color:#fff;font:600 14px var(--body);box-shadow:0 10px 30px -10px rgba(167,123,255,.9);transition:transform .2s var(--ease),opacity .2s}
+.run:hover{transform:translateY(-2px)}
+.run:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.run svg{width:15px;height:15px}
+.run::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg)}
+.run.going::after{animation:shine 1.1s linear infinite}
+@keyframes shine{to{left:130%}}
+.run kbd{font:500 10.5px var(--body);opacity:.7}
+.sw{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12.5px;color:var(--mute);cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0}
+.sw b{position:relative;width:36px;height:20px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .3s}
+.sw b::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .3s var(--spring)}
+.sw input:checked+b{background:#d6a32b}
+.sw input:checked+b::after{transform:translateX(16px)}
+.sw input:focus-visible+b{outline:2px solid var(--lilac);outline-offset:2px}
+.otabs{display:flex;gap:4px;padding:10px 12px 0}
+.otabs button{height:32px;padding:0 13px;border-radius:99px;border:0;background:none;font:500 12.5px var(--body);color:var(--faint);cursor:pointer;transition:all .2s}
+.otabs button[aria-selected=true]{background:rgba(167,123,255,.16);color:var(--ink)}
+.opanel{padding:14px}
+.opanel[hidden]{display:none}
+
+.flow{display:grid;gap:10px}
+.stage{position:relative;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.22)}
+.stage.opt{border:1px dashed rgba(255,211,110,.45)}
+.stage.skip{opacity:.35}
+.stage .lbl{display:flex;justify-content:space-between;font:600 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.stage.opt .lbl{color:#ffd36e}
+.stage .nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.stage+.stage::before{content:'';position:absolute;left:50%;top:-11px;width:2px;height:10px;background:linear-gradient(rgba(167,123,255,.2),rgba(167,123,255,.8))}
+.node{position:relative;overflow:hidden;padding:10px 11px;border-radius:11px;border:1px solid rgba(201,180,255,.28);background:linear-gradient(180deg,rgba(91,46,240,.22),rgba(91,46,240,.06));
+  font:600 12.5px var(--head);overflow-wrap:anywhere;opacity:0;transform:scale(.9);animation:nodeIn .55s var(--spring) forwards;animation-delay:calc(var(--i) * 80ms)}
+@keyframes nodeIn{to{opacity:1;transform:none}}
+.node small{display:block;margin-top:3px;font:500 11px var(--body);color:var(--mute)}
+.node small b{font-weight:500;color:#9fd8ff}
+.node.running{border-color:#c9b4ff;box-shadow:0 0 0 1px #c9b4ff,0 0 24px -4px #a77bff}
+.node.running::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:sweep 1s linear infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.node.done{border-color:rgba(125,255,176,.5)}
+.node.done::before{content:'✓';position:absolute;right:10px;top:9px;font:700 12px var(--body);color:var(--good)}
+.node .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--brand)}
+.empty{padding:26px 12px;text-align:center;font-size:13px;color:var(--faint)}
+
+.plan{width:100%;border-collapse:collapse;font-size:12.5px}
+.plan th,.plan td{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.plan th{font:600 10px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.plan td{color:var(--mute)}
+.plan td b{color:var(--ink);font-weight:600}
+.chain{display:block;margin-top:3px;font-size:11px;color:var(--faint)}
+
+.con{min-height:200px;padding:14px;border-radius:14px;border:1px solid var(--line);background:#07060c;font:500 12.5px/1.75 var(--mono);color:#cfc8de;white-space:pre-wrap}
+.con .g{color:var(--good)}.con .y{color:#ffd36e}.con .m{color:var(--faint)}.con .v{color:#c9b4ff}
+.con .cur{display:inline-block;width:7px;height:14px;vertical-align:-2px;background:#c9b4ff;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.result{margin-top:12px;display:grid;gap:8px}
+.card{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;color:var(--mute);animation:rise .45s var(--ease) both}
+.card b{display:block;font:600 13px var(--head);color:var(--ink);margin-bottom:3px}
+.card em{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#ffd36e}
+
+/* ---------- Celebration ---------- */
+#party{position:fixed;inset:0;z-index:50;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:28px;z-index:51;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:99px;
+  background:rgba(16,13,26,.92);border:1px solid rgba(201,180,255,.4);box-shadow:0 20px 60px -10px rgba(91,46,240,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transform:translate(-50%,30px) scale(.9);opacity:0;transition:all .6s var(--spring);pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);font:700 15px var(--body);font-style:normal;color:#fff}
+.toast b{font:600 15px var(--head)}
+.toast small{display:block;font-size:12px;color:var(--mute)}
+
+/* ---------- Phones: one pane at a time ---------- */
+.mnav{display:none}
+@media (max-width:1180px){.app{grid-template-columns:300px minmax(0,1fr) 340px}}
+@media (max-width:960px){
+  body{overflow:auto}
+  .app{display:block;height:auto;padding:10px 10px 84px}
+  .pane{height:calc(100svh - 64px - 104px);display:none}
+  .pane.show{display:flex;animation:paneSwap .3s var(--ease) both}
+  @keyframes paneSwap{from{opacity:0;transform:translateY(6px)}}
+  .toast{bottom:84px}
+  .mnav{display:flex;position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));z-index:30;translate:-50% 0;gap:4px;padding:5px;border-radius:99px;border:1px solid var(--line2);
+    background:rgba(16,13,26,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 40px rgba(0,0,0,.6)}
+  .mnav button{position:relative;height:40px;padding:0 18px;border:0;border-radius:99px;background:none;font:600 13px var(--body);color:var(--mute);cursor:pointer}
+  .mnav button[aria-selected=true]{background:#fff;color:#0b0b10}
+  .mnav .badge{position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:#ff7d7d}
+  .ed pre,.ed textarea{font-size:16px;padding-left:50px} /* 16px: iPhone won't zoom in on tap */
+  .gut{width:38px;font-size:16px}
+  .ed .ln{margin-left:-50px;padding-left:50px}
+}
+@media (max-width:560px){.tools .lbl{display:none}.run kbd{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2ef0"/><stop offset=".55" stop-color="#a77bff"/><stop offset="1" stop-color="#ff9ad5"/></linearGradient></defs><circle cx="19" cy="21" r="11.5" fill="none" stroke="url(#lg)" stroke-width="7"/><circle cx="32" cy="8" r="4.6" fill="#c9b4ff"/></svg><span>Asemdotts</span></a>
+  <nav aria-label="Site"><a href="./">Waitlist</a><a href="invites.html">Invites</a><a href="learn.html">Learn</a><a href="playground.html" aria-current="page">Playground</a></nav>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2ef0"/><stop offset=".55" stop-color="#a77bff"/><stop offset="1" stop-color="#ff9ad5"/></linearGradient></defs></svg>
+
+<div class="app">
+  <!-- Lesson -->
+  <section class="pane show" id="pLesson" style="--d:0" aria-label="Lesson">
+    <button class="course" id="course" type="button" aria-expanded="false" aria-controls="list">
+      <svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fg" id="ringFg" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"/><text x="22" y="26" text-anchor="middle" id="ringTx">0</text></svg>
+      <span><b id="courseTitle">DottScript training</b><small id="courseSub">0 of 10 lessons done</small></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="list" id="list"><div><ol id="lessons"></ol></div></div>
+    <div class="scroll"><div class="lesson" id="lesson" aria-live="polite"></div></div>
+  </section>
+
+  <!-- Editor -->
+  <section class="pane" id="pCode" style="--d:1" aria-label="Editor">
+    <div class="tabs-e">
+      <span class="ftab"><i id="fdot"></i><span id="fname">lesson-1.dott</span></span>
+      <div class="tools">
+        <button class="ib" id="reset" type="button" title="Start this lesson again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="lbl">Reset</span></button>
+        <button class="ib" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span class="lbl">Copy</span></button>
+      </div>
+    </div>
+    <div class="ed" id="ed">
+      <div class="gut" id="gut" aria-hidden="true"></div>
+      <pre id="hl" aria-hidden="true"></pre>
+      <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="DottScript editor" aria-describedby="smsg"></textarea>
+    </div>
+    <p class="errbox" id="errbox" role="alert"></p>
+    <div class="chips" aria-label="Insert a snippet"><span>Insert</span>
+      <button type="button" data-snip="cap">capability</button><button type="button" data-snip="par">parallel</button><button type="button" data-snip="then">then</button>
+      <button type="button" data-snip="if">if detailed</button><button type="button" data-snip="model">model</button><button type="button" data-snip="mem">memory</button>
+    </div>
+    <div class="sbar"><span class="msg" id="smsg"></span><span id="pos">Ln 1, Col 1</span><span>DottScript 0.5</span></div>
+  </section>
+
+  <!-- Output -->
+  <section class="pane" id="pOut" style="--d:2" aria-label="Output">
+    <div class="runbar">
+      <button class="run" id="run" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>Run <kbd>Ctrl ⏎</kbd></button>
+      <label class="sw"><input type="checkbox" id="detailed"><b></b>Detailed</label>
+    </div>
+    <div class="otabs" role="tablist" aria-label="Output">
+      <button role="tab" id="ot1" aria-controls="o1" aria-selected="true">Workflow</button>
+      <button role="tab" id="ot2" aria-controls="o2" aria-selected="false" tabindex="-1">Models</button>
+      <button role="tab" id="ot3" aria-controls="o3" aria-selected="false" tabindex="-1">Run log</button>
+    </div>
+    <div class="scroll">
+      <div class="opanel" role="tabpanel" id="o1" aria-labelledby="ot1"><div class="flow" id="flow"></div></div>
+      <div class="opanel" role="tabpanel" id="o2" aria-labelledby="ot2" hidden><p style="font-size:12.5px;color:var(--faint);margin-bottom:8px">As if Anthropic were connected and no workspace default was set.</p><table class="plan" id="plan"></table></div>
+      <div class="opanel" role="tabpanel" id="o3" aria-labelledby="ot3" hidden><div class="con" id="con"><span class="m">Press Run to simulate this Dott. Nothing is sent anywhere: every step returns sample data.</span></div><div class="result" id="result"></div></div>
+    </div>
+  </section>
+</div>
+
+<nav class="mnav" role="tablist" aria-label="Playground views">
+  <button role="tab" aria-selected="true" data-pane="pLesson">Lesson</button>
+  <button role="tab" aria-selected="false" data-pane="pCode">Code<span class="badge" id="mbad" hidden></span></button>
+  <button role="tab" aria-selected="false" data-pane="pOut">Output</button>
+</nav>
+<canvas id="party" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"><i>✓</i><span><b id="toastT">Lesson complete</b><small id="toastS">Nice work.</small></span></div>
+
+<script src="assets/dottscript.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
+const still=matchMedia('(prefers-reduced-motion: reduce)')
+const stepsOf=a=>a?a.stages.flat():[]
+const capOf=(a,n)=>a&&a.caps.find(c=>c.name===n)
+const stageIx=(a,n)=>a?a.stages.findIndex(s=>s.includes(n)):-1
+
+/* ---------- Lessons: each goal is checked live against the compiled Dott ---------- */
+const BASE=(name,desc,caps,stages,extra='',limit=1)=>`dott ${name} {
+  version: "1.0.0"
+  description: "${desc}"
+${caps}
+  workflow plan {
+    input: BusinessBrief
+    execute {
+${stages}
+    }
+  }
+${extra}  resources { max_parallel_tasks: ${limit} }
+}`
+const C={
+  m:'  capability market_research {\n    requires: [local_catalog]\n    output: MarketReport\n  }',
+  c:'  capability competitor_analysis {\n    requires: [local_catalog]\n    output: CompetitorReport\n  }',
+  s:'  capability business_strategy {\n    requires: [market_research, competitor_analysis]\n    output: StrategyDocument\n  }'}
+const D='Research a coffee cart idea.'
+const THREE=C.m+'\n'+C.c+'\n'+C.s
+const PAR='      parallel { market_research competitor_analysis }'
+const LESSONS=[
+{id:'hello',title:'Hello, Dott',lead:'Every Dott starts with a name, a version and a one-line description.',
+ body:'<p>This Dott already has one step, <code>market_research</code>. But it’s called <code>Untitled</code> and its description is empty, so it won’t compile yet.</p><p>Names use letters, digits and <code>_</code>, with no spaces. Versions have three numbers.</p>',
+ starter:'dott Untitled {\n  version: "0.1.0"\n  description: ""\n'+C.m+'\n  workflow plan {\n    input: BusinessBrief\n    execute {\n      then { market_research }\n    }\n  }\n  resources { max_parallel_tasks: 1 }\n}',
+ goals:[['Give it a name other than Untitled',(a,s)=>{const m=s.match(/^\s*dott\s+([A-Za-z_]\w*)/);return!!m&&m[1]!=='Untitled'}],
+        ['Write a description',(a,s)=>/description:\s*"[^"\s][^"]*"/.test(s)],['Set the version to 1.0.0',(a,s)=>/version:\s*"1\.0\.0"/.test(s)],['It compiles',a=>!!a]],
+ hints:['Change line 1 to something like <code>dott CoffeeResearch {</code>.','Put words between the quotes: <code>description: "Research a coffee cart idea."</code>'],
+ solution:BASE('CoffeeResearch',D,C.m,'      then { market_research }')},
+{id:'second',title:'Add a second step',lead:'Capabilities are the steps a Dott can take.',
+ body:'<p>Add <code>competitor_analysis</code>. Its contract: it requires <code>[local_catalog]</code> and its output is <code>CompetitorReport</code>.</p><p>Every step you declare must also run, so add it to the <code>execute</code> block too.</p>',
+ starter:BASE('CoffeeResearch',D,C.m,'      then { market_research }'),
+ goals:[['Declare competitor_analysis',(a,s)=>/capability\s+competitor_analysis\s*\{/.test(s)],['Give it the right contract',(a,s)=>/capability\s+competitor_analysis\s*\{\s*requires:\s*\[\s*local_catalog\s*\]\s*output:\s*CompetitorReport/.test(s)],
+        ['Run it in the workflow',a=>stepsOf(a).includes('competitor_analysis')],['It compiles',a=>!!a]],
+ hints:['Use the snippet bar: tap <code>capability</code> under the editor.','Add a stage: <code>then { competitor_analysis }</code>.'],
+ solution:BASE('CoffeeResearch',D,C.m+'\n'+C.c,'      then { market_research }\n      then { competitor_analysis }')},
+{id:'parallel',title:'Run side by side',lead:'Steps that don’t need each other can run at the same time.',
+ body:'<p>Right now the two research steps run one after the other. Put them in one <code>parallel { … }</code> stage, names separated by spaces.</p><p>A parallel stage can’t hold more steps than <code>max_parallel_tasks</code>, so raise it too.</p>',
+ starter:BASE('CoffeeResearch',D,C.m+'\n'+C.c,'      then { market_research }\n      then { competitor_analysis }'),
+ goals:[['Both research steps in one parallel stage',a=>!!a&&a.stages.some(s=>s.length===2)],['max_parallel_tasks is at least 2',a=>!!a&&a.limit>=2],['It compiles',a=>!!a],['Press Run and watch them start together',(a,s,x)=>x.runs.some(r=>r.parallel)]],
+ hints:['Replace both <code>then</code> lines with <code>parallel { market_research competitor_analysis }</code>.','If you see “Parallel limit exceeded”, set <code>max_parallel_tasks: 2</code>.'],
+ solution:BASE('CoffeeResearch',D,C.m+'\n'+C.c,PAR,'',2)},
+{id:'strategy',title:'Wait for the results',lead:'A step can depend on others. It runs only after them.',
+ body:'<p>Add <code>business_strategy</code>. It requires <code>[market_research, competitor_analysis]</code> and returns a <code>StrategyDocument</code>.</p><p>Because it needs both, it must run in a <b>later</b> stage.</p>',
+ starter:BASE('CoffeeResearch',D,C.m+'\n'+C.c,PAR,'',2),
+ goals:[['Declare business_strategy',(a,s)=>/capability\s+business_strategy\s*\{/.test(s)],['It runs after both research steps',a=>!!a&&stageIx(a,'business_strategy')>Math.max(stageIx(a,'market_research'),stageIx(a,'competitor_analysis'))],['It compiles',a=>!!a]],
+ hints:['Copy the contract from the lesson text into a new <code>capability business_strategy { … }</code> block.','After the parallel stage add <code>then { business_strategy }</code>.'],
+ solution:BASE('CoffeeResearch',D,THREE,PAR+'\n      then { business_strategy }','',2)},
+{id:'detailed',title:'Only when asked',lead:'Optional stages run only when someone asks for a Detailed run.',
+ body:'<p>Put <code>if detailed</code> in front of the strategy stage. Then run it twice: once with <b>Detailed</b> off, once on. Watch the step get skipped, then run.</p>',
+ starter:BASE('CoffeeResearch',D,THREE,PAR+'\n      then { business_strategy }','',2),
+ goals:[['The strategy stage is optional',a=>!!a&&a.detailed.includes(stageIx(a,'business_strategy'))],['The research still always runs',a=>!!a&&!a.detailed.includes(stageIx(a,'market_research'))],
+        ['Run with Detailed off',(a,s,x)=>x.runs.some(r=>!r.detailed&&r.skipped)],['Run with Detailed on',(a,s,x)=>x.runs.some(r=>r.detailed&&r.optional)]],
+ hints:['The line becomes <code>if detailed then { business_strategy }</code>.','The Detailed switch is next to the Run button.'],
+ solution:BASE('CoffeeResearch',D,THREE,PAR+'\n      if detailed then { business_strategy }','',2)},
+{id:'needs',title:'Say what a step needs',lead:'Don’t hard-wire a model. Describe what the step needs.',
+ body:'<p>Market research should reason and search the web. Add a <code>model</code> block after its <code>output</code>:</p><p><code>model { needs: [reasoning, web_search] }</code></p><p>Then open the <b>Models</b> tab to see which model gets picked, and why.</p>',
+ starter:BASE('CoffeeResearch',D,THREE,PAR+'\n      if detailed then { business_strategy }','',2),
+ goals:[['market_research needs reasoning',a=>!!capOf(a,'market_research')?.model?.needs.includes('reasoning')],['…and web_search',a=>!!capOf(a,'market_research')?.model?.needs.includes('web_search')],['A model with both gets picked',a=>!!a&&!!bind(capOf(a,'market_research')||{}).m&&!!capOf(a,'market_research')?.model]],
+ hints:['The model block goes inside the capability, right after <code>output: MarketReport</code>.','Traits: reasoning, fast, web_search, long_context, vision, structured_output.'],
+ solution:BASE('CoffeeResearch',D,C.m.replace('output: MarketReport','output: MarketReport\n    model { needs: [reasoning, web_search] }')+'\n'+C.c+'\n'+C.s,PAR+'\n      if detailed then { business_strategy }','',2)},
+{id:'prefer',title:'Prefer, with a fallback',lead:'Name the model you’d like, and a backup if it isn’t available.',
+ body:'<p>Inside the same model block, after <code>needs</code>, add <code>prefer: "claude-sonnet-5-5"</code> and <code>fallback: "claude-opus-5-5"</code>.</p><p>Both must have every need, and they must differ.</p>',
+ starter:null,
+ goals:[['prefer is a model with every need',a=>{const c=capOf(a,'market_research');return!!c?.model?.prefer&&bind(c).via==='prefer'}],['fallback is a different model',a=>{const c=capOf(a,'market_research');return!!c?.model?.fallback&&c.model.fallback!==c.model.prefer}],['It compiles',a=>!!a]],
+ hints:['Write it on separate lines: <code>model {</code>, <code>needs: [reasoning, web_search]</code>, <code>prefer: "…"</code>, <code>fallback: "…"</code>, <code>}</code>.','Haiku has no reasoning or web_search, so it can’t be the preferred model here.'],
+ solution:BASE('CoffeeResearch',D,C.m.replace('output: MarketReport','output: MarketReport\n    model {\n      needs: [reasoning, web_search]\n      prefer: "claude-sonnet-5-5"\n      fallback: "claude-opus-5-5"\n    }')+'\n'+C.c+'\n'+C.s,PAR+'\n      if detailed then { business_strategy }','',2)},
+{id:'cheap',title:'Fast and cheap',lead:'With no prefer, Asemdotts picks the cheapest connected model that fits.',
+ body:'<p>Make <code>competitor_analysis</code> run on <b>Claude Haiku 5.5</b>, without naming it. Give it the right need, and let the cheapest-that-fits rule do the rest.</p>',
+ starter:null,
+ goals:[['No prefer or fallback on competitor_analysis',a=>{const c=capOf(a,'competitor_analysis');return!!c&&!c.model?.prefer&&!c.model?.fallback}],['It runs on Claude Haiku 5.5',a=>{const c=capOf(a,'competitor_analysis');return!!c?.model&&bind(c).m?.id==='claude-haiku-5-5'}],['It compiles',a=>!!a]],
+ hints:['Check the trait table in the Learn page, or the Models tab here.','<code>model { needs: [fast] }</code>: Haiku is the cheapest model that is fast.'],
+ solution:null},
+{id:'memory',title:'Remember runs',lead:'A Dott can keep one small memory: a personal run counter.',
+ body:'<p>Add the memory block between the workflow and resources:</p><p><code>memory { scope: user_workspace retain: run_count }</code></p><p>It counts only runs started with <i>remember</i>, and stores no idea text or results.</p>',
+ starter:null,
+ goals:[['Add the memory block',a=>!!a&&a.memory],['It compiles',a=>!!a]],
+ hints:['Order matters: workflow, then memory, then resources.'],
+ solution:null},
+{id:'debug',title:'Debug challenge',lead:'Someone handed you a broken Dott. Fix it.',
+ body:'<p>This Dott has three mistakes. The checker shows one at a time, with the line. Read each message, fix it, and keep going until it compiles.</p>',
+ starter:EX.broken,
+ goals:[['Fix the version',(a,s)=>/version:\s*"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"/.test(s)],['Declare what the strategy needs',(a,s)=>/capability\s+competitor_analysis\s*\{/.test(s)],['Put the steps in a working order',a=>!!a],['Press Run',(a,s,x)=>x.runs.some(r=>r.ok)]],
+ hints:['Versions need three numbers.','<code>business_strategy</code> requires <code>competitor_analysis</code>, which isn’t declared.','Research must run before strategy: one parallel stage, then the strategy.'],
+ solution:BASE('Fixed',D,THREE,PAR+'\n      then { business_strategy }','',2).replace('"Research a coffee cart idea."','"Three mistakes to fix. The checker finds them one by one."')}
+]
+// Later lessons start from the previous lesson’s solution.
+LESSONS.forEach((l,i)=>{if(!l.starter)l.starter=LESSONS[i-1].solution})
+LESSONS.find(l=>l.id==='cheap').solution=LESSONS.find(l=>l.id==='prefer').solution.replace(C.c,C.c.replace('output: CompetitorReport','output: CompetitorReport\n    model { needs: [fast] }'))
+LESSONS.find(l=>l.id==='memory').starter=LESSONS.find(l=>l.id==='cheap').solution
+LESSONS.find(l=>l.id==='memory').solution=LESSONS.find(l=>l.id==='cheap').solution.replace('  resources {','  memory { scope: user_workspace retain: run_count }\n  resources {')
+LESSONS.push({id:'free',title:'Free play',lead:'Everything you’ve learned, on one page.',body:'<p>Write any Dott you like. It is checked as you type, and saved in this browser.</p><p>Load an example to start: <a href="#" data-ex="research">research</a>, <a href="#" data-ex="adaptive">adaptive</a>, <a href="#" data-ex="models">with models</a>.</p>',starter:EX.models,goals:[],hints:[],solution:null,free:true})
+
+/* ---------- Progress, saved in this browser ---------- */
+const KEY='asemdotts.playground.v1'
+let save={done:[],code:{},cur:0}
+try{save={...save,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(_){}
+const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(_){}}
+let L=0,ctx={runs:[]},hintN=0,ast=null,completed=false
+
+function renderList(){
+  const n=save.done.filter(id=>LESSONS.some(l=>l.id===id&&!l.free)).length,total=LESSONS.length-1
+  $('#ringFg').style.strokeDashoffset=113.1*(1-n/total);$('#ringTx').textContent=n
+  $('#courseSub').textContent=n+' of '+total+' lessons done'
+  $('#lessons').innerHTML=LESSONS.map((l,i)=>'<li><button type="button" data-i="'+i+'" class="'+(save.done.includes(l.id)?'done':'')+'" aria-current="'+(i===L)+'"><span class="st">'+(save.done.includes(l.id)?'✓':l.free?'∞':i+1)+'</span>'+l.title+'</button></li>').join('')
+}
+function openLesson(i,keepCode){
+  L=i;save.cur=i;persist();ctx={runs:[]};hintN=0;completed=save.done.includes(LESSONS[i].id)
+  const l=LESSONS[i]
+  $('#fname').textContent=l.free?'my.dott':'lesson-'+(i+1)+'.dott'
+  $('#lesson').innerHTML='<span class="eyebrow">'+(l.free?'Sandbox':'Lesson '+(i+1)+' of '+(LESSONS.length-1))+'</span><h1>'+l.title+'</h1><p class="lead">'+l.lead+'</p><div class="body">'+l.body+'</div>'+
+    (l.goals.length?'<div class="goals"><h3>Goals</h3>'+l.goals.map((g,k)=>'<div class="goal" data-k="'+k+'"><i aria-hidden="true"></i><span>'+g[0]+'</span></div>').join('')+'</div>':'')+
+    '<div class="hints" id="hints">'+(l.hints.length?'<h3>Hints</h3>':'')+'</div>'+
+    '<div class="lesson-actions">'+(l.hints.length?'<button class="btn ghost" type="button" id="hintBtn">Show a hint</button>':'')+(l.solution?'<button class="btn ghost" type="button" id="solBtn">Show solution</button>':'')+
+    (i<LESSONS.length-1?'<button class="btn ghost next" type="button" id="nextBtn">Next lesson →</button>':'')+'</div>'
+  $('#hintBtn')&&($('#hintBtn').onclick=()=>{if(hintN<l.hints.length){$('#hints').insertAdjacentHTML('beforeend','<p class="hint">'+l.hints[hintN++]+'</p>')}if(hintN>=l.hints.length)$('#hintBtn').disabled=true})
+  $('#solBtn')&&($('#solBtn').onclick=()=>{if(!confirmReplace())return;setCode(l.solution)})
+  $('#nextBtn')&&($('#nextBtn').onclick=()=>{openLesson(i+1);if(innerWidth<=960)showPane('pLesson')})
+  $$('#lesson [data-ex]').forEach(a=>a.onclick=e=>{e.preventDefault();setCode(EX[a.dataset.ex])})
+  if(!keepCode)setCode(save.code[l.id]??l.starter,true)
+  renderList();$('#list').classList.remove('open');$('#course').setAttribute('aria-expanded','false')
+  $('#lesson').parentElement.scrollTop=0
+  resetOutput()
+}
+function confirmReplace(){const l=LESSONS[L],cur=src.value;return cur===l.starter||cur===l.solution||confirm('Replace your code with the solution?')}
+
+/* ---------- Editor ---------- */
+const src=$('#src'),hlEl=$('#hl'),gut=$('#gut')
+function setCode(v,quiet){src.value=v;src.setSelectionRange(0,0);update();if(!quiet)src.focus({preventScroll:true})}
+let errLine=0
+function paint(){
+  const lines=src.value.split('\n'),cur=src.value.slice(0,src.selectionStart).split('\n').length
+  hlEl.innerHTML=hl(src.value).split('\n').map((h,i)=>'<span class="ln'+(i+1===errLine?' err':i+1===cur?' cur':'')+'">'+(h||' ')+'</span>').join('')
+  gut.innerHTML=lines.map((_,i)=>'<span class="'+(i+1===errLine?'err':i+1===cur?'cur':'')+'">'+(i+1)+'</span>').join('')
+  const col=src.selectionStart-src.value.lastIndexOf('\n',src.selectionStart-1)
+  $('#pos').textContent='Ln '+cur+', Col '+col
+  src.style.height='auto';src.style.height=src.scrollHeight+'px';src.style.width='auto';src.style.width=Math.max(src.scrollWidth,$('#ed').clientWidth)+'px'
+}
+function update(){
+  const v=src.value,l=LESSONS[L]
+  save.code[l.id]=v;persist()
+  let msg='';errLine=0
+  try{ast=compile(v)}catch(e){ast=null;msg=e.message;errLine=e.line||+(String(e.message).match(/^(\d+):/)||[])[1]||0}
+  const sm=$('#smsg'),eb=$('#errbox')
+  if(ast){sm.className='msg ok';sm.textContent='✓ Compiles · '+ast.caps.length+(ast.caps.length===1?' step, ':' steps, ')+ast.stages.length+(ast.stages.length===1?' stage':' stages');eb.classList.remove('on');$('#fdot').classList.remove('bad');$('#mbad').hidden=true}
+  else{sm.className='msg bad';sm.textContent='✕ '+(errLine?'Line '+errLine+': ':'')+msg.replace(/^\d+:\d+ /,'');eb.innerHTML='<b>'+(errLine?'Line '+errLine+': ':'')+esc(msg.replace(/^\d+:\d+ /,''))+'</b><br>'+helpFor(msg);eb.classList.add('on');$('#fdot').classList.add('bad');$('#mbad').hidden=false}
+  paint();renderFlow();renderPlan();checkGoals()
+  $('#run').disabled=!ast
+}
+src.addEventListener('input',update)
+src.addEventListener('keyup',paint);src.addEventListener('click',paint)
+src.addEventListener('keydown',e=>{
+  const ins=t=>document.execCommand('insertText',false,t)
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();runIt();return}
+  if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();ins('  ');return}
+  if(e.key==='Enter'&&!e.shiftKey){ // keep the indent, and indent after {
+    e.preventDefault()
+    const before=src.value.slice(0,src.selectionStart),line=before.slice(before.lastIndexOf('\n')+1),ind=line.match(/^\s*/)[0]
+    const after=src.value.slice(src.selectionEnd)
+    if(/\{\s*$/.test(line)&&/^\s*\}/.test(after))ins('\n'+ind+'  \n'+ind),src.selectionStart=src.selectionEnd=src.selectionStart-ind.length-1
+    else ins('\n'+ind+(/\{\s*$/.test(line)?'  ':''))
+    return}
+  if(e.key==='}'){const before=src.value.slice(0,src.selectionStart),line=before.slice(before.lastIndexOf('\n')+1)
+    if(/^\s{2,}$/.test(line)){e.preventDefault();src.setSelectionRange(src.selectionStart-2,src.selectionStart);ins('}')}}
+})
+$('#ed').addEventListener('click',e=>{if(e.target===$('#ed'))src.focus()})
+$('#reset').onclick=()=>{const l=LESSONS[L];if(src.value!==l.starter&&!confirm('Start this lesson again? Your code for it will be replaced.'))return;setCode(l.starter)}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(src.value)}catch(_){}const b=$('#copy .lbl');b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
+const SNIP={cap:'  capability competitor_analysis {\n    requires: [local_catalog]\n    output: CompetitorReport\n  }\n',par:'parallel { market_research competitor_analysis }',then:'then { business_strategy }',if:'if detailed then { business_strategy }',model:'model { needs: [reasoning] }',mem:'memory { scope: user_workspace retain: run_count }'}
+$$('[data-snip]').forEach(b=>b.onclick=()=>{
+  if(innerWidth<=960)showPane('pCode')
+  src.focus({preventScroll:true})
+  let t=SNIP[b.dataset.snip]
+  if(b.dataset.snip==='cap'){const p=src.value.search(/\n\s*workflow\s/);if(p>-1&&src.selectionStart<=1)src.setSelectionRange(p+1,p+1)}
+  document.execCommand('insertText',false,t)})
+
+/* ---------- Output ---------- */
+function renderFlow(){
+  const f=$('#flow')
+  if(!ast){if(!f.children.length)f.innerHTML='<p class="empty">Fix the error to see the workflow.</p>';f.style.opacity=.35;return}
+  f.style.opacity=1
+  const key=JSON.stringify([ast.stages,ast.detailed,ast.caps.map(c=>c.model)])
+  if(f.dataset.key===key)return;f.dataset.key=key
+  let n=0
+  f.innerHTML=ast.stages.map((st,k)=>{const cond=ast.detailed.includes(k)
+    return'<div class="stage'+(cond?' opt':'')+'" data-k="'+k+'"><span class="lbl"><span>Stage '+(k+1)+' · '+(st.length>1?'parallel':'then')+'</span><span>'+(cond?'if detailed':'always')+'</span></span><div class="nodes">'+
+      st.map(t=>{const b=bind(capOf(ast,t));return'<div class="node" data-t="'+t+'" style="--i:'+(n++)+'">'+t+'<small>→ <b>'+(b.m?b.m.name:'no model fits')+'</b></small><span class="bar"></span></div>'}).join('')+'</div></div>'}).join('')
+}
+function renderPlan(){
+  if(!ast){$('#plan').style.opacity=.35;return}
+  $('#plan').style.opacity=1
+  $('#plan').innerHTML='<tr><th>Step</th><th>Needs</th><th>Runs on</th></tr>'+ast.caps.map(c=>{const b=bind(c),needs=c.model?.needs||[]
+    const backups=MODELS.filter(m=>m!==b.m&&needs.every(t=>m.traits.includes(t))&&m.p==='anthropic').map(m=>m.name.replace('Claude ',''))
+    return'<tr><td><code>'+c.name+'</code></td><td>'+(needs.join(', ')||'<span style="opacity:.6">anything</span>')+'</td><td><b>'+(b.m?b.m.name:'None')+'</b><span class="chain">'+b.via+(backups.length?' · backups: '+backups.slice(0,3).join(', '):'')+'</span></td></tr>'}).join('')
+}
+function resetOutput(){$('#con').innerHTML='<span class="m">Press Run to simulate this Dott. Nothing is sent anywhere: every step returns sample data.</span>';$('#result').innerHTML='';$('#flow').dataset.key='';renderFlow()}
+
+const SAMPLE={market_research:['MarketReport','Office parks with 500+ staff, few coffee options within a 5-minute walk. Peak demand 8–10am.'],
+  competitor_analysis:['CompetitorReport','Two chains nearby, both with queues at peak. No mobile carts. Average latte price: 4.20.'],
+  business_strategy:['StrategyDocument','Launch at the two busiest parks, pre-order by app, price at 3.80, add a lunch route in month two.']}
+let running=false
+const sleep=ms=>new Promise(r=>setTimeout(r,still.matches?0:ms))
+async function runIt(){
+  if(!ast||running)return
+  running=true;$('#run').classList.add('going');$('#run').disabled=true
+  selectTab(0);if(innerWidth<=960)showPane('pOut') // watch the steps light up, then read the log
+  renderFlow()
+  const con=$('#con'),res=$('#result'),det=$('#detailed').checked,a=ast
+  const log=(h)=>{con.insertAdjacentHTML('beforeend',h+'\n');con.scrollTop=con.scrollHeight}
+  con.innerHTML='';res.innerHTML=''
+  log('<span class="v">▶ '+esc(a.name)+' '+esc(a.version)+'</span> <span class="m">· simulated · Detailed '+(det?'on':'off')+'</span>')
+  log('<span class="m">  compiled ✓  checked ✓  limit '+a.limit+' at once</span>')
+  let steps=0,skipped=false,optional=false,parallel=false,t0=performance.now()
+  for(const[k,st]of a.stages.entries()){
+    const cond=a.detailed.includes(k),stEl=$('#flow .stage[data-k="'+k+'"]')
+    if(cond&&!det){skipped=true;stEl?.classList.add('skip');log('<span class="y">○ Stage '+(k+1)+' skipped</span> <span class="m">(only when Detailed)</span>');continue}
+    if(cond)optional=true
+    if(st.length>1)parallel=true
+    log('<span class="v">● Stage '+(k+1)+'</span> <span class="m">'+(st.length>1?'· '+st.length+' steps at once':'')+'</span>')
+    await Promise.all(st.map(async t=>{
+      const n=$('#flow .node[data-t="'+t+'"]'),b=bind(capOf(a,t)),ms=700+Math.random()*900
+      n?.classList.add('running');const bar=n?.querySelector('.bar');if(bar){bar.style.transition='width '+ms+'ms linear';requestAnimationFrame(()=>bar.style.width='100%')}
+      log('<span class="m">  ↳ '+t+' on '+(b.m?b.m.name:'sample')+'…</span>')
+      await sleep(ms)
+      n?.classList.remove('running');n?.classList.add('done');steps++
+      log('<span class="g">  ✓ '+t+'</span> <span class="m">'+(ms/1000).toFixed(1)+'s → '+SAMPLE[t][0]+'</span>')
+      res.insertAdjacentHTML('beforeend','<div class="card"><em>Sample data</em><b>'+SAMPLE[t][0]+'</b>'+SAMPLE[t][1]+'</div>')
+    }))
+  }
+  log('<span class="g">✓ Done</span> <span class="m">· '+steps+(steps===1?' step':' steps')+' · '+((performance.now()-t0)/1000).toFixed(1)+'s · sample data, nothing was sent</span>')
+  await sleep(500);selectTab(2)
+  ctx.runs.push({detailed:det,skipped,optional,parallel,ok:true})
+  running=false;$('#run').classList.remove('going');$('#run').disabled=!ast
+  checkGoals()
+}
+$('#run').onclick=runIt
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&document.activeElement!==src){e.preventDefault();runIt()}})
+
+const otabs=$$('.otabs [role=tab]')
+function selectTab(i){otabs.forEach((t,k)=>{const on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on})}
+otabs.forEach((t,i)=>{t.onclick=()=>selectTab(i);t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const j=(i+(e.key==='ArrowRight'?1:2))%3;selectTab(j);otabs[j].focus()}}})
+
+/* ---------- Goals and celebration ---------- */
+function checkGoals(){
+  const l=LESSONS[L];if(!l.goals.length)return
+  let all=true
+  l.goals.forEach((g,k)=>{let ok=false;try{ok=!!g[1](ast,src.value,ctx)}catch(_){}all=all&&ok;$('.goal[data-k="'+k+'"]')?.classList.toggle('ok',ok)})
+  $('#nextBtn')?.classList.toggle('ready',all)
+  if(all&&!completed){completed=true;if(!save.done.includes(l.id))save.done.push(l.id);persist();renderList();celebrate(l)}
+}
+function celebrate(l){
+  const last=L===LESSONS.length-2
+  $('#toastT').textContent=last?'Course complete!':'Lesson complete';$('#toastS').textContent=last?'You can write DottScript. Try Free play.':l.title+' · '+save.done.length+' of '+(LESSONS.length-1)+' done'
+  $('#toast').classList.add('on');setTimeout(()=>$('#toast').classList.remove('on'),3200)
+  if(still.matches)return
+  const cv=$('#party'),c=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;c.setTransform(d,0,0,d,0,0)
+  const cols=['#5b2ef0','#a77bff','#ff9ad5','#c9b4ff','#ffe1f3','#7dffb0'],ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight-(innerWidth<=960?120:70),vx:(Math.random()-.5)*14,vy:Math.random()*-9-2,r:2+Math.random()*3.5,c:cols[Math.random()*cols.length|0],a:1}))
+  const tick=()=>{c.clearRect(0,0,innerWidth,innerHeight);let live=0
+    for(const p of ps){p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a-=.008;if(p.a>0&&p.y<innerHeight+20){live++;c.globalAlpha=p.a;c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}}
+    c.globalAlpha=1;if(live)requestAnimationFrame(tick);else c.clearRect(0,0,innerWidth,innerHeight)}
+  tick()
+}
+
+/* ---------- Course list and phone tabs ---------- */
+$('#course').onclick=()=>{const o=$('#list').classList.toggle('open');$('#course').setAttribute('aria-expanded',o)}
+$('#lessons').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)openLesson(+b.dataset.i)}
+function showPane(id){$$('.pane').forEach(p=>p.classList.toggle('show',p.id===id));$$('.mnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.pane===id))}
+$$('.mnav button').forEach(b=>b.onclick=()=>{showPane(b.dataset.pane);if(b.dataset.pane==='pCode')paint()})
+addEventListener('resize',paint)
+
+openLesson(Math.min(save.cur||0,LESSONS.length-1))
+</script>
+</body>
+</html>

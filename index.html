@@ -51,6 +51,10 @@ button,input{font:inherit;color:inherit}
 .gate{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:18px;padding:24px;text-align:center;
   background:radial-gradient(55% 45% at 50% 55%,rgba(91,46,240,.32),transparent 70%),rgba(3,2,8,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:rise .6s var(--ease) both}
 .intro:has(.gate:not([hidden])) #sound{display:none}
+/* Phones start videos muted: the sound button then asks for a tap and glows until it gets one. */
+.ibtn.ask{background:#fff;color:#0b0b10;border-color:#fff;box-shadow:0 0 0 0 rgba(167,123,255,.7);animation:askPulse 1.8s ease-out infinite}
+.ibtn.ask:hover{background:#fff}
+@keyframes askPulse{0%{box-shadow:0 0 0 0 rgba(167,123,255,.75)}80%,100%{box-shadow:0 0 0 14px rgba(167,123,255,0)}}
 .gate[hidden]{display:none}
 .gate .flat{width:64px;height:64px}
 .gate p{font:600 clamp(26px,4vw,40px)/1.1 var(--head);letter-spacing:-.03em}
@@ -218,6 +222,11 @@ h1{transition:font-size .9s var(--ease)}
 .perf::before{left:calc(clamp(18px,4vw,28px) * -1 - 7px)}.perf::after{right:calc(clamp(18px,4vw,28px) * -1 - 7px)}
 .invite label{display:block;margin:0 0 7px 2px;font:600 10.5px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
 .invite .row{gap:8px}
+.inv-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.inv-h label{margin-bottom:7px}
+.track{display:inline-flex;align-items:center;gap:4px;font:600 12px/1 var(--body);color:var(--lilac);text-decoration:none;transition:gap .2s var(--ease),color .2s}
+.track:hover{color:#fff;gap:7px}
+.track svg{width:13px;height:13px}
 .invite input{flex:1;min-width:0;height:42px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.09);background:rgba(0,0,0,.32);color:var(--mute);font-size:13px;outline:none}
 .invite .btn{height:42px;padding:0 18px;font-size:13.5px}
 .pass .linkbtn{margin:6px auto 0;min-height:32px;font-size:12px}
@@ -309,6 +318,7 @@ h1{transition:font-size .9s var(--ease)}
 @media (max-width:560px){
   .gift{gap:12px;padding:10px}
   .giftwrap.counting .gift{padding-right:96px}
+  .field input{font-size:16px} /* 16px: iPhone won't zoom in when the field is tapped */
   .row{flex-direction:column}
   .row .btn,.cta{width:100%}
   .pass-mid{grid-template-columns:44px 1fr;gap:12px}
@@ -378,7 +388,7 @@ h1{transition:font-size .9s var(--ease)}
 
   <nav class="social" id="social" aria-label="Asemdotts elsewhere" hidden></nav>
 
-  <footer class="foot"><span>© 2026 Asemdotts</span><span class="sep" aria-hidden="true"></span><span>We only email you about early access.</span><span class="sep" aria-hidden="true"></span><button class="linkbtn" id="replay" type="button">Watch the intro</button></footer>
+  <footer class="foot"><span>© 2026 Asemdotts</span><span class="sep" aria-hidden="true"></span><span>We only email you about early access.</span><span class="sep" aria-hidden="true"></span><button class="linkbtn" id="replay" type="button">Watch the intro</button><span class="sep" aria-hidden="true"></span><a class="linkbtn" href="playground.html">DottScript Playground</a></footer>
 
   <div class="wm" aria-hidden="true">
     <svg viewBox="0 0 1600 360" id="wm">
@@ -415,7 +425,7 @@ h1{transition:font-size .9s var(--ease)}
     </div>
     <div class="perf in" style="--d:2" aria-hidden="true"></div>
     <div class="invite in" style="--d:2">
-      <label for="invite">Invite your team</label>
+      <div class="inv-h"><label for="invite">Invite your team</label><a class="track" id="track" href="invites.html">Track invites<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
       <div class="row"><input id="invite" readonly><button class="btn ghost" id="copy" type="button"><span class="lbl">Copy link</span></button></div>
     </div>
     <div class="giftwrap" id="giftwrap"><div>
@@ -901,6 +911,7 @@ function wire(){
     if(busy)return
     const email=inp.value.trim(),bad=validate(email)
     if(bad){setError(bad);card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');inp.focus();return}
+    primeSurprise()
     busy=true;const btn=$('#join');btn.classList.add('loading');btn.setAttribute('aria-busy','true')
     try{await Promise.all([send(email,passCode(email)),wait(still.matches?0:700)])}
     catch(x){console.warn(x);setError('We couldn’t add you just now. Check your connection and try again.');btn.classList.remove('loading');btn.removeAttribute('aria-busy');busy=false;return}
@@ -931,6 +942,7 @@ function passNodes(rec,sg){
   const frag=$('#passT').content.cloneNode(true)
   frag.querySelector('#code').textContent=rec.code
   frag.querySelector('#who').textContent=rec.email
+  frag.querySelector('#track').href='invites.html?pass='+rec.code
   frag.querySelector('#invite').value=location.origin+location.pathname+'?ref='+rec.code.replace(/^ASD-/,'').replace('-','')
   let svg=''
   const pts=sg.nodes.map(n=>({x:Math.cos(n.a)*(20+n.rad*24),y:Math.sin(n.a)*(20+n.rad*24),s:n.size}))
@@ -990,6 +1002,13 @@ function celebrate(rec,fresh){
 // The pass grows a gift card; its orb drops in with a burst, counts down, then opens into the video.
 const surprise=$('#surprise'),svid=$('#svid'),sbar=$('#sbar')
 let countdown=0,surpriseSeen=false
+// iPhone Safari lets a video play with sound only if it was first started inside a tap. The surprise opens a few
+// seconds after the join tap, so start it (muted, then pause) during that tap; later play() calls are then allowed.
+function primeSurprise(){
+  if(!CONFIG.surprise||svid.dataset.primed)return
+  svid.dataset.primed='1';svid.preload='auto';svid.muted=true
+  const p=svid.play();if(p)p.then(()=>{svid.pause();svid.currentTime=0}).catch(()=>{})
+}
 function unwrapGift(fresh){
   const wrap=$('#giftwrap'),gift=$('#gift');if(!wrap||wrap.classList.contains('on'))return
   wrap.classList.add('on')
@@ -1016,8 +1035,8 @@ function openSurprise(){
   $('#spWord').innerHTML=[...'Surprise.'].map((c,i)=>'<span style="--i:'+i+'">'+c+'</span>').join('')
   surprise.classList.remove('playing','open');surprise.hidden=false;html.classList.add('intro-on')
   $('main').inert=true;pauseBtn.inert=true
-  svid.currentTime=0;svid.muted=false;syncSurpriseSound();sbar.style.width='0'
-  svid.preload='auto';svid.load()
+  primeSurprise()
+  svid.pause();svid.currentTime=0;svid.muted=false;syncSurpriseSound();sbar.style.width='0'
   void surprise.offsetWidth;surprise.classList.add('open')
   setTimeout(()=>$('#sclose').focus({preventScroll:true}),400)
   const start=()=>{
@@ -1041,7 +1060,7 @@ function closeSurprise(){
   cancelCountdown()
   $('#gift')?.focus({preventScroll:true})
 }
-function syncSurpriseSound(){const b=$('#ssound');b.querySelector('span').textContent=svid.muted?'Unmute':'Mute';b.querySelector('.wave').style.opacity=svid.muted?'.25':'1'}
+function syncSurpriseSound(){const b=$('#ssound');b.classList.toggle('ask',svid.muted);b.querySelector('span').textContent=svid.muted?'Tap for sound':'Mute';b.querySelector('.wave').style.opacity=svid.muted?'.25':'1'}
 svid.addEventListener('timeupdate',()=>{if(svid.duration)sbar.style.width=(svid.currentTime/svid.duration*100)+'%'})
 svid.addEventListener('ended',()=>setTimeout(closeSurprise,600))
 $('#sclose').onclick=closeSurprise
@@ -1049,7 +1068,9 @@ $('#ssound').onclick=()=>{svid.muted=!svid.muted;syncSurpriseSound()}
 $('#scc').onclick=()=>{const tr=svid.textTracks[0];if(!tr)return;const on=tr.mode!=='showing';tr.mode=on?'showing':'hidden';$('#scc').setAttribute('aria-pressed',String(on))
   // keep captions clear of the buttons in the bottom corner
   tr.oncuechange=()=>{for(const c of tr.cues||[])if(c.line!==-4)c.line=-4}}
-surprise.addEventListener('click',e=>{if(e.target===svid&&surprise.classList.contains('playing'))svid.paused?svid.play():svid.pause()})
+surprise.addEventListener('click',e=>{if(e.target!==svid||!surprise.classList.contains('playing'))return
+  if(svid.muted){svid.muted=false;syncSurpriseSound();if(svid.paused)svid.play().catch(()=>{});return} // first tap: sound on
+  svid.paused?svid.play():svid.pause()})
 
 /* ---------- Socials (only those with a URL) ---------- */
 const ICONS={
@@ -1084,8 +1105,10 @@ function startIntro(){
   vid.currentTime=0;vid.muted=false;vid.volume=1;syncSound()
   gate.hidden=true
   if(still.matches){showGate();return}
-  // Browsers allow sound only after the visitor has clicked something on the site; until then this is refused.
-  vid.play().then(()=>{gate.hidden=true;$('#skip').focus({preventScroll:true})}).catch(showGate)
+  // Browsers (phones above all) refuse to start with sound until the visitor taps. Then start muted
+  // and ask for a tap; only if even muted playback is refused (e.g. iPhone Low Power Mode) show the gate.
+  const playing=()=>{gate.hidden=true;$('#skip').focus({preventScroll:true})}
+  vid.play().then(playing).catch(()=>{vid.muted=true;syncSound();vid.play().then(playing).catch(showGate)})
 }
 function showGate(){vid.pause();gate.hidden=false;iplay.focus({preventScroll:true})}
 function endIntro(){
@@ -1098,10 +1121,11 @@ function endIntro(){
 }
 vid.addEventListener('timeupdate',()=>{if(vid.duration)ibar.style.width=(vid.currentTime/vid.duration*100)+'%'})
 vid.addEventListener('ended',endIntro)
+vid.addEventListener('click',()=>{if(vid.muted){vid.muted=false;syncSound();if(vid.paused)vid.play().catch(()=>{})}})
 vid.addEventListener('error',endIntro,true)
 $('#skip').onclick=endIntro
 iplay.onclick=()=>{vid.muted=false;syncSound();vid.play().then(()=>{gate.hidden=true;$('#skip').focus({preventScroll:true})}).catch(endIntro)}
-function syncSound(){soundBtn.querySelector('span').textContent=vid.muted?'Unmute':'Mute';soundBtn.querySelector('.wave').style.opacity=vid.muted?'.25':'1'}
+function syncSound(){soundBtn.classList.toggle('ask',vid.muted);soundBtn.querySelector('span').textContent=vid.muted?'Tap for sound':'Mute';soundBtn.querySelector('.wave').style.opacity=vid.muted?'.25':'1'}
 soundBtn.onclick=()=>{vid.muted=!vid.muted;syncSound()}
 addEventListener('keydown',e=>{if(e.key!=='Escape'||!html.classList.contains('intro-on'))return;if(!surprise.hidden)closeSurprise();else endIntro()})
 $('#replay').onclick=()=>startIntro()

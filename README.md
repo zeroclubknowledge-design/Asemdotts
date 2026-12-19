@@ -43,11 +43,30 @@ Use this instead of Supabase if you'd rather see the list in Google Sheets. Leav
 
 The sheet gets one row per email (**Joined at**, **Email**, **Pass code**, **Invited by**). Joining again with the
 same email adds nothing and still shows the pass. The URL is public by design, like a form: anyone who finds it can
-add rows, but nobody can read the sheet through it.
+add rows, and read invite counts per pass code (never emails), but nobody can read the sheet through it.
 
 **If you change `Code.gs` later**, the page keeps calling the old version until you use **Deploy → Manage
 deployments → (pencil) Edit → Version: New version → Deploy**. That keeps the same URL. A *New deployment* makes
 a new URL, which you'd then have to paste into `index.html` again.
+
+## Invites dashboard (`invites.html`)
+
+Each pass has a **Track invites** link to `invites.html?pass=ASD-XXXX-XXXX`. It shows how many people joined with
+that pass's invite link, a 30-day chart, the pass's rank among everyone inviting, and the waitlist size. Visitors can
+also open it from the menu and type their email or pass code. It shows counts only, never who joined.
+
+It reads them from the same Apps Script, so **after pulling this version, paste the new `google-sheets/Code.gs`
+into Apps Script and redeploy it as a new version** (steps above). Until then the dashboard says *Invite counts are
+almost ready*. To preview it with made-up numbers, open `invites.html?demo`.
+
+## Learn and Playground
+
+- `learn.html` is the knowledge base: what a Dott is, every part of DottScript, models, running it, every error
+  message with its fix, a cheat sheet, a click-to-build generator and a live checker.
+- `playground.html` is for practice: ten guided lessons whose goals tick off as you type, hints, solutions, a
+  simulated run with a Detailed switch, and free play. Progress is saved in the visitor's browser.
+- Both use `assets/dottscript.js`, a browser copy of the engine's compiler rules (DottScript 0.5). If the language
+  changes in `engine/src/compiler.ts`, update that file too. Nothing typed there leaves the browser.
 
 ## What gets stored
 
