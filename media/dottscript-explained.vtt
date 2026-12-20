@@ -41,16 +41,16 @@ Here’s how it works.
 Give your Dott a name and a version.
 
 11
-00:00:27.476 --> 00:00:32.271
-Each capability is one job: what it requires, and what it returns.
+00:00:27.476 --> 00:00:32.994
+Use a built-in capability, or write your own: one job, and the exact fields it returns.
 
 12
 00:00:33.014 --> 00:00:39.930
 The workflow sets the order: two jobs in parallel, then a strategy step, only when you ask for detail.
 
 13
-00:00:40.399 --> 00:00:44.280
-A model block names the traits a step needs. Not a vendor.
+00:00:40.399 --> 00:00:45.838
+A model block names the traits a step needs, and any of 22 providers can fill them.
 
 14
 00:00:45.937 --> 00:00:49.044
@@ -129,5 +129,5 @@ DottScript.
 Write it once. Trust every run.
 
 33
-00:01:58.399 --> 00:01:59.552
-Connect the Dotts.
+00:01:58.399 --> 00:02:00.687
+Intelligence, assembled and owned.
