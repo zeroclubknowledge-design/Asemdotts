@@ -199,6 +199,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     <a href="#workflow">Workflows and stages</a>
     <a href="#models">Choosing models</a>
     <a href="#skills">Using a Skill</a>
+    <a href="#custom">Your own capabilities</a>
     <a href="#limits">Memory and limits</a>
     <p>Hands on</p>
     <a href="#builder">Build one in clicks</a>
@@ -259,7 +260,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     <article id="capabilities" data-k="capability capabilities requires output contract market_research competitor_analysis business_strategy local_catalog">
       <span class="num-eyebrow">04</span>
       <h2>Capabilities</h2>
-      <p>A capability is one step, with a fixed contract: what it needs before it can run, and the type of result it gives back. In this version, three capabilities are available, and each must be declared exactly as below.</p>
+      <p>A capability is one step, with a fixed contract: what it needs before it can run, and the type of result it gives back. In this version, three capabilities are built in, and each must be declared exactly as below. You can also <a href="#custom">make your own</a>.</p>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th>Capability</th><th>requires</th><th>output</th></tr>
         <tr><td><code>market_research</code></td><td><code>[local_catalog]</code></td><td><code>MarketReport</code></td></tr>
@@ -343,8 +344,34 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
       <div class="note"><b>Good to know:</b> Asemdotts uses a Skill’s instructions. Scripts and other files in its folder are listed but never run. This page checks the <code>skill</code> line; real runs from Asemdotts Code or the command line apply it.</div>
     </article>
 
-    <article id="limits" data-k="memory limits resources max_parallel_tasks run_count user_workspace budget remember">
+    <article id="custom" data-k="custom capability capabilities own step job returns fields text list number yes_no define make create">
       <span class="num-eyebrow">08</span>
+      <h2>Your own capabilities</h2>
+      <p>Need a step the three built-in ones don’t cover, like pricing, a launch checklist or a hiring plan? Make it yourself. Give the capability a new name, then add a <code>job</code> that says what the step does and a <code>returns</code> block that lists the fields it hands back.</p>
+      <pre class="code" data-raw>capability pricing_plan {
+  requires: [market_research, competitor_analysis]
+  output: PricingPlan
+  job: "Propose three price tiers for the idea."
+  returns {
+    tiers: list "Three tiers, cheapest first"
+    middle_price: number "Monthly price of the middle tier"
+    reasoning: text "Why these prices fit"
+  }
+  model {
+    needs: [reasoning]
+  }
+}</pre>
+      <div class="steps">
+        <div class="step"><b>Fields you choose</b><p>Each field is a name, a type and a short description the model reads. Types are <code>text</code>, <code>list</code>, <code>number</code> and <code>yes_no</code>, with up to 12 fields.</p></div>
+        <div class="step"><b>Same guarantee</b><p>Whichever model runs the step must return exactly these fields. If one is missing, the step moves to the backup model, so later steps can always rely on them.</p></div>
+        <div class="step"><b>Chain them</b><p><code>requires</code> lists earlier steps, built in or your own, or <code>local_catalog</code>. The compiler checks the workflow runs it after them.</p></div>
+        <div class="step"><b>Like any step</b><p>A custom step can pin a <a href="#skills">Skill</a> and choose its <a href="#models">model</a>. Give it its own output name, like <code>PricingPlan</code>.</p></div>
+      </div>
+      <div class="note"><b>Try it:</b> open the <a href="playground.html">Playground</a>, go to Free play and load the <b>Your own step</b> example. Runs there use sample values in the shape your fields describe.</div>
+    </article>
+
+    <article id="limits" data-k="memory limits resources max_parallel_tasks run_count user_workspace budget remember">
+      <span class="num-eyebrow">09</span>
       <h2>Memory and limits</h2>
       <h3>Resources (required)</h3>
       <pre class="code" data-raw>resources { max_parallel_tasks: 2 }</pre>
@@ -355,7 +382,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     </article>
 
     <article id="builder" data-k="builder generate clicks no code create wizard">
-      <span class="num-eyebrow">09</span>
+      <span class="num-eyebrow">10</span>
       <h2>Build one in clicks</h2>
       <p>Pick what your Dott should do. The DottScript writes itself, always valid, and opens in the live checker.</p>
       <form class="build" id="build">
@@ -384,7 +411,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     </article>
 
     <article id="playground" data-k="playground checker live editor validate compile try test">
-      <span class="num-eyebrow">10</span>
+      <span class="num-eyebrow">11</span>
       <h2>Live checker</h2>
       <p>Type or paste DottScript. It is checked as you type, with the same rules as the Asemdotts compiler, and shows the workflow and which model each step would get with Anthropic connected. Nothing leaves your browser.</p>
       <div class="play">
@@ -404,7 +431,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     </article>
 
     <article id="run" data-k="run studio cli command line mcp claude code agent terminal install grant pack compile try plan">
-      <span class="num-eyebrow">11</span>
+      <span class="num-eyebrow">12</span>
       <h2>Run your Dott</h2>
       <p>The same Dott runs three ways. Pick the one that fits how you work.</p>
       <div class="tabs" role="tablist" aria-label="Ways to run a Dott">
@@ -448,14 +475,14 @@ node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
     </article>
 
     <article id="errors" data-k="errors error fix expected got invalid missing dependency parallel limit exceeded unconditional repeated version contract">
-      <span class="num-eyebrow">12</span>
+      <span class="num-eyebrow">13</span>
       <h2>Errors and fixes</h2>
       <p>The compiler stops at the first problem and says what it expected. Here is what each message means.</p>
       <div class="errs" id="errList"></div>
     </article>
 
     <article id="cheatsheet" data-k="cheat sheet grammar syntax reference summary">
-      <span class="num-eyebrow">13</span>
+      <span class="num-eyebrow">14</span>
       <h2>Cheat sheet</h2>
       <pre class="code" data-raw><span class="k">dott</span> Name {
   <span class="k">version</span>: <span class="s">"1.0.0"</span>
@@ -463,6 +490,10 @@ node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
   <span class="k">capability</span> step_name {              <span class="c">// one or more</span>
     <span class="k">requires</span>: [a, b]
     <span class="k">output</span>: <span class="t">ResultType</span>
+    <span class="k">job</span>: <span class="s">"What the step does."</span>         <span class="c">// your own step only</span>
+    <span class="k">returns</span> {                          <span class="c">// your own step only</span>
+      field_name: <span class="t">text</span> <span class="s">"What goes here"</span>   <span class="c">// text, list, number, yes_no</span>
+    }
     <span class="k">skill</span>: <span class="s">"skill-name@1.0.0"</span>         <span class="c">// optional</span>
     <span class="k">model</span> {                            <span class="c">// optional</span>
       <span class="k">needs</span>: [reasoning, fast]
@@ -482,19 +513,20 @@ node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
   <span class="k">resources</span> { <span class="k">max_parallel_tasks</span>: <span class="n">2</span> }                 <span class="c">// 1 to 4</span>
 }</pre>
       <ul>
-        <li>Names: letters, digits and <code>_</code>, starting with a letter or <code>_</code>.</li>
+        <li>Names: letters, digits and <code>_</code>, starting with a letter or <code>_</code>. Your own capabilities and fields use lowercase.</li>
         <li>Strings use double quotes. Files can be up to 64 KB.</li>
       </ul>
     </article>
 
     <article id="vs" data-k="prompt skills compare why difference versus vs">
-      <span class="num-eyebrow">14</span>
+      <span class="num-eyebrow">15</span>
       <h2>Dotts vs prompts and Skills</h2>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th></th><th>Prompt</th><th>Skill</th><th>Dott</th></tr>
         <tr><td>Steps and order</td><td>Hoped for</td><td>Described in text</td><td><span class="dot"></span> Enforced</td></tr>
         <tr><td>Checked before it runs</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Compiled with line:column errors</td></tr>
         <tr><td>Model choice</td><td>Whatever you’re using</td><td>Whatever you’re using</td><td><span class="dot"></span> By needs, with fallbacks</td></tr>
+        <tr><td>Steps you define</td><td>In prose, unchecked</td><td>In prose, unchecked</td><td><span class="dot"></span> With fields every model must return</td></tr>
         <tr><td>Uses your Skills</td><td><span class="dot no"></span></td><td>It is one</td><td><span class="dot"></span> Pinned per step, by version</td></tr>
         <tr><td>Limits</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Parallel limit and step budget</td></tr>
         <tr><td>Signed, with run history</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Every run recorded</td></tr>
@@ -525,7 +557,7 @@ $$('.call').forEach(c=>{const[a,b]=c.dataset.lines.split('-').map(Number)
 $('#modelTbl').innerHTML='<tr><th>Model</th>'+TRAITS.map(t=>'<th>'+t.replace('_',' ')+'</th>').join('')+'</tr>'+MODELS.map(m=>'<tr><td><b>'+m.name+'</b><br><code>'+m.id+'</code></td>'+TRAITS.map(t=>'<td><span class="dot'+(m.traits.includes(t)?'':' no')+'" role="img" aria-label="'+(m.traits.includes(t)?'yes':'no')+'"></span></td>').join('')+'</tr>').join('')
 
 /* Errors list */
-const ERRS=[['1:5 expected {, got :','A missing brace, colon or keyword, or a field out of order.'],['Invalid version','Use three numbers: <code>"1.0.0"</code>.'],['Invalid capability contract business_strategy','The requires list or output doesn’t match the capability’s contract.'],['Missing earlier dependency market_research','A step runs before something it needs.'],['Parallel limit exceeded','A parallel stage is bigger than max_parallel_tasks.'],['Unknown or repeated task market_reserch','A typo, or the same step twice.'],['Workflow must execute each capability once','A declared step never runs.'],['Expected an unconditional stage','Every stage is if detailed.'],['Unknown or repeated model need in market_research','A trait name is wrong or listed twice.'],['Fallback must differ from prefer in market_research','prefer and fallback are the same.'],['Invalid skill "market-sizing" in market_research','A skill line needs a name and an exact version: <code>"market-sizing@1.0.0"</code>.'],['Unknown skill "market-sizing" in market_research','No <code>skills/market-sizing/SKILL.md</code> in the project. Shown when you check or run the Dott.'],['Skill market-sizing is version 1.1.0, but market_research asks for 1.2.0','Update the skill line, or the Skill’s version.']]
+const ERRS=[['1:5 expected {, got :','A missing brace, colon or keyword, or a field out of order.'],['Invalid version','Use three numbers: <code>"1.0.0"</code>.'],['Invalid capability contract business_strategy','The requires list or output doesn’t match the capability’s contract.'],['Unknown capability pricing_plan','Not a built-in step. Fix the spelling, or <a href="#custom">make it your own</a> with <code>job</code> and <code>returns</code>.'],['Add a returns block to pricing_plan','Your own step must list at least one field it returns.'],['Output MarketReport belongs to a built-in capability','Give your step its own output name, like <code>PricingPlan</code>.'],['Missing earlier dependency market_research','A step runs before something it needs.'],['Parallel limit exceeded','A parallel stage is bigger than max_parallel_tasks.'],['Unknown or repeated task market_reserch','A typo, or the same step twice.'],['Workflow must execute each capability once','A declared step never runs.'],['Expected an unconditional stage','Every stage is if detailed.'],['Unknown or repeated model need in market_research','A trait name is wrong or listed twice.'],['Fallback must differ from prefer in market_research','prefer and fallback are the same.'],['Invalid skill "market-sizing" in market_research','A skill line needs a name and an exact version: <code>"market-sizing@1.0.0"</code>.'],['Unknown skill "market-sizing" in market_research','No <code>skills/market-sizing/SKILL.md</code> in the project. Shown when you check or run the Dott.'],['Skill market-sizing is version 1.1.0, but market_research asks for 1.2.0','Update the skill line, or the Skill’s version.']]
 $('#errList').innerHTML=ERRS.map(([m,s])=>'<details><summary>'+esc(m)+'</summary><div><p>'+s+'</p><p style="margin-top:6px">'+helpFor(m)+'</p></div></details>').join('')
 
 /* ---------- Playground ---------- */

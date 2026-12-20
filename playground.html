@@ -161,6 +161,7 @@ body{overflow:hidden}
 .card{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:12.5px;color:var(--mute);animation:rise .45s var(--ease) both}
 .card b{display:block;font:600 13px var(--head);color:var(--ink);margin-bottom:3px}
 .card em{font-style:normal;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--warn)}
+.card .fl{font:500 11.5px var(--mono);color:var(--c-kw)}
 
 /* ---------- Celebration ---------- */
 #party{position:fixed;inset:0;z-index:50;pointer-events:none}
@@ -348,6 +349,15 @@ const LESSONS=[
  goals:[['Add the memory block',a=>!!a&&a.memory],['It compiles',a=>!!a]],
  hints:['Order matters: workflow, then memory, then resources.'],
  solution:null},
+{id:'custom',title:'Your own step',lead:'Beyond the three built-in steps, you can define your own.',
+ body:'<p>Add a step called <code>launch_checklist</code> that runs after <code>business_strategy</code>. A step of your own needs a <code>job</code>, what it does, and a <code>returns</code> block listing the fields it hands back:</p><p><code>job: "Turn the strategy into five launch tasks."</code><br><code>returns { steps: list "Five tasks, in order" }</code></p><p>Field types are <code>text</code>, <code>list</code>, <code>number</code> and <code>yes_no</code>. Every model must return exactly these fields. Then add it to the workflow.</p>',
+ starter:null,
+ goals:[['Add launch_checklist with a job',(a,s)=>/capability\s+launch_checklist\s*\{[^}]*?\bjob\s*:\s*"[^"]+"/.test(s)],
+  ['Give it two or more fields',(a,s)=>{const m=/capability\s+launch_checklist\s*\{[\s\S]*?\breturns\s*\{([^}]*)\}/.exec(s);return!!m&&(m[1].match(/^\s*[a-z]\w*\s*:/gm)||[]).length>=2}],
+  ['It requires business_strategy',a=>!!capOf(a,'launch_checklist')?.requires.includes('business_strategy')],
+  ['It compiles',a=>!!a],['Press Run',(a,s,x)=>x.runs.some(r=>r.ok)]],
+ hints:['Put <code>job</code> and <code>returns</code> right after <code>output</code>. Give the output its own name, like <code>LaunchChecklist</code>.','Add <code>then { launch_checklist }</code> to the workflow, after the strategy stage. If the strategy stage starts with <code>if detailed</code>, start yours with it too.'],
+ solution:null},
 {id:'debug',title:'Debug challenge',lead:'Someone handed you a broken Dott. Fix it.',
  body:'<p>This Dott has three mistakes. The checker shows one at a time, with the line. Read each message, fix it, and keep going until it compiles.</p>',
  starter:EX.broken,
@@ -360,7 +370,11 @@ LESSONS.forEach((l,i)=>{if(!l.starter)l.starter=LESSONS[i-1].solution})
 LESSONS.find(l=>l.id==='cheap').solution=LESSONS.find(l=>l.id==='prefer').solution.replace(C.c,C.c.replace('output: CompetitorReport','output: CompetitorReport\n    model { needs: [fast] }'))
 LESSONS.find(l=>l.id==='memory').starter=LESSONS.find(l=>l.id==='cheap').solution
 LESSONS.find(l=>l.id==='memory').solution=LESSONS.find(l=>l.id==='cheap').solution.replace('  resources {','  memory { scope: user_workspace retain: run_count }\n  resources {')
-LESSONS.push({id:'free',title:'Free play',lead:'Everything you’ve learned, on one page.',body:'<p>Write any Dott you like. It is checked as you type, and saved in this browser.</p><p>Load an example to start: <a href="#" data-ex="research">research</a>, <a href="#" data-ex="adaptive">adaptive</a>, <a href="#" data-ex="models">with models</a>.</p>',starter:EX.models,goals:[],hints:[],solution:null,free:true})
+// Your own step: starts from the memory lesson, adds launch_checklist after the strategy stage.
+{const m=LESSONS.find(l=>l.id==='memory').solution,L=LESSONS.find(l=>l.id==='custom'),ln=m.split('\n').find(l=>/\{\s*business_strategy\s*\}/.test(l))
+ L.starter=m
+ L.solution=m.replace('  workflow','  capability launch_checklist {\n    requires: [business_strategy]\n    output: LaunchChecklist\n    job: "Turn the strategy into the first five things to do before launch."\n    returns {\n      steps: list "Five concrete tasks, in order"\n      ready_in_a_month: yes_no "Whether a small team could finish them in a month"\n    }\n  }\n  workflow').replace(ln,ln+'\n'+ln.replace('business_strategy','launch_checklist'))}
+LESSONS.push({id:'free',title:'Free play',lead:'Everything you’ve learned, on one page.',body:'<p>Write any Dott you like. It is checked as you type, and saved in this browser.</p><p>Load an example to start: <a href="#" data-ex="research">research</a>, <a href="#" data-ex="adaptive">adaptive</a>, <a href="#" data-ex="models">with models</a>, <a href="#" data-ex="custom">your own step</a>.</p>',starter:EX.models,goals:[],hints:[],solution:null,free:true})
 
 /* ---------- Progress, saved in this browser ---------- */
 const KEY='asemdotts.playground.v1'
@@ -469,6 +483,12 @@ function resetOutput(){$('#con').innerHTML='<span class="m">Press Run to simulat
 const SAMPLE={market_research:['MarketReport','Office parks with 500+ staff, few coffee options within a 5-minute walk. Peak demand 8–10am.'],
   competitor_analysis:['CompetitorReport','Two chains nearby, both with queues at peak. No mobile carts. Average latte price: 4.20.'],
   business_strategy:['StrategyDocument','Launch at the two busiest parks, pre-order by app, price at 3.80, add a lunch route in month two.']}
+// A step of your own gets sample values in the shape its returns block describes.
+function sampleOf(c,idea){
+  if(SAMPLE[c.name])return SAMPLE[c.name]
+  const w=n=>n.replace(/_/g,' ')
+  return[c.output,c.custom.returns.map(f=>'<span class="fl">'+esc(f.name)+'</span> '+esc(f.type==='list'?'Sample '+w(f.name)+' 1, Sample '+w(f.name)+' 2':f.type==='number'?'100':f.type==='yes_no'?'yes':'Sample '+w(f.name))).join('<br>')]
+}
 let running=false
 const sleep=ms=>new Promise(r=>setTimeout(r,still.matches?0:ms))
 async function runIt(){
@@ -494,8 +514,9 @@ async function runIt(){
       log('<span class="m">  ↳ '+t+' on '+(b.m?b.m.name:'sample')+'…</span>')
       await sleep(ms)
       n?.classList.remove('running');n?.classList.add('done');steps++
-      log('<span class="g">  ✓ '+t+'</span> <span class="m">'+(ms/1000).toFixed(1)+'s → '+SAMPLE[t][0]+'</span>')
-      res.insertAdjacentHTML('beforeend','<div class="card"><em>Sample data</em><b>'+SAMPLE[t][0]+'</b>'+SAMPLE[t][1]+'</div>')
+      const smp=sampleOf(capOf(a,t))
+      log('<span class="g">  ✓ '+t+'</span> <span class="m">'+(ms/1000).toFixed(1)+'s → '+esc(smp[0])+'</span>')
+      res.insertAdjacentHTML('beforeend','<div class="card"><em>Sample data'+(SAMPLE[t]?'':' · your fields')+'</em><b>'+esc(smp[0])+'</b>'+smp[1]+'</div>')
     }))
   }
   log('<span class="g">✓ Done</span> <span class="m">· '+steps+(steps===1?' step':' steps')+' · '+((performance.now()-t0)/1000).toFixed(1)+'s · sample data, nothing was sent</span>')
