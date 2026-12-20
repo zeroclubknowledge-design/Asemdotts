@@ -112,6 +112,8 @@ const MODELS=[
   {id:'claude-haiku-5-5',name:'Claude Haiku 5.5',p:'anthropic',traits:['fast','long_context','vision','structured_output'],price:[0.1,0.5]},
   {id:'claude-fable-5-2',name:'Claude Fable 5.2',p:'anthropic',traits:['reasoning','web_search','long_context','vision','structured_output'],price:[8,40]},
   {id:'asemdotts-sample',name:'Offline sample',p:'asemdotts',traits:['structured_output'],price:[0,0]}]
+// A Skill reference: a lowercase name and an exact version, same rule as engine/src/compiler.ts.
+const SKILL_REF=/^([a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?)@((?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*))$/
 class DottError extends Error{constructor(m,line){super(m);this.line=line}}
 function parse(src){
   if(new TextEncoder().encode(src).length>65536)throw new DottError('Source exceeds 64 KiB')
@@ -126,10 +128,12 @@ function parse(src){
   take('dott');const name=id();take('{');field('version');const version=quoted();field('description');const description=quoted()
   const caps=[]
   while(peek()==='capability'){const at=lineOf(i);take('capability');const n=id();take('{');field('requires');take('[');const req=[id()]
-    while(peek()===','){take(',');req.push(id())}take(']');field('output');const out=id();let model
+    while(peek()===','){take(',');req.push(id())}take(']');field('output');const out=id();let skill
+    if(peek()==='skill'){field('skill');skill=quoted()}
+    let model
     if(peek()==='model'){take('model');take('{');field('needs');take('[');const needs=[id()];while(peek()===','){take(',');needs.push(id())}take(']');model={needs}
       if(peek()==='prefer'){field('prefer');model.prefer=quoted()}if(peek()==='fallback'){field('fallback');model.fallback=quoted()}take('}')}
-    take('}');caps.push({name:n,requires:req,output:out,model,line:at})}
+    take('}');caps.push({name:n,requires:req,output:out,skill,model,line:at})}
   const wline=lineOf(i);take('workflow');const workflow=id();take('{');field('input');const input=id();take('execute');take('{')
   const stages=[],detailed=[]
   while(peek()!=='}'){if(peek()==='if'){take('if');take('detailed');detailed.push(stages.length)}
@@ -153,6 +157,7 @@ function compile(src){
       if(new Set(needs).size!==needs.length||needs.some(t=>!TRAITS.includes(t)))throw new DottError('Unknown or repeated model need in '+c.name+'. Use '+TRAITS.join(', '),c.line)
       for(const m of[prefer,fallback])if(m!==undefined&&!/^[a-z0-9][a-z0-9.-]{1,62}$/.test(m))throw new DottError('Invalid model id "'+m+'" in '+c.name,c.line)
       if(prefer!==undefined&&prefer===fallback)throw new DottError('Fallback must differ from prefer in '+c.name,c.line)}
+    if(c.skill!==undefined&&!SKILL_REF.test(c.skill))throw new DottError('Invalid skill "'+c.skill+'" in '+c.name+'. Use a name and an exact version, like "market-sizing@1.0.0"',c.line)
     dec.set(c.name,req)}
   const opt=new Set(),done=new Set()
   for(const[k,st]of a.stages.entries()){const cond=a.detailed.includes(k);if(cond)st.forEach(t=>opt.add(t))
@@ -176,6 +181,7 @@ function bind(c){
 const HELP=[
   [/expected (.+), got (.+)/,m=>'The checker expected <code>'+esc(m[1].replace(/^\/\^?|\$?\/$/g,''))+'</code> here but found <code>'+esc(m[2])+'</code>. Check the spelling, a missing brace or colon, and that the fields are in the right order.'],
   [/Invalid version/,()=>'Use three whole numbers with no leading zeros, like <code>"1.0.0"</code>.'],
+  [/Invalid skill "(.*)" in (\w+)/,m=>'A <code>skill</code> line needs a lowercase name, an <code>@</code> and an exact version, like <code>"market-sizing@1.0.0"</code>. '+(m[1]?'<code>'+esc(m[1])+'</code> isn’t in that form.':'')],
   [/Invalid capability contract (\w+)/,m=>CONTRACTS[m[1]]?'Declare <code>'+m[1]+'</code> exactly as: requires <code>['+CONTRACTS[m[1]].requires.join(', ')+']</code>, output <code>'+CONTRACTS[m[1]].output+'</code>.':'<code>'+esc(m[1])+'</code> isn’t an available capability. Use market_research, competitor_analysis or business_strategy.'],
   [/Missing earlier dependency (\w+)/,m=>'A step needs <code>'+m[1]+'</code> first. Declare it, and run it in an earlier stage. A step that always runs can’t depend on an <code>if detailed</code> one.'],
   [/Parallel limit exceeded/,()=>'A parallel stage has more steps than <code>max_parallel_tasks</code>. Raise the limit (up to 4) or split the stage.'],
@@ -193,7 +199,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function helpFor(msg){for(const[re,f]of HELP){const m=msg.match(re);if(m)return f(m)}return''}
 
 /* ---------- Syntax highlighting ---------- */
-const KW=new Set('dott version description capability requires output model needs prefer fallback workflow input execute parallel then if detailed memory scope retain resources max_parallel_tasks'.split(' '))
+const KW=new Set('dott version description capability requires output skill model needs prefer fallback workflow input execute parallel then if detailed memory scope retain resources max_parallel_tasks'.split(' '))
 function hl(src){
   return src.replace(/(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*")|([A-Za-z_]\w*)|(\d+)|([&<>])/g,(m,c,s,w,n,x)=>
     c?'<span class="c">'+esc(c)+'</span>':s?'<span class="s">'+esc(s)+'</span>':w?(KW.has(w)?'<span class="k">'+w+'</span>':/^[A-Z]/.test(w)?'<span class="t">'+w+'</span>':w):n?'<span class="n">'+n+'</span>':esc(x))

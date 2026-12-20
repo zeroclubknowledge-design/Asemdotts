@@ -21,6 +21,8 @@
   --bg:#060606;--ink:#f4f2f7;--mute:rgba(240,236,248,.66);--faint:rgba(240,236,248,.44);
   --line:rgba(255,255,255,.12);
   --deep:#5b2ef0;--violet:#a77bff;--pink:#ff9ad5;--lilac:#c9b4ff;
+  /* Status colours: one shade each, with a dark ink for text on top */
+  --good:#7dffb0;--good-ink:#06210f;--warn:#ffd36e;--warn-ink:#1a1200;--bad:#ff8c8c;--bad-ink:#2a0606;
   --brand:linear-gradient(90deg,#5b2ef0,#a77bff 55%,#ff9ad5);
   --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
   --head:'Space Grotesk',system-ui,sans-serif;--body:Montserrat,system-ui,sans-serif;
@@ -146,8 +148,8 @@ form{margin-top:24px}
 .field input:focus+label,.field input:not(:placeholder-shown)+label{top:15px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--lilac)}
 .field input.vanish{color:transparent;caret-color:transparent}
 .field[aria-invalid=true] input,.field[aria-invalid=true] input:focus{border-color:rgba(255,110,110,.8);box-shadow:0 0 0 4px rgba(255,90,90,.14)}
-.field[aria-invalid=true] label{color:#ff9c9c!important}
-.err{min-height:20px;margin:8px 0 0 21px;font-size:13px;color:#ffa3a3}
+.field[aria-invalid=true] label{color:var(--bad)!important}
+.err{min-height:20px;margin:8px 0 0 21px;font-size:13px;color:var(--bad)}
 
 /* Buttons */
 .btn{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border:0;border-radius:99px;cursor:pointer;overflow:hidden;
@@ -207,7 +209,7 @@ h1{transition:font-size .9s var(--ease)}
 @keyframes foil{to{background-position:-200% 0}}
 .pass-top{display:flex;align-items:center;justify-content:space-between;gap:12px;white-space:nowrap}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 10.5px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--lilac)}
-.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:#7dffb0;box-shadow:0 0 10px #7dffb0}
+.eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--good);box-shadow:0 0 10px var(--good)}
 .code{font:600 clamp(16px,2.2vw,19px)/1 var(--head);letter-spacing:.08em;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,#fff,#c9b4ff 55%,#ff9ad5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pass-mid{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:center;margin-top:16px}
 .sigil{width:52px;height:52px;overflow:visible;filter:drop-shadow(0 0 12px rgba(167,123,255,.55))}

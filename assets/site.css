@@ -4,7 +4,11 @@
 :root{
   --bg:#060606;--panel:#0d0b14;--ink:#f4f2f7;--mute:rgba(240,236,248,.66);--faint:rgba(240,236,248,.44);
   --line:rgba(255,255,255,.1);--line2:rgba(255,255,255,.16);
-  --deep:#5b2ef0;--violet:#a77bff;--pink:#ff9ad5;--lilac:#c9b4ff;--good:#7dffb0;
+  --deep:#5b2ef0;--violet:#a77bff;--pink:#ff9ad5;--lilac:#c9b4ff;
+  /* Status colours: one shade each, with a dark ink for text on top */
+  --good:#7dffb0;--good-ink:#06210f;--warn:#ffd36e;--warn-ink:#1a1200;--bad:#ff8c8c;--bad-ink:#2a0606;
+  /* Code colours, shared by Learn and the Playground */
+  --code:#d8d2e6;--code-bg:#09070f;--c-kw:var(--lilac);--c-str:#ffb8de;--c-com:#6f6886;--c-num:var(--good);--c-type:#9fd8ff;
   --brand:linear-gradient(90deg,#5b2ef0,#a77bff 55%,#ff9ad5);
   --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
   --head:'Space Grotesk',system-ui,sans-serif;--body:Montserrat,system-ui,sans-serif;--mono:ui-monospace,'Cascadia Code',Consolas,monospace;

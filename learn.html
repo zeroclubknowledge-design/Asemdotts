@@ -52,12 +52,12 @@ article b,article strong{color:var(--ink);font-weight:600}
 code{font:500 .88em var(--mono);padding:2px 6px;border-radius:6px;background:rgba(167,123,255,.12);color:#e6dcff}
 .num-eyebrow{font:600 12px/1 var(--head);letter-spacing:.1em;color:var(--violet)}
 
-pre.code{position:relative;margin-top:16px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:#09070f;overflow:auto;font:500 13.5px/1.7 var(--mono);color:#d8d2e6;tab-size:2}
+pre.code{position:relative;margin-top:16px;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--code-bg);overflow:auto;font:500 13.5px/1.7 var(--mono);color:var(--code);tab-size:2}
 pre.code .ln{display:block;padding:0 10px;margin:0 -10px;border-radius:6px;transition:background .25s}
 pre.code .ln.hl{background:rgba(167,123,255,.16)}
 .copy{position:absolute;top:10px;right:10px;height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font:500 12px var(--body);cursor:pointer;color:var(--mute)}
 .copy:hover{color:var(--ink)}
-.k{color:#c9b4ff}.s{color:#ffb8de}.c{color:#6f6886;font-style:italic}.n{color:#7dffb0}.t{color:#9fd8ff}
+.k{color:var(--c-kw)}.s{color:var(--c-str)}.c{color:var(--c-com);font-style:italic}.n{color:var(--c-num)}.t{color:var(--c-type)}
 
 /* Anatomy: callouts light up their lines */
 .anat{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-top:18px;align-items:start}
@@ -91,14 +91,14 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
 .step p{margin-top:4px;font-size:14px;color:var(--mute)}
 
 /* Workflow diagram (used in the article and the playground) */
-.flow{display:flex;align-items:stretch;gap:0;margin-top:18px;padding:18px;border-radius:16px;border:1px solid var(--line);background:#09070f;overflow:auto}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:18px;padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--code-bg);overflow:auto}
 .stage{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;min-width:170px;padding:12px;border-radius:14px;border:1px dashed transparent}
 .stage.opt{border-color:rgba(255,211,110,.4)}
 .stage .lbl{font:600 10px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
-.stage.opt .lbl{color:#ffd36e}
+.stage.opt .lbl{color:var(--warn)}
 .node{padding:10px 12px;border-radius:12px;border:1px solid rgba(201,180,255,.3);background:linear-gradient(180deg,rgba(91,46,240,.24),rgba(91,46,240,.08));font:600 13px var(--head);opacity:0;transform:scale(.85);animation:nodeIn .6s var(--spring) forwards;animation-delay:calc(var(--i) * 110ms)}
 .node small{display:block;margin-top:3px;font:500 11px var(--body);color:var(--mute)}
-.node small b{color:#9fd8ff;font-weight:500}
+.node small b{color:var(--c-type);font-weight:500}
 @keyframes nodeIn{to{opacity:1;transform:none}}
 .arrow{flex:none;align-self:center;width:44px;height:2px;margin:0 4px;background:linear-gradient(90deg,rgba(167,123,255,.2),rgba(167,123,255,.8));position:relative;overflow:hidden}
 .arrow::after{content:'';position:absolute;top:-1px;left:-30%;width:30%;height:4px;background:linear-gradient(90deg,transparent,#ffe1f3,transparent);animation:flowDot 1.8s linear infinite}
@@ -106,26 +106,26 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
 
 /* Playground */
 .play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:18px}
-.ed{position:relative;border-radius:16px;border:1px solid var(--line);background:#09070f;overflow:hidden}
+.ed{position:relative;border-radius:16px;border:1px solid var(--line);background:var(--code-bg);overflow:hidden}
 .ed-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--faint)}
 .ed-bar select{min-width:0;max-width:150px}
 .ed-bar select,.ed-bar button{height:30px;padding:0 12px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.05);font:500 12px var(--body);color:var(--ink);cursor:pointer}
 .ed-bar .sp{flex:1}
 .ed-body{position:relative;height:440px;overflow:auto}
 .ed-body pre,.ed-body textarea{margin:0;padding:16px 16px 16px 52px;font:500 13px/1.7 var(--mono);white-space:pre;tab-size:2;min-height:100%;border:0}
-.ed-body pre{position:absolute;inset:0;pointer-events:none;color:#d8d2e6;overflow:visible}
+.ed-body pre{position:absolute;inset:0;pointer-events:none;color:var(--code);overflow:visible}
 .ed-body textarea{position:relative;display:block;width:100%;height:100%;resize:none;background:transparent;color:transparent;caret-color:#fff;outline:none;overflow:hidden}
 .ed-body textarea::selection{background:rgba(167,123,255,.35);color:transparent}
 .gut{position:absolute;left:0;top:0;width:40px;padding:16px 0;text-align:right;font:500 13px/1.7 var(--mono);color:rgba(255,255,255,.2);pointer-events:none}
 .gut span{display:block;padding-right:8px}
-.gut span.bad{color:#ff8c8c;background:rgba(255,90,90,.12)}
+.gut span.bad{color:var(--bad);background:rgba(255,90,90,.12)}
 .out{display:grid;gap:14px;align-content:start}
 .status{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:border-color .3s,background .3s}
 .status.ok{border-color:rgba(125,255,176,.35);background:rgba(125,255,176,.06)}
 .status.bad{border-color:rgba(255,120,120,.4);background:rgba(255,90,90,.07)}
 .status i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 13px var(--body);font-style:normal}
-.status.ok i{background:var(--good);color:#06210f}
-.status.bad i{background:#ff7d7d;color:#2a0606}
+.status.ok i{background:var(--good);color:var(--good-ink)}
+.status.bad i{background:var(--bad);color:var(--bad-ink)}
 .status b{font:600 14.5px var(--head)}
 .status p{margin-top:3px;font-size:13px;color:var(--mute)}
 .status code{font-size:12px}
@@ -154,7 +154,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
 .errs{margin-top:16px;display:grid;gap:8px}
 .errs details{border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02);transition:border-color .2s}
 .errs details[open]{border-color:rgba(201,180,255,.35)}
-.errs summary{list-style:none;cursor:pointer;padding:13px 16px;font:500 13px var(--mono);color:#ffb3b3;display:flex;justify-content:space-between;gap:12px}
+.errs summary{list-style:none;cursor:pointer;padding:13px 16px;font:500 13px var(--mono);color:var(--bad);display:flex;justify-content:space-between;gap:12px}
 .errs summary::-webkit-details-marker{display:none}
 .errs summary::after{content:'+';color:var(--faint);font:400 18px/1 var(--body);transition:transform .3s var(--ease)}
 .errs details[open] summary::after{transform:rotate(45deg)}
@@ -198,6 +198,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     <a href="#capabilities">Capabilities</a>
     <a href="#workflow">Workflows and stages</a>
     <a href="#models">Choosing models</a>
+    <a href="#skills">Using a Skill</a>
     <a href="#limits">Memory and limits</a>
     <p>Hands on</p>
     <a href="#builder">Build one in clicks</a>
@@ -321,8 +322,29 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
       <div class="note"><b>Good to know:</b> a step that needs <code>web_search</code> can be tried locally, but can’t run inside a workspace yet, since workspaces can only grant <code>local_catalog</code>.</div>
     </article>
 
-    <article id="limits" data-k="memory limits resources max_parallel_tasks run_count user_workspace budget remember">
+    <article id="skills" data-k="skill skills SKILL.md method style checklist version claude code pin">
       <span class="num-eyebrow">07</span>
+      <h2>Using a Skill</h2>
+      <p>A Skill tells a step <b>how</b> to do its work: your method, house style or checklist. It’s a folder with a <code>SKILL.md</code> file, the same format Claude Code uses. Pin one to a step with a <code>skill</code> line after <code>output</code>, using its name and exact version:</p>
+      <pre class="code" data-raw>capability market_research {
+  requires: [local_catalog]
+  output: MarketReport
+  skill: "market-sizing@1.2.0"
+  model {
+    needs: [reasoning]
+  }
+}</pre>
+      <div class="steps">
+        <div class="step"><b>Where Skills live</b><p>In <code>skills/</code> or <code>.claude/skills/</code> next to your Dotts. Add a <code>version</code> to a Skill’s front matter and the Skills you already use work as they are.</p></div>
+        <div class="step"><b>Checked before it runs</b><p>If the Skill is missing, or the folder holds another version, the Dott stops with an error naming the step.</p></div>
+        <div class="step"><b>Signed into the Dott</b><p>Packing a Dott signs the Skill’s text into it, so an installed Dott never changes when someone edits the file later.</p></div>
+        <div class="step"><b>Method, not order</b><p>The Skill shapes how the step works. The workflow still decides which steps run and in what order, and the step still returns its own result.</p></div>
+      </div>
+      <div class="note"><b>Good to know:</b> Asemdotts uses a Skill’s instructions. Scripts and other files in its folder are listed but never run. This page checks the <code>skill</code> line; real runs from Asemdotts Code or the command line apply it.</div>
+    </article>
+
+    <article id="limits" data-k="memory limits resources max_parallel_tasks run_count user_workspace budget remember">
+      <span class="num-eyebrow">08</span>
       <h2>Memory and limits</h2>
       <h3>Resources (required)</h3>
       <pre class="code" data-raw>resources { max_parallel_tasks: 2 }</pre>
@@ -333,7 +355,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     </article>
 
     <article id="builder" data-k="builder generate clicks no code create wizard">
-      <span class="num-eyebrow">08</span>
+      <span class="num-eyebrow">09</span>
       <h2>Build one in clicks</h2>
       <p>Pick what your Dott should do. The DottScript writes itself, always valid, and opens in the live checker.</p>
       <form class="build" id="build">
@@ -362,7 +384,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     </article>
 
     <article id="playground" data-k="playground checker live editor validate compile try test">
-      <span class="num-eyebrow">09</span>
+      <span class="num-eyebrow">10</span>
       <h2>Live checker</h2>
       <p>Type or paste DottScript. It is checked as you type, with the same rules as the Asemdotts compiler, and shows the workflow and which model each step would get with Anthropic connected. Nothing leaves your browser.</p>
       <div class="play">
@@ -382,7 +404,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
     </article>
 
     <article id="run" data-k="run studio cli command line mcp claude code agent terminal install grant pack compile try plan">
-      <span class="num-eyebrow">10</span>
+      <span class="num-eyebrow">11</span>
       <h2>Run your Dott</h2>
       <p>The same Dott runs three ways. Pick the one that fits how you work.</p>
       <div class="tabs" role="tablist" aria-label="Ways to run a Dott">
@@ -426,14 +448,14 @@ node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
     </article>
 
     <article id="errors" data-k="errors error fix expected got invalid missing dependency parallel limit exceeded unconditional repeated version contract">
-      <span class="num-eyebrow">11</span>
+      <span class="num-eyebrow">12</span>
       <h2>Errors and fixes</h2>
       <p>The compiler stops at the first problem and says what it expected. Here is what each message means.</p>
       <div class="errs" id="errList"></div>
     </article>
 
     <article id="cheatsheet" data-k="cheat sheet grammar syntax reference summary">
-      <span class="num-eyebrow">12</span>
+      <span class="num-eyebrow">13</span>
       <h2>Cheat sheet</h2>
       <pre class="code" data-raw><span class="k">dott</span> Name {
   <span class="k">version</span>: <span class="s">"1.0.0"</span>
@@ -441,6 +463,7 @@ node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
   <span class="k">capability</span> step_name {              <span class="c">// one or more</span>
     <span class="k">requires</span>: [a, b]
     <span class="k">output</span>: <span class="t">ResultType</span>
+    <span class="k">skill</span>: <span class="s">"skill-name@1.0.0"</span>         <span class="c">// optional</span>
     <span class="k">model</span> {                            <span class="c">// optional</span>
       <span class="k">needs</span>: [reasoning, fast]
       <span class="k">prefer</span>: <span class="s">"model-id"</span>                <span class="c">// optional</span>
@@ -465,13 +488,14 @@ node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
     </article>
 
     <article id="vs" data-k="prompt skills compare why difference versus vs">
-      <span class="num-eyebrow">13</span>
+      <span class="num-eyebrow">14</span>
       <h2>Dotts vs prompts and Skills</h2>
       <div class="tbl-wrap"><table class="tbl">
         <tr><th></th><th>Prompt</th><th>Skill</th><th>Dott</th></tr>
         <tr><td>Steps and order</td><td>Hoped for</td><td>Described in text</td><td><span class="dot"></span> Enforced</td></tr>
         <tr><td>Checked before it runs</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Compiled with line:column errors</td></tr>
         <tr><td>Model choice</td><td>Whatever you’re using</td><td>Whatever you’re using</td><td><span class="dot"></span> By needs, with fallbacks</td></tr>
+        <tr><td>Uses your Skills</td><td><span class="dot no"></span></td><td>It is one</td><td><span class="dot"></span> Pinned per step, by version</td></tr>
         <tr><td>Limits</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Parallel limit and step budget</td></tr>
         <tr><td>Signed, with run history</td><td><span class="dot no"></span></td><td><span class="dot no"></span></td><td><span class="dot"></span> Every run recorded</td></tr>
       </table></div>
@@ -501,7 +525,7 @@ $$('.call').forEach(c=>{const[a,b]=c.dataset.lines.split('-').map(Number)
 $('#modelTbl').innerHTML='<tr><th>Model</th>'+TRAITS.map(t=>'<th>'+t.replace('_',' ')+'</th>').join('')+'</tr>'+MODELS.map(m=>'<tr><td><b>'+m.name+'</b><br><code>'+m.id+'</code></td>'+TRAITS.map(t=>'<td><span class="dot'+(m.traits.includes(t)?'':' no')+'" role="img" aria-label="'+(m.traits.includes(t)?'yes':'no')+'"></span></td>').join('')+'</tr>').join('')
 
 /* Errors list */
-const ERRS=[['1:5 expected {, got :','A missing brace, colon or keyword, or a field out of order.'],['Invalid version','Use three numbers: <code>"1.0.0"</code>.'],['Invalid capability contract business_strategy','The requires list or output doesn’t match the capability’s contract.'],['Missing earlier dependency market_research','A step runs before something it needs.'],['Parallel limit exceeded','A parallel stage is bigger than max_parallel_tasks.'],['Unknown or repeated task market_reserch','A typo, or the same step twice.'],['Workflow must execute each capability once','A declared step never runs.'],['Expected an unconditional stage','Every stage is if detailed.'],['Unknown or repeated model need in market_research','A trait name is wrong or listed twice.'],['Fallback must differ from prefer in market_research','prefer and fallback are the same.']]
+const ERRS=[['1:5 expected {, got :','A missing brace, colon or keyword, or a field out of order.'],['Invalid version','Use three numbers: <code>"1.0.0"</code>.'],['Invalid capability contract business_strategy','The requires list or output doesn’t match the capability’s contract.'],['Missing earlier dependency market_research','A step runs before something it needs.'],['Parallel limit exceeded','A parallel stage is bigger than max_parallel_tasks.'],['Unknown or repeated task market_reserch','A typo, or the same step twice.'],['Workflow must execute each capability once','A declared step never runs.'],['Expected an unconditional stage','Every stage is if detailed.'],['Unknown or repeated model need in market_research','A trait name is wrong or listed twice.'],['Fallback must differ from prefer in market_research','prefer and fallback are the same.'],['Invalid skill "market-sizing" in market_research','A skill line needs a name and an exact version: <code>"market-sizing@1.0.0"</code>.'],['Unknown skill "market-sizing" in market_research','No <code>skills/market-sizing/SKILL.md</code> in the project. Shown when you check or run the Dott.'],['Skill market-sizing is version 1.1.0, but market_research asks for 1.2.0','Update the skill line, or the Skill’s version.']]
 $('#errList').innerHTML=ERRS.map(([m,s])=>'<details><summary>'+esc(m)+'</summary><div><p>'+s+'</p><p style="margin-top:6px">'+helpFor(m)+'</p></div></details>').join('')
 
 /* ---------- Playground ---------- */
