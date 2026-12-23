@@ -35,6 +35,15 @@
 .toc a.on{color:var(--ink);background:rgba(167,123,255,.12)}
 .toc a.on::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--brand)}
 .toc a[hidden]{display:none}
+/* One marker glides between entries as you read; the per-link highlight is the fallback without it */
+.toc.glide{position:sticky;isolation:isolate}.toc.glide a.on{background:none}.toc.glide a.on::before{display:none}
+.toc .mark{position:absolute;left:0;right:0;top:0;z-index:-1;border-radius:10px;background:rgba(167,123,255,.12);pointer-events:none}
+.toc .mark::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--brand)}
+.readbar{position:fixed;left:0;right:0;top:0;height:2px;z-index:21;background:var(--brand);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
+@supports (animation-timeline:scroll()){.readbar{animation:readbar linear both;animation-timeline:scroll(root)}}
+@keyframes readbar{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.readbar{display:none}}
+html.lenis{height:auto;scroll-behavior:auto}.lenis.lenis-stopped{overflow:clip}
 .nores{display:none;padding:20px;color:var(--mute)}
 .nores.on{display:block}
 
@@ -538,6 +547,8 @@ node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
 <p class="foot">© 2026 Asemdotts · <a href="./">Join the waitlist</a></p>
 
 <script src="assets/dottscript.js"></script>
+<script src="assets/motion.js"></script>
+<script src="assets/lenis.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const still=matchMedia('(prefers-reduced-motion: reduce)')
@@ -614,7 +625,7 @@ function built(){
   return'dott '+name+' {\n  version: "0.1.0"\n  description: "'+desc+'"\n'+capSrc+'\n  workflow plan {\n    input: BusinessBrief\n    execute {\n'+stages.join('\n')+'\n    }\n  }\n'+($('#bMem').checked?'  memory { scope: user_workspace retain: run_count }\n':'')+'  resources { max_parallel_tasks: '+(research.length>1&&par>1?2:1)+' }\n}'
 }
 $('#build').addEventListener('input',built)
-$('#toPlay').onclick=()=>{src.value=built();check();$('#playground').scrollIntoView({behavior:still.matches?'auto':'smooth'});setTimeout(()=>src.focus({preventScroll:true}),600)}
+$('#toPlay').onclick=()=>{src.value=built();check();lenis?lenis.scrollTo('#playground'):$('#playground').scrollIntoView({behavior:still.matches?'auto':'smooth'});setTimeout(()=>src.focus({preventScroll:true}),600)}
 $('#copyBuilt').onclick=async()=>{try{await navigator.clipboard.writeText(built())}catch(_){}$('#copyBuilt').textContent='Copied';setTimeout(()=>$('#copyBuilt').textContent='Copy DottScript',1500)}
 
 /* ---------- Run tabs ---------- */
@@ -627,16 +638,34 @@ const arts=$$('article')
 $('#q').addEventListener('input',e=>{
   const q=e.target.value.trim().toLowerCase();let n=0
   arts.forEach(a=>{const hit=!q||(a.dataset.k+' '+a.textContent).toLowerCase().includes(q);a.hidden=!hit;if(hit)n++;const l=$('.toc a[href="#'+a.id+'"]');if(l)l.hidden=!hit})
-  $('#nores').classList.toggle('on',!n)
+  $('#nores').classList.toggle('on',!n);glide()
 })
 addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();$('#q').focus()}})
+
+/* ---------- Smooth wheel scrolling and the contents marker ---------- */
+document.body.insertAdjacentHTML('beforeend','<div class="readbar" aria-hidden="true"></div>')
+// Wheel and link jumps only: touch, keyboard and the editor scroll natively. Off with reduced motion.
+var lenis=window.Lenis&&!still.matches?new Lenis({lerp:.14,anchors:true,autoRaf:true,allowNestedScroll:true}):null
+const toc=$('#toc'),mark=document.createElement('i');mark.className='mark';mark.setAttribute('aria-hidden','true')
+let markY=null
+function glide(){
+  if(!window.MX)return
+  const on=$('.toc a.on:not([hidden])');if(!on||!on.offsetParent){mark.remove();markY=null;return}
+  if(!mark.isConnected){toc.append(mark);toc.classList.add('glide')}
+  const y=on.offsetTop,at=v=>'translateY('+v+'px)'
+  mark.style.height=on.offsetHeight+'px'
+  if(y===markY)return
+  const from=markY;markY=y;mark.style.transform=at(y)
+  if(from!==null&&!still.matches)mark.animate({transform:[at(from),at(y)]},{duration:280,easing:'cubic-bezier(.77,0,.175,1)'})
+  if(toc.scrollHeight>toc.clientHeight&&(y<toc.scrollTop+20||y+on.offsetHeight>toc.scrollTop+toc.clientHeight-20))toc.scrollTo({top:y-toc.clientHeight/2,behavior:still.matches?'auto':'smooth'})
+}
 
 /* ---------- Reveal and contents highlight ---------- */
 requestAnimationFrame(()=>$$('.hero .reveal').forEach(e=>e.classList.add('in')))
 arts.forEach(a=>{a.classList.add('reveal')})
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'})
 arts.forEach(a=>io.observe(a))
-const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.toc a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-30% 0px -60% 0px'})
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.toc a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));glide()}}),{rootMargin:'-30% 0px -60% 0px'})
 arts.forEach(a=>spy.observe(a))
 
 /* ---------- Hero: dots that connect ---------- */

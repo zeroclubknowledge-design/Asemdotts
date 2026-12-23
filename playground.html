@@ -165,7 +165,7 @@ body{overflow:hidden}
 
 /* ---------- Celebration ---------- */
 #party{position:fixed;inset:0;z-index:50;pointer-events:none}
-.toast{position:fixed;left:50%;bottom:28px;z-index:51;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:99px;
+.toast{width:max-content;max-width:calc(100vw - 32px);position:fixed;left:50%;bottom:28px;z-index:51;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:99px;
   background:rgba(16,13,26,.92);border:1px solid rgba(201,180,255,.4);box-shadow:0 20px 60px -10px rgba(91,46,240,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   transform:translate(-50%,30px) scale(.9);opacity:0;transition:all .6s var(--spring);pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
@@ -175,6 +175,7 @@ body{overflow:hidden}
 
 /* ---------- Phones: one pane at a time ---------- */
 .mnav{display:none}
+.mnav button{transition:color .18s}.mx-on{background-color:transparent!important}
 @media (max-width:1180px){.app{grid-template-columns:300px minmax(0,1fr) 340px}}
 @media (max-width:960px){
   body{overflow:auto}
@@ -264,6 +265,7 @@ body{overflow:hidden}
 <div class="toast" id="toast" role="status"><i>✓</i><span><b id="toastT">Lesson complete</b><small id="toastS">Nice work.</small></span></div>
 
 <script src="assets/dottscript.js"></script>
+<script src="assets/motion.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
 const still=matchMedia('(prefers-reduced-motion: reduce)')
@@ -381,7 +383,7 @@ const KEY='asemdotts.playground.v1'
 let save={done:[],code:{},cur:0}
 try{save={...save,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(_){}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(save))}catch(_){}}
-let L=0,ctx={runs:[]},hintN=0,ast=null,completed=false
+let booted=false,L=0,ctx={runs:[]},hintN=0,ast=null,completed=false
 
 function renderList(){
   const n=save.done.filter(id=>LESSONS.some(l=>l.id===id&&!l.free)).length,total=LESSONS.length-1
@@ -405,6 +407,7 @@ function openLesson(i,keepCode){
   if(!keepCode)setCode(save.code[l.id]??l.starter,true)
   renderList();$('#list').classList.remove('open');$('#course').setAttribute('aria-expanded','false')
   $('#lesson').parentElement.scrollTop=0
+  if(window.MX&&booted)MX.stagger($('#lesson').children,{y:8,max:7,duration:.28});booted=true
   resetOutput()
 }
 function confirmReplace(){const l=LESSONS[L],cur=src.value;return cur===l.starter||cur===l.solution||confirm('Replace your code with the solution?')}
@@ -545,13 +548,11 @@ function celebrate(l){
   $('#toastT').textContent=last?'Course complete!':'Lesson complete';$('#toastS').textContent=last?'You can write DottScript. Try Free play.':l.title+' · '+save.done.length+' of '+(LESSONS.length-1)+' done'
   $('#toast').classList.add('on');setTimeout(()=>$('#toast').classList.remove('on'),3200)
   if(still.matches)return
-  const cv=$('#party'),c=cv.getContext('2d'),d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;c.setTransform(d,0,0,d,0,0)
-  const cols=['#5b2ef0','#a77bff','#ff9ad5','#c9b4ff','#ffe1f3','#7dffb0'],ps=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight-(innerWidth<=960?120:70),vx:(Math.random()-.5)*14,vy:Math.random()*-9-2,r:2+Math.random()*3.5,c:cols[Math.random()*cols.length|0],a:1}))
-  const tick=()=>{c.clearRect(0,0,innerWidth,innerHeight);let live=0
-    for(const p of ps){p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.a-=.008;if(p.a>0&&p.y<innerHeight+20){live++;c.globalAlpha=p.a;c.fillStyle=p.c;c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}}
-    c.globalAlpha=1;if(live)requestAnimationFrame(tick);else c.clearRect(0,0,innerWidth,innerHeight)}
-  tick()
+  // Matter.js loads the first time a lesson is finished, not with the page.
+  loadParty().then(()=>dottParty($('#party'),$('#toast'),last),()=>{})
 }
+let partyJs=null
+function loadParty(){return partyJs||=new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/party.js';s.onload=ok;s.onerror=()=>{partyJs=null;no()};document.head.append(s)})}
 
 /* ---------- Course list and phone tabs ---------- */
 $('#course').onclick=()=>{const o=$('#list').classList.toggle('open');$('#course').setAttribute('aria-expanded',o)}
@@ -559,6 +560,7 @@ $('#lessons').onclick=e=>{const b=e.target.closest('button[data-i]');if(b)openLe
 function showPane(id){$$('.pane').forEach(p=>p.classList.toggle('show',p.id===id));$$('.mnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.pane===id))}
 $$('.mnav button').forEach(b=>b.onclick=()=>{showPane(b.dataset.pane);if(b.dataset.pane==='pCode')paint()})
 addEventListener('resize',paint)
+window.MX?.pills([{group:'.mnav',on:'button[aria-selected=true]'}])
 
 openLesson(Math.min(save.cur||0,LESSONS.length-1))
 </script>

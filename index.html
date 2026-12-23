@@ -472,6 +472,7 @@ h1{transition:font-size .9s var(--ease)}
   <div class="ibar" aria-hidden="true"><i id="sbar"></i></div>
 </div>
 
+<script src="assets/motion.js"></script>
 <script>
 /* ---------- Settings ---------- */
 const CONFIG={
@@ -978,7 +979,10 @@ function passNodes(rec,sg){
   return[...frag.children]
 }
 
+// The finished pass leans toward the pointer like a real card, and settles level when the pointer leaves.
+let untilt=null
 function wirePass(){
+  untilt?.();untilt=window.MX?MX.tilt(card,5):null
   const copy=$('#copy'),inv=$('#invite')
   copy.onclick=async()=>{
     try{await navigator.clipboard.writeText(inv.value)}catch{inv.select();document.execCommand('copy')}
@@ -989,7 +993,7 @@ function wirePass(){
   $('#gift').onclick=openSurprise
   $('#later').onclick=()=>{cancelCountdown();$('#gift').focus({preventScroll:true})}
   $('#again').onclick=()=>{
-    cancelCountdown()
+    cancelCountdown();untilt?.();untilt=null
     if(story)story.out=performance.now()
     state.fTarget=0;html.classList.remove('joined')
     $('#badgeText').innerHTML='<b>Asemdotts</b> · Early access'
