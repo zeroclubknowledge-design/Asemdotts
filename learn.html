@@ -112,8 +112,9 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
 .play{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;margin-top:18px}
 .ed{position:relative;border-radius:16px;overflow:hidden;background:var(--well);box-shadow:var(--sh)}
 .ed-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;font-size:12.5px;color:var(--faint);background:#1b1826}
-.ed-bar select{min-width:0;max-width:150px}
-.ed-bar select,.ed-bar button{height:30px;padding:0 12px;border-radius:99px;font:500 12px var(--body);color:var(--ink);cursor:pointer;background:#2d2740}
+.ed-bar .dd{--dd-button:#2d2740;--dd-hover:#3a3252;min-width:0;max-width:170px}
+.ddm{--dd-menu:#251f36;--text:var(--ink)}
+.ed-bar button{height:30px;padding:0 12px;border-radius:99px;font:500 12px var(--body);color:var(--ink);cursor:pointer;background:#2d2740}
 .ed-bar .sp{flex:1}
 .ed-body{position:relative;height:440px;overflow:auto;background:var(--well)}
 .ed-body pre,.ed-body textarea{margin:0;padding:16px 16px 16px 52px;font:500 13px/1.7 var(--mono);white-space:pre;tab-size:2;min-height:100%;border:0}
@@ -423,7 +424,7 @@ pre.code .ln.hl{background:rgba(167,123,255,.16)}
         <div class="ed">
           <div class="ed-bar"><span>my.dott</span><span class="sp"></span>
             <label class="sr" for="ex">Load an example</label>
-            <select id="ex"><option value="">Examples…</option><option value="research">Business research</option><option value="adaptive">Adaptive (Detailed + memory)</option><option value="models">With model needs</option><option value="broken">Broken, to practise fixing</option></select>
+            <select id="ex"><option value="" hidden>Examples…</option><option value="research">Business research</option><option value="adaptive">Adaptive (Detailed + memory)</option><option value="models">With model needs</option><option value="broken">Broken, to practise fixing</option></select>
             <button type="button" id="edCopy">Copy</button></div>
           <div class="ed-body" id="edBody"><div class="gut" id="gut"></div><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="DottScript editor" aria-describedby="status"></textarea></div>
         </div>
@@ -543,6 +544,7 @@ node src/cli.ts run personal $id "Coffee cart for office parks" --detailed</pre>
 <p class="foot">© 2026 Asemdotts · <a href="./">Join the waitlist</a></p>
 
 <script src="assets/dottscript.js"></script>
+<script src="assets/dropdown.js"></script>
 <script src="assets/motion.js"></script>
 <script src="assets/lenis.js"></script>
 <script>
