@@ -267,6 +267,7 @@ body{overflow:hidden}
 <div class="toast" id="toast" role="status"><i>✓</i><span><b id="toastT">Lesson complete</b><small id="toastS">Nice work.</small></span></div>
 
 <script src="assets/dottscript.js"></script>
+<script src="assets/dropdown.js"></script>
 <script src="assets/motion.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
@@ -403,7 +404,7 @@ function openLesson(i,keepCode){
     '<div class="lesson-actions">'+(l.hints.length?'<button class="btn ghost" type="button" id="hintBtn">Show a hint</button>':'')+(l.solution?'<button class="btn ghost" type="button" id="solBtn">Show solution</button>':'')+
     (i<LESSONS.length-1?'<button class="btn ghost next" type="button" id="nextBtn">Next lesson →</button>':'')+'</div>'
   $('#hintBtn')&&($('#hintBtn').onclick=()=>{if(hintN<l.hints.length){$('#hints').insertAdjacentHTML('beforeend','<p class="hint">'+l.hints[hintN++]+'</p>')}if(hintN>=l.hints.length)$('#hintBtn').disabled=true})
-  $('#solBtn')&&($('#solBtn').onclick=()=>{if(!confirmReplace())return;setCode(l.solution)})
+  $('#solBtn')&&($('#solBtn').onclick=async()=>{if(!await confirmReplace())return;setCode(l.solution)})
   $('#nextBtn')&&($('#nextBtn').onclick=()=>{openLesson(i+1);if(innerWidth<=960)showPane('pLesson')})
   $$('#lesson [data-ex]').forEach(a=>a.onclick=e=>{e.preventDefault();setCode(EX[a.dataset.ex])})
   if(!keepCode)setCode(save.code[l.id]??l.starter,true)
@@ -412,7 +413,7 @@ function openLesson(i,keepCode){
   if(window.MX&&booted)MX.stagger($('#lesson').children,{y:8,max:7,duration:.28});booted=true
   resetOutput()
 }
-function confirmReplace(){const l=LESSONS[L],cur=src.value;return cur===l.starter||cur===l.solution||confirm('Replace your code with the solution?')}
+function confirmReplace(){const l=LESSONS[L],cur=src.value;return cur===l.starter||cur===l.solution||askFirst('Replace your code with the solution?',{yes:'Show solution',no:'Keep mine'})}
 
 /* ---------- Editor ---------- */
 const src=$('#src'),hlEl=$('#hl'),gut=$('#gut')
@@ -454,7 +455,7 @@ src.addEventListener('keydown',e=>{
     if(/^\s{2,}$/.test(line)){e.preventDefault();src.setSelectionRange(src.selectionStart-2,src.selectionStart);ins('}')}}
 })
 $('#ed').addEventListener('click',e=>{if(e.target===$('#ed'))src.focus()})
-$('#reset').onclick=()=>{const l=LESSONS[L];if(src.value!==l.starter&&!confirm('Start this lesson again? Your code for it will be replaced.'))return;setCode(l.starter)}
+$('#reset').onclick=async()=>{const l=LESSONS[L];if(src.value!==l.starter&&!await askFirst('Start this lesson again?\n\nYour code for it will be replaced.',{yes:'Start again',no:'Keep mine'}))return;setCode(l.starter)}
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(src.value)}catch(_){}const b=$('#copy .lbl');b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)}
 const SNIP={cap:'  capability competitor_analysis {\n    requires: [local_catalog]\n    output: CompetitorReport\n  }\n',par:'parallel { market_research competitor_analysis }',then:'then { business_strategy }',if:'if detailed then { business_strategy }',model:'model { needs: [reasoning] }',mem:'memory { scope: user_workspace retain: run_count }'}
 $$('[data-snip]').forEach(b=>b.onclick=()=>{
