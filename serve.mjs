@@ -8,8 +8,10 @@ const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'
 createServer(async(req,res)=>{
   let p=decodeURIComponent(new URL(req.url,'http://x').pathname)
   if(p.endsWith('/'))p+='index.html'
-  const f=normalize(join(root,p))
-  if(!f.startsWith(root.endsWith(sep)?root:root+sep)){res.writeHead(403).end();return}
+  // The installers are too big for this repo. Here they come from the engine's own build folder.
+  const get=/^\/downloads\/(Asemdotts-[\w-]+\.(?:exe|zip))$/.exec(p)
+  const f=get?join(root,'..','engine','dist',get[1]):normalize(join(root,p))
+  if(!get&&!f.startsWith(root.endsWith(sep)?root:root+sep)){res.writeHead(403).end();return}
   try{
     const b=await readFile(f),head={'content-type':types[extname(f)]||'application/octet-stream','cache-control':'no-store','accept-ranges':'bytes'}
     // Byte ranges, so the browser can seek in the intro video like on a real host.

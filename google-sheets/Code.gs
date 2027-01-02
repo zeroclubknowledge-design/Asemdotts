@@ -1,7 +1,7 @@
 /**
  * Asemdotts waitlist -> Google Sheet.
  * Paste this whole file into Extensions > Apps Script of the sheet, then deploy it as a Web app
- * (Execute as: Me, Who has access: Anyone). Put the /exec URL in CONFIG.googleSheet in index.html.
+ * (Execute as: Me, Who has access: Anyone). Put the /exec URL in CONFIG.googleSheet in waitlist.html.
  *
  * Each sign-up adds one row to the "Waitlist" tab: Joined at, Email, Pass code, Invited by.
  * Joining again with the same email (any capitals) adds nothing and still counts as joined.

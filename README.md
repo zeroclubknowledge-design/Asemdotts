@@ -1,6 +1,21 @@
 # Asemdotts waitlist page
 
-One static page: `index.html` plus the `fonts` folder. Sign-ups go to a Supabase table you own.
+The Asemdotts website: static pages with no build step on the host.
+
+- `index.html` is the home page, in the Zero Club layout: what Asemdotts is, the Windows and Mac downloads, and the way to the waitlist.
+  Its look is `assets/home.css`; its motion is `assets/home.js`, built from `../motion-kit/src/home.js` with `node build.mjs`.
+- `waitlist.html` is the waitlist. Old invite links (`/?ref=…`) go there by themselves.
+
+## Downloads
+
+The buttons point to the latest GitHub release of this repo, so the installers never go into the repo itself. A release needs these
+exact file names: `Asemdotts-Setup.exe`, `Asemdotts-Mac-Apple.zip`, `Asemdotts-Mac-Intel.zip`. Build them in `../engine` with
+`npm run installer` and `npm run mac`. In a local preview the buttons use `../engine/dist` instead. Until a release exists, the live
+buttons lead to a page that isn't there, so publish the release first. File sizes are written in `index.html`.
+
+## Waitlist
+
+Sign-ups go to a Google Sheet or a Supabase table you own.
 
 ## Connect it to Supabase (about 5 minutes)
 
@@ -9,7 +24,7 @@ One static page: `index.html` plus the `fonts` folder. Sign-ups go to a Supabase
    It creates the `waitlist` table. Visitors can add a row; they can't read, change or delete any.
 3. Open **Project Settings → API Keys**. Copy the **Project URL** and the **publishable key**
    (`sb_publishable_…`; the legacy **anon** key works too) into the `CONFIG` block at the top of the
-   script in `index.html`:
+   script in `waitlist.html`:
 
    ```js
    supabaseUrl:'https://YOUR-PROJECT.supabase.co',
@@ -32,7 +47,7 @@ Use this instead of Supabase if you'd rather see the list in Google Sheets. Leav
    **Execute as: Me** and **Who has access: Anyone**, then press **Deploy**.
 4. Google asks you to authorize the script: choose your account. If it says *Google hasn't verified this app*,
    click **Advanced → Go to (project name) (unsafe)**. It's your own script; it can only touch this sheet.
-5. Copy the **Web app URL** (it ends in `/exec`) into the `CONFIG` block at the top of the script in `index.html`:
+5. Copy the **Web app URL** (it ends in `/exec`) into the `CONFIG` block at the top of the script in `waitlist.html`:
 
    ```js
    googleSheet:'https://script.google.com/macros/s/…/exec',
@@ -47,7 +62,7 @@ add rows, and read invite counts per pass code (never emails), but nobody can re
 
 **If you change `Code.gs` later**, the page keeps calling the old version until you use **Deploy → Manage
 deployments → (pencil) Edit → Version: New version → Deploy**. That keeps the same URL. A *New deployment* makes
-a new URL, which you'd then have to paste into `index.html` again.
+a new URL, which you'd then have to paste into `waitlist.html` again.
 
 ## Invites dashboard (`invites.html`)
 
@@ -81,9 +96,9 @@ The end of `supabase/waitlist.sql` has queries for the total, the list, and who 
 
 ## Intro video
 
-Every visit, and every reload, opens with `media/asemdotts-intro.mp4` (the 1-minute explainer with its
+Every visit to the waitlist, and every reload, opens with `media/asemdotts-intro.mp4` (the 1-minute explainer with its
 voice-over, re-encoded to 720p, 6 MB), then builds the page fresh from the video's last frame. Nothing is
-remembered between visits. The page tries to start the video with sound. Browsers only allow that once the
+remembered between visits. Arriving from the home page's button (`waitlist.html#join`) goes straight to the form. The page tries to start the video with sound. Browsers only allow that once the
 visitor has clicked something on the site, so on a first visit most of them refuse, and the page shows a
 **Play with sound** screen instead: one click starts it with the voice-over. **Mute**, **Skip intro** and
 Escape work during the video, and **Watch the intro** in the footer plays it again. Set `intro:false` in
@@ -113,7 +128,7 @@ If you get a wave of fake sign-ups, turn on Supabase's rate limits or put the fo
 
 ## Publishing
 
-Upload `index.html`, `fonts/` and `media/` to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages).
+Upload the `.html` files, `assets/`, `fonts/` and `media/` to any static host (Netlify, Vercel, Cloudflare Pages, GitHub Pages).
 `serve.mjs` is only for local previews: `node waitlist/serve.mjs`, then http://127.0.0.1:5180/.
 
 ## Other settings
