@@ -2,9 +2,9 @@
 
 The Asemdotts website: static pages with no build step on the host.
 
-- `index.html` is the home page, in the Zero Club layout: what Asemdotts is, the Windows and Mac downloads, and the way to the waitlist.
+- `index.html` is the home page, in the Spyda landing style (a ring of light, self-playing steps, icons made of lights): what Asemdotts is, the Windows and Mac downloads, and the way to the waitlist.
   Its look is `assets/home.css`; its motion is `assets/home.js`, built from `../motion-kit/src/home.js` with `node build.mjs`.
-- `waitlist.html` is the waitlist. Old invite links (`/?ref=…`) go there by themselves.
+- `waitlist.html` is the waitlist, in the same room as the home page: it shares `assets/home.css` and the ring in `assets/ring.js`. Old invite links (`/?ref=…`) go there by themselves.
 
 ## Downloads
 
@@ -101,7 +101,7 @@ voice-over, re-encoded to 720p, 6 MB), then builds the page fresh from the video
 remembered between visits. Arriving from the home page's button (`waitlist.html#join`) goes straight to the form. The page tries to start the video with sound. Browsers only allow that once the
 visitor has clicked something on the site, so on a first visit most of them refuse, and the page shows a
 **Play with sound** screen instead: one click starts it with the voice-over. **Mute**, **Skip intro** and
-Escape work during the video, and **Watch the intro** in the footer plays it again. Set `intro:false` in
+Escape work during the video, and **Watch the intro** under the form plays it again. Set `intro:false` in
 `CONFIG` to turn it off.
 
 **Before publishing:** the video's music is a MotionElements preview track that isn't licensed. Replace the

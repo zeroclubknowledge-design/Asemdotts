@@ -6,24 +6,24 @@
 <script>
 // Invite links made before the waitlist had its own page still carry the inviter's code.
 if(new URLSearchParams(location.search).has('ref'))location.replace('waitlist.html'+location.search)
+document.documentElement.classList.add('js')
 </script>
 <title>Asemdotts · Intelligence, assembled and owned</title>
 <meta name="description" content="Install what experts already know works, combine it to build what you want, and run it with the AI you already have. Download the Asemdotts Beta for Windows or Mac.">
-<meta name="theme-color" content="#f4f2ef">
+<meta name="theme-color" content="#060509">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Asemdotts Beta · Intelligence, assembled and owned">
 <meta property="og:description" content="Install what experts already know works. Combine it to build what you want. Download the beta for Windows or Mac.">
 <meta property="og:image" content="https://asemdotts.vercel.app/media/intro-poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b2ef0'/%3E%3Cstop offset='.55' stop-color='%23a77bff'/%3E%3Cstop offset='1' stop-color='%23ff9ad5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='19' cy='21' r='11.5' fill='none' stroke='url(%23g)' stroke-width='7'/%3E%3Ccircle cx='32' cy='8' r='4.6' fill='%23a77bff'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/space-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2ef0"/><stop offset=".55" stop-color="#a77bff"/><stop offset="1" stop-color="#ff9ad5"/></linearGradient></defs>
+  <defs><radialGradient id="ball" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffd3ec"/><stop offset=".75" stop-color="#e078bb"/><stop offset="1" stop-color="#8a3f9c"/></radialGradient><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b2ef0"/><stop offset=".55" stop-color="#a77bff"/><stop offset="1" stop-color="#ff9ad5"/></linearGradient></defs>
   <symbol id="i-mark" viewBox="0 0 40 40"><circle cx="19" cy="21" r="11.5" fill="none" stroke="url(#mk)" stroke-width="7"/><circle cx="32" cy="8" r="4.6" fill="#a77bff" stroke="none"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
-    <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" stroke-width="2.6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-get" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
@@ -34,171 +34,104 @@ if(new URLSearchParams(location.search).has('ref'))location.replace('waitlist.ht
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
     <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2.5-13-3 16"/></symbol>
     <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 8 5-2.5 5 2.5-1.5-8"/></symbol>
-    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4 4-4-4 4-4"/></symbol>
-    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4m2 3.3c2 .8 3.2 2.6 3.5 5.5"/></symbol>
-    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17c0-2-3-3.5-3-7a6 6 0 0 1 12 0c0 3.5-3 5-3 7Zm.5 4h5"/></symbol>
-    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></symbol>
   <symbol id="i-win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5.3 10.6 4.2v7.3H3Zm8.5-1.2L21 2.7v8.8h-9.5ZM3 12.5h7.6v7.3L3 18.7Zm8.5 0H21v8.8l-9.5-1.4Z"/></symbol>
   <symbol id="i-mac" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h14a1.5 1.5 0 0 1 1.5 1.5V15h-17V5.5A1.5 1.5 0 0 1 5 4ZM1.5 16.5h21l-.6 1.7A2 2 0 0 1 20 19.5H4a2 2 0 0 1-1.9-1.3Z"/></symbol>
+  <symbol id="i-flat" viewBox="0 0 40 40"><circle cx="19" cy="21" r="11.5" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="32" cy="8" r="4.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6Zm8 0v5h5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top" id="top"><div class="wrap">
-  <a class="brand" href="./" aria-label="Asemdotts home"><svg><use href="#i-mark"/></svg>Asem<b>dotts</b></a>
-  <nav aria-label="Main"><a href="#build">Build</a><a href="#how">How it works</a><a href="#phone">Phone</a><a href="#download">Download</a><a href="learn.html">Learn</a></nav>
-  <div class="acts"><a class="quiet" href="waitlist.html#join">Join the waitlist</a><a class="pill sm" href="#download"><span class="long">Download the beta</span><span class="short">Get it</span></a>
-    <button class="menu" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button></div>
-</div></header>
-<div class="sheet" id="sheet" inert>
-  <section><p>Start</p><a href="#download">Download<small>The beta for Windows and Mac</small></a><a href="waitlist.html#join">Waitlist<small>Get the next version first</small></a></section>
-  <section><p>Explore</p><a href="#how">How it works<small>Install, combine, run</small></a><a href="#phone">Phone<small>Answer from anywhere</small></a></section>
-  <section><p>Practice</p><a href="learn.html">Learn<small>Every part of a Dott, explained</small></a><a href="playground.html">Playground<small>Ten short lessons in your browser</small></a></section>
-</div>
+<header class="top" id="top">
+  <div class="fold open" id="notice"><div><a class="notice" href="#download">The first beta is out for Windows and Mac <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+  <div class="in">
+    <nav class="nav" id="nav" aria-label="Main"><div><button class="nl" type="button" aria-expanded="false" aria-controls="m0">Start<svg aria-hidden="true"><use href="#i-down"/></svg></button><div class="drop window" id="m0"><a href="#download">Download for Windows<small>Windows 10 or 11, 64-bit</small></a><a href="#download">Download for Mac<small>Apple chip or Intel</small></a><a href="waitlist.html#join">Join the waitlist<small>Get the next version first</small></a></div></div><div><button class="nl" type="button" aria-expanded="false" aria-controls="m1">Explore<svg aria-hidden="true"><use href="#i-down"/></svg></button><div class="drop window" id="m1"><a href="#how">How it works<small>Install, combine, run, keep</small></a><a href="#who">Who it’s for<small>Builders, experts, teams, owners</small></a><a href="#tools">Inside the beta<small>Everything in the Studio</small></a><a href="#faq">Questions<small>Before you download</small></a></div></div><div><button class="nl" type="button" aria-expanded="false" aria-controls="m2">Learn<svg aria-hidden="true"><use href="#i-down"/></svg></button><div class="drop window" id="m2"><a href="learn.html">Guide<small>Every part of a Dott, explained</small></a><a href="playground.html">Playground<small>Short lessons in your browser</small></a><a href="invites.html">Your invites<small>See who joined with your link</small></a></div></div><a class="nl" href="#download">Download</a></nav>
+    <a class="brand" href="./" aria-label="Asemdotts home"><svg aria-hidden="true"><use href="#i-mark"/></svg>Asemdotts</a>
+    <div class="acts"><a class="nl" href="playground.html">Playground</a><a class="btn soft sm" href="waitlist.html#join">Join the waitlist</a>
+      <button class="burger" id="menu" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sheet"><svg class="l" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8.5H3M21 15.5H10"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  </div>
+</header>
+<div class="sheet" id="sheet" inert><section><p>Explore</p><a href="#how">How it works<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#who">Who it’s for<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#tools">Inside the beta<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="#faq">Questions<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></section><section><p>Learn</p><a href="learn.html">Guide<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="playground.html">Playground<svg aria-hidden="true"><use href="#i-arrow"/></svg></a><a href="invites.html">Your invites<svg aria-hidden="true"><use href="#i-arrow"/></svg></a></section><div class="pair"><a class="btn soft" href="waitlist.html#join">Join the waitlist</a><a class="btn" href="#download">Download</a></div></div>
 
 <main id="main">
-<section class="hero cream">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="wrap two">
-    <div>
-      <p class="tag" data-open>Asemdotts Beta, first version</p>
-      <h1>Intelligence, assembled and <em>owned</em>.</h1>
-      <p class="lead" data-open>Install what experts already know works. Combine it to build what you want. It runs on your computer, with the AI you already have.</p>
-      <div class="row" data-open><a class="pill" id="heroGet" href="#download"><svg><use href="#i-get"/></svg><span>Download the beta</span></a><a class="pill soft" href="waitlist.html#join">Join the waitlist</a></div>
-      <div class="rail" data-open>
-        <p><span><i></i>Inside a Dott</span><span>Step by step, in order</span></p>
-        <div class="railbox"><div class="railrun" id="rail">
-          <article><b>1</b><span><strong>Read the brief</strong><small>Uses only what you gave it</small></span><em>Checked</em></article>
-          <article><b>2</b><span><strong>Compare rivals</strong><small>Follows an expert’s method</small></span><em>Checked</em></article>
-          <article><b>3</b><span><strong>Write the page</strong><small>In your own folder</small></span><em>You approve</em></article>
-        </div></div>
-      </div>
-      <p class="fine" data-open>Free beta for Windows and Mac. Works with Claude Code, Codex or your own API key.</p>
-    </div>
-    <div class="show" role="img" aria-label="Example: a Dott called LaunchReadiness runs three steps in Asemdotts Studio, then asks before it changes a file.">
-      <div class="float f1"><span class="ic"><svg><use href="#i-chat"/></svg></span><span><strong>Claude Code</strong><small>Connected, on your own plan</small></span></div>
-      <div class="show-main dark">
-        <div class="sh-h"><span class="av"><svg><use href="#i-mark"/></svg></span><span><strong>LaunchReadiness</strong><small>Example Dott, version 2.1.0</small></span><span class="chip">Running</span></div>
-        <p class="sh-p">Should we launch our bakery app in <b>Accra</b> next quarter?</p>
-        <ol>
-          <li data-step="done"><i></i><span>Size the market</span><small>Market research</small></li>
-          <li data-step="done"><i></i><span>Map the competition</span><small>Rival scan</small></li>
-          <li data-step="now"><i></i><span>Write the launch plan</span><small>Strategy</small></li>
-        </ol>
-        <div class="bar"><i data-bar></i></div>
-      </div>
-      <div class="float f2 dark" data-ask><small>Needs your OK</small><strong>Save plan.md?</strong><span class="mini"><i>Not now</i><i>Allow</i></span></div>
-    </div>
+<div class="stage"><div class="pin">
+  <div class="ringbox" aria-hidden="true"><canvas id="ring"></canvas></div>
+  <div aria-hidden="true"><p class="corner tl">Dotts / DottScript / Studio<br>Chat / Phone / Bounty</p><p class="corner tr" id="clock"></p><p class="corner bl">Scroll to enter</p><p class="corner br">Runs on your computer</p></div>
+  <div class="hero">
+    <p class="logo focus"><svg aria-hidden="true"><use href="#i-mark"/></svg>Asemdotts</p>
+    <h1 aria-label="Intelligence, assembled and owned."><span class="focus" style="--w:.25s" aria-hidden="true">Intelligence, assembled</span><span class="tint focus" style="--w:.4s" aria-hidden="true" id="word" data-words='["and owned.","for your website.","for your launch.","for your team.","for your research."]'>and owned.</span></h1>
+    <p class="lead focus" style="--w:.6s">Install what experts already know works. Combine it to build what you want.</p>
+    <div class="row focus" style="--w:.75s"><a class="btn" id="heroGet" href="#download"><svg aria-hidden="true"><use href="#i-get"/></svg><span>Download the beta</span></a><a class="btn soft" href="waitlist.html#join">Join the waitlist</a></div>
   </div>
-  <div class="band"><div class="wrap">
-    <p class="band-h"><span>What you get</span><span>Install. Combine. Run. Own.</span></p>
-    <div class="cells">
-      <article><span class="ic"><svg><use href="#i-stack"/></svg></span><h3>Know-how you install</h3><p>A Dott packages a way of working that already gets results.</p></article>
-      <article><span class="ic"><svg><use href="#i-swap"/></svg></span><h3>Any model you choose</h3><p>Switch the AI behind a step. The steps stay the same.</p></article>
-      <article><span class="ic"><svg><use href="#i-shield"/></svg></span><h3>Checks at every step</h3><p>Work that fails a check is caught before it moves on.</p></article>
-      <article><span class="ic"><svg><use href="#i-phone"/></svg></span><h3>Reachable when away</h3><p>Read, reply and approve from your phone.</p></article>
-    </div>
-  </div></div>
-</section>
+</div></div>
 
-<section id="build" class="white"><div class="wrap two top-al">
-  <div><p class="eye">Start from something</p><h2 data-reveal>Say what you want. See what’s already been worked out.</h2></div>
-  <div>
-    <form class="find" id="find" role="search"><svg><use href="#i-search"/></svg><input id="want" type="search" autocomplete="off" aria-label="What do you want to build?" placeholder="What do you want to build?" data-type='["Plan a launch in a new market","Check a property listing","Write a one-page website","Compare my prices with rivals"]'></form>
-    <div class="pit" id="pit"><a href="playground.html">One-page website</a><a href="playground.html">Launch plan</a><a href="playground.html">Market scan</a><a href="playground.html">Pricing plan</a><a href="playground.html">Rival prices</a><a href="playground.html">Property listing check</a><a href="playground.html">Investor app plan</a><a href="playground.html">Website team</a><a href="playground.html">Page reviewer</a><a href="playground.html">Research brief</a></div>
+<section id="how"><div class="wrap">
+  <div class="mid"><p class="kick" data-reveal>How it works</p><h2 class="title" data-title>What you want, without starting from zero</h2></div>
+  <div class="steps" id="steps">
+    <ol data-reveal><li><span class="dial" aria-hidden="true">1</span><div><button class="pickh" type="button" aria-expanded="false">Install what already works</button><div class="fold"><div><p>Pick a Dott. Someone who knows the job has already decided the steps, the order and what a good result looks like.</p></div></div></div></li><li><span class="dial" aria-hidden="true">2</span><div><button class="pickh" type="button" aria-expanded="false">Combine them into what you want</button><div class="fold"><div><p>Join Dotts together, swap a step, add your own files. You can read every line before it runs.</p></div></div></div></li><li><span class="dial" aria-hidden="true">3</span><div><button class="pickh" type="button" aria-expanded="false">Run it with your own AI</button><div class="fold"><div><p>Claude Code, Codex or your own API key does the work, in your own folder. You see each step as it happens.</p></div></div></div></li><li><span class="dial" aria-hidden="true">4</span><div><button class="pickh" type="button" aria-expanded="false">Check it and keep it</button><div class="fold"><div><p>Nothing is saved until you say so. The result is yours, and so is the way of making it.</p></div></div></div></li></ol>
+    <div class="stepsright" data-reveal><div class="panel theatre" aria-hidden="true"><div class="scene"><div class="window"><div class="sh"><span class="chip">Example Dott</span>Version 2.1</div><div class="face glow rise"><svg aria-hidden="true"><use href="#i-mark"/></svg><span><b>Launch plan</b><small>3 steps, 3 checks</small></span></div><div class="rows"><div class="r" style="--d:0.2s"><svg aria-hidden="true"><use href="#i-search"/></svg>Size the market<em class="">Step 1</em></div><div class="r" style="--d:0.35s"><svg aria-hidden="true"><use href="#i-eye"/></svg>Compare the rivals<em class="">Step 2</em></div><div class="r" style="--d:0.5s"><svg aria-hidden="true"><use href="#i-file"/></svg>Write the plan<em class="">Step 3</em></div></div></div></div><div class="scene"><div class="window"><div class="sh"><span class="chip">Your assembly</span>2 Dotts</div><div class="join"><div class="glow"><svg aria-hidden="true"><use href="#i-mark"/></svg>Launch plan</div><div class="glow"><svg aria-hidden="true"><use href="#i-mark"/></svg>One-page website</div></div><div class="rows"><div class="r" style="--d:0.5s"><svg aria-hidden="true"><use href="#i-file"/></svg>brand-notes.md<em class="">Added</em></div><div class="r" style="--d:0.65s"><svg aria-hidden="true"><use href="#i-code"/></svg>Page style<em class="">Changed by you</em></div><div class="r" style="--d:0.8s"><svg aria-hidden="true"><use href="#i-shield"/></svg>Checks from both<em class="">Kept</em></div></div></div></div><div class="scene"><div class="window"><div class="sh"><span class="chip"><i class="live"></i>Running</span>Claude Code, your plan</div><div class="voice"><i style="height:18%;animation-delay:-0.00s"></i><i style="height:65%;animation-delay:-0.13s"></i><i style="height:89%;animation-delay:-0.26s"></i><i style="height:82%;animation-delay:-0.39s"></i><i style="height:52%;animation-delay:-0.52s"></i><i style="height:20%;animation-delay:-0.65s"></i><i style="height:32%;animation-delay:-0.78s"></i><i style="height:26%;animation-delay:-0.91s"></i><i style="height:27%;animation-delay:-1.04s"></i><i style="height:35%;animation-delay:-0.00s"></i><i style="height:21%;animation-delay:-0.13s"></i><i style="height:46%;animation-delay:-0.26s"></i><i style="height:79%;animation-delay:-0.39s"></i><i style="height:92%;animation-delay:-0.52s"></i><i style="height:72%;animation-delay:-0.65s"></i><i style="height:28%;animation-delay:-0.78s"></i><i style="height:56%;animation-delay:-0.91s"></i><i style="height:85%;animation-delay:-1.04s"></i><i style="height:83%;animation-delay:-0.00s"></i><i style="height:56%;animation-delay:-0.13s"></i><i style="height:25%;animation-delay:-0.26s"></i><i style="height:29%;animation-delay:-0.39s"></i><i style="height:25%;animation-delay:-0.52s"></i><i style="height:28%;animation-delay:-0.65s"></i><i style="height:37%;animation-delay:-0.78s"></i><i style="height:27%;animation-delay:-0.91s"></i><i style="height:40%;animation-delay:-1.04s"></i><i style="height:76%;animation-delay:-0.00s"></i><i style="height:93%;animation-delay:-0.13s"></i><i style="height:79%;animation-delay:-0.26s"></i><i style="height:38%;animation-delay:-0.39s"></i><i style="height:47%;animation-delay:-0.52s"></i><i style="height:80%;animation-delay:-0.65s"></i><i style="height:83%;animation-delay:-0.78s"></i><i style="height:60%;animation-delay:-0.91s"></i><i style="height:29%;animation-delay:-1.04s"></i><i style="height:26%;animation-delay:-0.00s"></i><i style="height:24%;animation-delay:-0.13s"></i><i style="height:28%;animation-delay:-0.26s"></i><i style="height:40%;animation-delay:-0.39s"></i><i style="height:32%;animation-delay:-0.52s"></i><i style="height:34%;animation-delay:-0.65s"></i></div><div class="rows"><div class="r" style="--d:0.2s"><svg aria-hidden="true"><use href="#i-check"/></svg>Size the market<em class="ok">Checked</em></div><div class="r" style="--d:0.4s"><svg aria-hidden="true"><use href="#i-check"/></svg>Compare the rivals<em class="ok">Checked</em></div><div class="r" style="--d:0.6s"><svg aria-hidden="true"><use href="#i-code"/></svg>Write the plan<em class="now">Working</em></div></div></div></div><div class="scene"><div class="window"><div class="sh"><span class="chip">Your result</span>Ready to review</div><div class="page rise"><b>Fresh bread, baked at five.</b><p>Order by eight and collect it warm.</p><div><i>Sourdough</i><i>Rye</i><i>Rolls</i></div></div><div class="rows"><div class="r" style="--d:0.3s"><svg aria-hidden="true"><use href="#i-check"/></svg>Opens on a phone<em class="ok">Passed</em></div><div class="r" style="--d:0.45s"><svg aria-hidden="true"><use href="#i-check"/></svg>Every link works<em class="ok">Passed</em></div></div><div class="ask rise" style="--d:.7s"><span>Save index.html?</span><i class="b" style="font-style:normal">Not now</i><i class="b p" style="font-style:normal">Allow</i></div></div></div></div><p class="kick stepno" aria-hidden="true">Step 0<span id="stepNo">1</span> / 04</p></div>
   </div>
 </div></section>
 
-<section id="how" class="paper"><div class="wrap">
-  <div class="head"><p class="eye">How it works</p><h2 data-reveal>Three moves from “I&nbsp;need&nbsp;this” to “it’s&nbsp;done”.</h2></div>
-  <div class="deck" data-deck>
-    <article><div class="dh"><span class="ic"><svg><use href="#i-get"/></svg></span><span class="no">01</span></div><h3>Install what already works</h3><p>Pick a Dott. Someone who knows the job has already decided the steps, the order and what a good result looks like.</p></article>
-    <article><div class="dh"><span class="ic"><svg><use href="#i-stack"/></svg></span><span class="no">02</span></div><h3>Combine them into what you want</h3><p>Join Dotts together, swap a step, add your own files. You can read every line before it runs.</p></article>
-    <article><div class="dh"><span class="ic"><svg><use href="#i-shield"/></svg></span><span class="no">03</span></div><h3>Run it, check it, keep it</h3><p>Your own AI does the work in your own folder. You see each step, approve what matters, and the result is yours.</p></article>
-  </div>
-</div></section>
+<section class="belt"><p class="kick">Made for the work already on your desk</p><div class="wrap"><div class="run names"><div><span>Launch plans</span><span>One-page websites</span><span>Market scans</span><span>Pricing</span><span>Page reviews</span><span>Research briefs</span><span>Client revisions</span><div style="display:contents" aria-hidden="true"><span>Launch plans</span><span>One-page websites</span><span>Market scans</span><span>Pricing</span><span>Page reviews</span><span>Research briefs</span><span>Client revisions</span></div></div></div></div></section>
 
-<section id="download" class="dl cream"><div class="wrap">
-  <div class="head mid"><p class="eye">Asemdotts Beta</p><h2 data-reveal>Pick your computer.</h2><p class="lead">This is the first version. It’s free and it runs on your own computer.</p></div>
-  <div class="boxes" data-rise>
-    <article class="os" data-os="windows">
-      <div class="dh"><span class="ic big"><svg><use href="#i-win"/></svg></span><span class="yours">Your computer</span></div>
-      <h3>Windows</h3><p>Windows 10 or 11, 64-bit. 26 MB.</p>
-      <div class="pick-gap"></div>
-      <a class="pill wide" data-get="Asemdotts-Setup.exe" href="https://github.com/zeroclubknowledge-design/Asemdotts/releases/latest/download/Asemdotts-Setup.exe" download><svg><use href="#i-get"/></svg><span>Download for Windows</span></a>
-      <ol><li>Open the file you downloaded.</li><li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>.</li><li>Asemdotts opens in your browser.</li></ol>
+<section id="download" class="sec"><div class="wrap">
+  <div class="mid"><p class="kick" data-reveal>Asemdotts Beta, first version</p><h2 class="title" data-title>Pick your computer</h2><p class="lead" data-reveal>It’s free, and it runs on your own computer.</p></div>
+  <div class="boxes">
+    <article class="os panel" data-os="windows" data-reveal>
+      <div class="os-h"><svg aria-hidden="true"><use href="#i-win"/></svg><span class="yours">Your computer</span></div><h3>Windows</h3><p>Windows 10 or 11, 64-bit. 26 MB.</p>
+      <div class="opt"><span>One installer for every Windows PC.</span></div>
+      <a class="btn" data-get="Asemdotts-Setup.exe" href="https://github.com/zeroclubknowledge-design/Asemdotts/releases/latest/download/Asemdotts-Setup.exe" download><svg aria-hidden="true"><use href="#i-get"/></svg>Download for Windows</a>
+      <ol><li><span>Open the file you downloaded.</span></li><li><span>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>.</span></li><li><span>Asemdotts opens in your browser.</span></li></ol>
     </article>
-    <article class="os" data-os="mac">
-      <div class="dh"><span class="ic big"><svg><use href="#i-mac"/></svg></span><span class="yours">Your computer</span></div>
-      <h3>Mac</h3><p>macOS 13.5 or later. <span id="macSize">42 MB</span>. Still being tested.</p>
-      <div class="pick" role="radiogroup" aria-label="Which chip is in your Mac?"><button type="button" role="radio" aria-checked="true" data-chip="Apple">Apple chip</button><button type="button" role="radio" aria-checked="false" data-chip="Intel" tabindex="-1">Intel</button></div>
-      <a class="pill wide" id="macGet" data-get="Asemdotts-Mac-Apple.zip" href="https://github.com/zeroclubknowledge-design/Asemdotts/releases/latest/download/Asemdotts-Mac-Apple.zip" download><svg><use href="#i-get"/></svg><span>Download for Mac</span></a>
-      <ol><li>Open the file, then drag Asemdotts into <b>Applications</b>.</li><li>Open it. If macOS stops it, go to <b>System Settings, Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</li><li>Not sure of your chip? Apple menu, <b>About This Mac</b>. M1 or newer is an Apple chip.</li></ol>
+    <article class="os panel" data-os="mac" data-reveal>
+      <div class="os-h"><svg aria-hidden="true"><use href="#i-mac"/></svg><span class="yours">Your computer</span></div><h3>Mac</h3><p>macOS 13.5 or later. <span id="macSize">42 MB</span>. Still being tested.</p>
+      <div class="opt"><div class="pick" role="radiogroup" aria-label="Which chip is in your Mac?"><button type="button" role="radio" aria-checked="true" data-chip="Apple">Apple chip</button><button type="button" role="radio" aria-checked="false" data-chip="Intel" tabindex="-1">Intel</button></div></div>
+      <a class="btn" id="macGet" data-get="Asemdotts-Mac-Apple.zip" href="https://github.com/zeroclubknowledge-design/Asemdotts/releases/latest/download/Asemdotts-Mac-Apple.zip" download><svg aria-hidden="true"><use href="#i-get"/></svg>Download for Mac</a>
+      <ol><li><span>Open the file, then drag Asemdotts into <b>Applications</b>.</span></li><li><span>Open it. If macOS stops it, go to <b>System Settings, Privacy &amp; Security</b> and choose <b>Open Anyway</b>.</span></li><li><span>Not sure of your chip? Apple menu, <b>About This Mac</b>. M1 or newer is an Apple chip.</span></li></ol>
     </article>
   </div>
-  <div class="next dark" data-rise><div><h3>Get the updated version before anyone else</h3><p>Join the waitlist and we’ll email you when the next version is ready.</p></div><a class="pill light" href="waitlist.html#join">Join the waitlist<svg><use href="#i-arrow"/></svg></a></div>
+  <p class="after mid" data-reveal>Rather wait for the updated version?<a class="more" href="waitlist.html#join">Join the waitlist <i aria-hidden="true">→</i></a></p>
 </div></section>
 
-<section id="phone" class="white"><div class="wrap two">
-  <div class="scene"><div class="ph dark" role="img" aria-label="Example: a phone showing Claude Code asking to run the tests, with Not now and Allow.">
-    <div class="ph-h"><svg><use href="#i-mark"/></svg><span><strong>Bakery website</strong><small>Claude Code, on your computer</small></span></div>
-    <p class="me">Add the opening hours and check nothing broke.</p>
-    <p class="ai">I’ve added them to the page. I’d like to run the tests next.</p>
-    <div class="wish"><small>Wants to run a command</small><code>npm test</code><span class="mini"><i>Not now</i><i>Allow</i></span></div>
-  </div></div>
-  <div><p class="eye">Away from your desk</p><h2 data-reveal>Your computer keeps working. You answer from your phone.</h2>
-    <ul class="ticks" data-rise><li><svg><use href="#i-check"/></svg>Scan a code once to connect your phone.</li><li><svg><use href="#i-check"/></svg>Pick up a Claude Code chat where you left it.</li><li><svg><use href="#i-check"/></svg>Nothing that needs your OK runs until you give it.</li></ul></div>
+<section id="who" class="sec"><div class="wrap">
+  <div class="mid"><p class="kick" data-reveal>Who it’s for</p><h2 class="title" data-title>A place for people who want the result</h2></div>
+  <div class="people" id="people"><div data-reveal><div class="who" data-say="Build my bakery’s website and check it on a phone"><button class="pickh" type="button" aria-expanded="false">Builders</button><div class="fold"><div><p>Start from a method that works, then change the parts that make it yours.</p><a class="more" href="playground.html">Try the playground <i aria-hidden="true">→</i></a></div></div></div><div class="who" data-say="Save how I review a contract as a Dott"><button class="pickh" type="button" aria-expanded="false">Experts</button><div class="fold"><div><p>Turn the way you do a job into a Dott that other people can run.</p><a class="more" href="learn.html">See how a Dott is written <i aria-hidden="true">→</i></a></div></div></div><div class="who" data-say="Review this page the way our team does it"><button class="pickh" type="button" aria-expanded="false">Teams</button><div class="fold"><div><p>Everyone follows the same steps and passes the same checks.</p><a class="more" href="#tools">See what’s in the beta <i aria-hidden="true">→</i></a></div></div></div><div class="who" data-say="Compare my prices with three rivals nearby"><button class="pickh" type="button" aria-expanded="false">Business owners</button><div class="fold"><div><p>Keep how your business works in a form you own, whichever AI you use.</p><a class="more" href="#download">Download the beta <i aria-hidden="true">→</i></a></div></div></div></div>
+    <div class="panel show" data-reveal aria-hidden="true"><div class="glow table"><div class="fan"><div class="dott c2"><svg aria-hidden="true"><use href="#i-mark"/></svg><h3>Market scan</h3><ol><li>Find the facts</li><li>Cite each one</li></ol></div><div class="dott c1"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>One-page website</h3><ol><li>Read the brief</li><li>Write the page</li><li>Check every link</li></ol></div><div class="dott c3"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Page reviewer</h3><ol><li>Open the page</li><li>List the fixes</li></ol></div></div><div class="fan"><div class="dott c3"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Price check</h3><ol><li>Read the quote</li><li>Flag the gaps</li></ol></div><div class="dott c5"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Contract review</h3><ol><li>Read each clause</li><li>Mark the risks</li><li>Suggest wording</li></ol></div><div class="dott c2"><svg aria-hidden="true"><use href="#i-mark"/></svg><h3>Client summary</h3><ol><li>Plain words</li><li>One page</li></ol></div></div><div class="fan"><div class="dott c1"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Brief reader</h3><ol><li>Read it all</li><li>Ask what’s missing</li></ol></div><div class="dott c4"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Website team</h3><ol><li>Plan</li><li>Build</li><li>Review</li></ol></div><div class="dott c2"><svg aria-hidden="true"><use href="#i-mark"/></svg><h3>Test runner</h3><ol><li>Run the tests</li><li>Explain failures</li></ol></div></div><div class="fan"><div class="dott c4"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Weekly report</h3><ol><li>Collect the numbers</li><li>Say what changed</li></ol></div><div class="dott c1"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Pricing plan</h3><ol><li>List the costs</li><li>Compare rivals</li><li>Set the price</li></ol></div><div class="dott c5"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Reply helper</h3><ol><li>Read the message</li><li>Draft the answer</li></ol></div></div></div><div class="sayb"><svg aria-hidden="true"><use href="#i-mark"/></svg><p id="say"></p><span class="send"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span></div></div></div>
 </div></section>
 
-<section id="who" class="cream"><div class="wrap two">
-  <div><p class="eye">Who it’s for</p><h2 data-reveal>For people who want the result, not another blank chat.</h2></div>
-  <div class="handbox"><div class="hand swiper" data-label="Who Asemdotts is for"><div class="swiper-wrapper">
-    <article class="swiper-slide"><div class="dh"><span class="ic"><svg><use href="#i-bulb"/></svg></span><span class="no">01</span></div><h3>For builders</h3><p>Start from a method that works, then change the parts that make it yours.</p></article>
-    <article class="swiper-slide"><div class="dh"><span class="ic"><svg><use href="#i-medal"/></svg></span><span class="no">02</span></div><h3>For experts</h3><p>Turn the way you do a job into a Dott that other people can run.</p></article>
-    <article class="swiper-slide"><div class="dh"><span class="ic"><svg><use href="#i-people"/></svg></span><span class="no">03</span></div><h3>For teams</h3><p>Everyone follows the same steps and passes the same checks.</p></article>
-    <article class="swiper-slide"><div class="dh"><span class="ic"><svg><use href="#i-brief"/></svg></span><span class="no">04</span></div><h3>For business owners</h3><p>Keep how your business works in a form you own, whichever AI you use.</p></article>
-  </div></div><div class="hand-dots"></div></div>
+<section id="tools" class="sec"><div class="wrap">
+  <h2 class="title" data-title>Everything in one Studio</h2>
+  <div class="tools"><div class="lights" aria-hidden="true"><div class="dots"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2.5-13-3 16"/></svg><canvas></canvas></div><div class="dots"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-5 4v-4A2 2 0 0 1 4 14Z"/></svg><canvas></canvas></div><div class="dots"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.6 7 9.5 4.1-1.9 7-5.1 7-9.5V6Zm-3 9 2.2 2.2L15.5 10"/></svg><canvas></canvas></div><div class="dots"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9.5 9 5 9-5M3 17l9 5 9-5"/></svg><canvas></canvas></div><div class="dots"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><canvas></canvas></div><div class="dots"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5.5"/><path d="m8.5 13.5-1.5 8 5-2.5 5 2.5-1.5-8"/></svg><canvas></canvas></div></div><dl class="facts"><div data-reveal><dt>DottScript</dt><dd>A short, readable language that says what happens, in what order, and what counts as done.</dd></div><div data-reveal><dt>Chat with your own AI</dt><dd>Send work to Claude Code or Codex from one place, signed in with your own account.</dd></div><div data-reveal><dt>Checks at every step</dt><dd>Work that fails a check is caught before it moves on.</dd></div><div data-reveal><dt>Any model you choose</dt><dd>Switch the AI behind a step. The steps stay the same.</dd></div><div data-reveal><dt>Phone connection</dt><dd>Read, reply and approve when you’re not at your computer.</dd></div><div data-reveal><dt>Bounty</dt><dd>Post a task with a budget. In the beta it runs on pretend money.</dd></div></dl></div>
 </div></section>
 
-<section id="bounty" class="white"><div class="wrap two">
-  <div><p class="eye">Bounty, in practice mode</p><h2 data-reveal>Post a task. The first person to accept it does it.</h2><p class="lead">Set a budget, choose the files to share, and review the work before it goes into your folder. The beta uses pretend money, so you can try it safely.</p>
-    <div class="tags" data-rise><span>Your budget</span><span>Your deadline</span><span>You approve</span><span>Undo</span></div></div>
-  <div class="purse"><div class="dark purse-m"><div class="sh-h"><small>Example budget</small><svg><use href="#i-medal"/></svg></div><p class="sum"><span>$</span><span data-count="40">40</span></p><p class="sh-p">Make the menu page work on small phones.</p></div>
-    <div class="slip"><span><strong>Work delivered</strong><small>2 files changed</small></span><em>Ready to review</em></div></div>
+<section id="work" class="sec"><div class="wrap"><h2 class="title mid" data-title>Built around the work, not the blank chat</h2><div class="work"><article data-reveal><div class="panel pic" aria-hidden="true"><div class="phone window"><div class="sh"><svg aria-hidden="true"><use href="#i-mark"/></svg>Bakery website</div><p class="bub me">Add the opening hours and check nothing broke.</p><p class="bub">They’re on the page. I’d like to run the tests next.</p><div class="need">Wants to run a command<code>npm test</code><div><span class="b">Not now</span><span class="b p">Allow</span></div></div></div></div><p class="kick">Read / Reply / Approve</p><h3>Your computer works, you answer</h3><p>Scan a code once. Pick up a Claude Code chat where you left it, and approve what matters from your phone.</p><a class="more" href="learn.html">Read the guide <i aria-hidden="true">→</i></a></article><article data-reveal><div class="panel pic" aria-hidden="true"><div class="test window"><div class="sh"><span class="chip">Preview</span>index.html</div><div class="page sweep"><b>Fresh bread, baked at five.</b><p>Order by eight and collect it warm.</p><div><i>Sourdough</i><i>Rye</i><i>Rolls</i></div></div><div class="r"><svg aria-hidden="true"><use href="#i-check"/></svg>Tests<em class="ok">12 passed</em></div></div></div><p class="kick">Run / Preview / Undo</p><h3>See it before you accept it</h3><p>Run your project’s tests and look at the page first. If you change your mind, undo it.</p><a class="more" href="playground.html">Try a lesson <i aria-hidden="true">→</i></a></article><article data-reveal><div class="panel pic" aria-hidden="true"><div class="deal window"><div class="sh"><span class="chip">Bounty</span>Practice money</div><p class="sum">$40</p><p>Make the menu page work on small phones.</p><div class="rows"><div class="r" style="--d:0s"><svg aria-hidden="true"><use href="#i-medal"/></svg>Accepted<em class="">First to say yes</em></div><div class="r" style="--d:0s"><svg aria-hidden="true"><use href="#i-file"/></svg>Delivered<em class="">2 files</em></div><div class="r" style="--d:0s"><svg aria-hidden="true"><use href="#i-eye"/></svg>You review<em class="">Then it’s saved</em></div></div></div></div><p class="kick">Post / Accept / Review</p><h3>Hand a task to someone else</h3><p>Set a budget and choose the files to share. The first person to accept does it, and you review the work.</p><a class="more" href="#download">Download the beta <i aria-hidden="true">→</i></a></article></div></div></section>
+
+<section class="samples"><div class="wrap mid"><p class="kick" data-reveal>Examples</p><h2 class="title" data-title>Start from steps this clear</h2></div><div class="run"><div><div class="dott c1"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>One-page website</h3><ol><li>Read the brief</li><li>Write the page</li><li>Check every link</li></ol></div><div class="dott c2"><svg aria-hidden="true"><use href="#i-mark"/></svg><h3>Launch plan</h3><ol><li>Size the market</li><li>Compare the rivals</li><li>Write the plan</li></ol></div><div class="dott c3"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Property listing check</h3><ol><li>Read the listing</li><li>Look for gaps</li><li>List the questions</li></ol></div><div class="dott c4"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Pricing plan</h3><ol><li>List the costs</li><li>Compare rivals</li><li>Set the price</li></ol></div><div class="dott c5"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Page reviewer</h3><ol><li>Open the page</li><li>Find what’s unclear</li><li>Suggest the fix</li></ol></div><div class="dott c2"><svg aria-hidden="true"><use href="#i-mark"/></svg><h3>Research brief</h3><ol><li>Gather sources</li><li>Cite each fact</li><li>One-page summary</li></ol></div><div class="dott c1"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Website team</h3><ol><li>Plan</li><li>Build</li><li>Review</li></ol></div><div style="display:contents" aria-hidden="true"><div class="dott c1"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>One-page website</h3><ol><li>Read the brief</li><li>Write the page</li><li>Check every link</li></ol></div><div class="dott c2"><svg aria-hidden="true"><use href="#i-mark"/></svg><h3>Launch plan</h3><ol><li>Size the market</li><li>Compare the rivals</li><li>Write the plan</li></ol></div><div class="dott c3"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Property listing check</h3><ol><li>Read the listing</li><li>Look for gaps</li><li>List the questions</li></ol></div><div class="dott c4"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Pricing plan</h3><ol><li>List the costs</li><li>Compare rivals</li><li>Set the price</li></ol></div><div class="dott c5"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Page reviewer</h3><ol><li>Open the page</li><li>Find what’s unclear</li><li>Suggest the fix</li></ol></div><div class="dott c2"><svg aria-hidden="true"><use href="#i-mark"/></svg><h3>Research brief</h3><ol><li>Gather sources</li><li>Cite each fact</li><li>One-page summary</li></ol></div><div class="dott c1"><svg aria-hidden="true"><use href="#i-flat"/></svg><h3>Website team</h3><ol><li>Plan</li><li>Build</li><li>Review</li></ol></div></div></div></div></section>
+
+<section id="next" class="sec"><div class="wrap nextv">
+  <div><p class="kick" data-reveal>The waitlist</p><h2 class="title" data-title>Get the updated version before anyone else</h2><p class="lead" data-reveal>The beta is only the first version. Join the waitlist and the next one comes to you first.</p>
+    <div class="panel" data-reveal><p>What you get</p><b>An early access pass</b><p>With your own code, and a link to invite your team.</p></div>
+    <ol class="trio"><li data-reveal><h3>Join</h3><p>Your email is all we ask for.</p></li><li data-reveal><h3>Keep your pass</h3><p>It’s made the moment you join.</p></li><li data-reveal><h3>Update first</h3><p>We email you when it’s ready.</p></li></ol>
+    <div class="row" data-reveal><a class="btn" href="waitlist.html#join">Join the waitlist</a><a class="btn soft" href="#download">Try the beta today</a></div></div>
+  <div class="orbit" data-reveal aria-hidden="true"><i></i><i></i><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="21" r="11.5" stroke="url(#mk)" stroke-width="7"/><circle cx="32" cy="8" r="4.6" fill="url(#ball)" stroke="none"/></svg></div>
 </div></section>
 
-<section id="tools" class="paper"><div class="wrap">
-  <div class="head"><p class="eye">In the beta</p><h2 data-reveal>Everything in one Studio.</h2><p class="lead">Write, run, chat and review without moving your work between apps.</p></div>
-  <div class="deck" data-deck>
-    <article><div class="dh"><span class="ic"><svg><use href="#i-code"/></svg></span><span class="no">01</span></div><h3>DottScript</h3><p>A short, readable language that says what happens, in what order, and what counts as done.</p></article>
-    <article><div class="dh"><span class="ic"><svg><use href="#i-chat"/></svg></span><span class="no">02</span></div><h3>Chat with your own AI</h3><p>Send work to Claude Code or Codex from one place, signed in with your own account.</p></article>
-    <article><div class="dh"><span class="ic"><svg><use href="#i-shield"/></svg></span><span class="no">03</span></div><h3>Tests and previews</h3><p>Run your project’s tests and see the page before you accept the change.</p></article>
-    <article><div class="dh"><span class="ic"><svg><use href="#i-phone"/></svg></span><span class="no">04</span></div><h3>Phone connection</h3><p>Follow along, reply and approve when you’re not at your computer.</p></article>
-  </div>
+<section class="idea"><div class="frame">
+  <h2 class="title" data-title>What do you want to build today?</h2>
+  <form id="idea"><svg aria-hidden="true"><use href="#i-mark"/></svg><input id="want" type="text" autocomplete="off" maxlength="160" aria-label="What do you want to build?" placeholder="A website for my bakery"><button class="send" type="submit" aria-label="Use this idea"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button></form>
+  <div class="fold got" id="got"><div><div><p role="status" id="gotText"></p><a class="btn" href="#download">Get the beta</a></div></div></div>
+  <div class="pit" id="pit"><button type="button">One-page website</button><button type="button">Launch plan</button><button type="button">Market scan</button><button type="button">Pricing plan</button><button type="button">Rival prices</button><button type="button">Property listing check</button><button type="button">Investor app plan</button><button type="button">Website team</button><button type="button">Page reviewer</button><button type="button">Research brief</button></div>
 </div></section>
 
-<section class="cream"><div class="wrap">
-  <div class="head mid"><p class="eye">Questions</p><h2 data-reveal>Before you download</h2></div>
-  <div class="faq" id="faq">
-    <div><h3><button type="button" aria-expanded="false">What is a Dott?<svg><use href="#i-down"/></svg></button></h3><div><p>A Dott is a way of doing a job, written down so an AI follows it. It names the steps, their order, and the checks each result has to pass.</p></div></div>
-    <div><h3><button type="button" aria-expanded="false">What do I need to run it?<svg><use href="#i-down"/></svg></button></h3><div><p>A Windows PC or a Mac, and one way to reach an AI: Claude Code or Codex signed in on your computer, or your own API key. You can look around first without any of them.</p></div></div>
-    <div><h3><button type="button" aria-expanded="false">Is it free?<svg><use href="#i-down"/></svg></button></h3><div><p>The beta is free. Any AI you use with it is charged to your own plan or key, by the company that runs it.</p></div></div>
-    <div><h3><button type="button" aria-expanded="false">Where do my files go?<svg><use href="#i-down"/></svg></button></h3><div><p>Your projects stay in your folders. When a step uses an AI, what it reads goes to the AI you chose. If you post a Bounty, the files you pick are copied to the person who accepts it.</p></div></div>
-    <div><h3><button type="button" aria-expanded="false">Why does my computer show a warning?<svg><use href="#i-down"/></svg></button></h3><div><p>This first version isn’t signed yet, so Windows and macOS don’t recognise it. Only continue if you downloaded it from this page.</p></div></div>
-    <div><h3><button type="button" aria-expanded="false">How do I get updates?<svg><use href="#i-down"/></svg></button></h3><div><p>Join the waitlist and we’ll email you when a new version is ready. Install it over this one and your saved work stays.</p></div></div>
-  </div>
-</div></section>
+<section id="faq" class="sec"><div class="wrap faq"><h2 class="title" data-title>Everything you’re wondering about Asemdotts</h2><div class="list" data-reveal><div class="q"><h3><button type="button" aria-expanded="false">What is a Dott?<span class="plus" aria-hidden="true"></span></button></h3><div class="fold"><div><p>A Dott is a way of doing a job, written down so an AI follows it. It names the steps, their order, and the checks each result has to pass.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false">What do I need to run it?<span class="plus" aria-hidden="true"></span></button></h3><div class="fold"><div><p>A Windows PC or a Mac, and one way to reach an AI: Claude Code or Codex signed in on your computer, or your own API key. You can look around first without any of them.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false">Is it free?<span class="plus" aria-hidden="true"></span></button></h3><div class="fold"><div><p>The beta is free. Any AI you use with it is charged to your own plan or key, by the company that runs it.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false">Where do my files go?<span class="plus" aria-hidden="true"></span></button></h3><div class="fold"><div><p>Your projects stay in your folders. When a step uses an AI, what it reads goes to the AI you chose. If you post a Bounty, the files you pick are copied to the person who accepts it.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false">Why does my computer show a warning?<span class="plus" aria-hidden="true"></span></button></h3><div class="fold"><div><p>This first version isn’t signed yet, so Windows and macOS don’t recognise it. Only continue if you downloaded it from this page.</p></div></div></div><div class="q"><h3><button type="button" aria-expanded="false">How do I get updates?<span class="plus" aria-hidden="true"></span></button></h3><div class="fold"><div><p>Join the waitlist and we’ll email you when a new version is ready. Install it over this one and your saved work stays.</p></div></div></div></div></div></section>
 
-<section class="white end"><div class="wrap"><div class="final dark"><canvas id="ink" aria-hidden="true"></canvas><div>
-  <svg class="fm" aria-hidden="true"><use href="#i-mark"/></svg><h2>Be first to the next version.</h2><p>Try the beta today. Join the waitlist and the update comes to you before anyone else.</p>
-  <div class="row mid"><a class="pill light" href="waitlist.html#join">Join the waitlist<svg><use href="#i-arrow"/></svg></a><a class="pill ghost" href="#download">Download the beta</a></div>
-</div></div></div></section>
+<section class="end"><div class="halo" data-reveal><svg class="mk" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="21" r="11.5" stroke="url(#mk)" stroke-width="7"/><circle cx="32" cy="8" r="4.6" fill="url(#ball)" stroke="none"/></svg></div><h2 data-title>Stop starting good work from zero</h2><p class="lead" data-reveal>Install what works, make it yours, keep the result.</p>
+  <div class="row" data-reveal><a class="btn" id="endGet" href="#download"><svg aria-hidden="true"><use href="#i-get"/></svg><span>Download the beta</span></a><a class="btn soft" href="waitlist.html#join">Join the waitlist</a></div></section>
 </main>
 
-<footer class="cream"><div class="wrap">
-  <div class="f-h"><a class="brand" href="./"><svg><use href="#i-mark"/></svg>Asem<b>dotts</b></a><p>Intelligence, assembled and owned.</p></div>
-  <div class="f-g"><div><h3>Get it</h3><a href="#download">Windows</a><a href="#download">Mac</a><a href="waitlist.html#join">Waitlist</a></div><div><h3>Explore</h3><a href="#how">How it works</a><a href="#phone">Phone</a><a href="#bounty">Bounty</a></div><div><h3>Learn</h3><a href="learn.html">Guide</a><a href="playground.html">Playground</a></div><div><h3>Share</h3><a href="invites.html">Your invites</a></div></div>
-  <p class="f-e">© 2027 Asemdotts</p>
-</div></footer>
+<footer class="wrap"><div class="foot-g"><div><svg aria-hidden="true"><use href="#i-mark"/></svg><p>Intelligence, assembled and owned.</p></div><div class="cols"><div><h3>Get it</h3><a href="#download">Windows</a><a href="#download">Mac</a><a href="waitlist.html#join">Waitlist</a></div><div><h3>Explore</h3><a href="#how">How it works</a><a href="#who">Who it’s for</a><a href="#tools">Inside the beta</a><a href="#faq">Questions</a></div><div><h3>Learn</h3><a href="learn.html">Guide</a><a href="playground.html">Playground</a></div><div><h3>Share</h3><a href="invites.html">Your invites</a></div></div></div><p class="copy">Asemdotts © 2027</p></footer>
 
 <script>
 const $=(s,o=document)=>o.querySelector(s),$$=(s,o=document)=>[...o.querySelectorAll(s)]
@@ -207,20 +140,26 @@ if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname))for(const a of $$('[data
 
 // Point people at the right box. Phones and tablets get neither, because the app is for computers.
 const ua=navigator.userAgent,os=/Android|iPhone|iPad|Mobile/.test(ua)||/Mac/.test(ua)&&navigator.maxTouchPoints>1?'':/Windows/.test(ua)?'windows':/Mac/.test(ua)?'mac':''
-if(os){$('[data-os='+os+']').classList.add('is');$('#heroGet span').textContent='Download for '+(os==='mac'?'Mac':'Windows')}
+if(os){$('[data-os='+os+']').classList.add('is');for(const s of $$('#heroGet span,#endGet span'))s.textContent='Download for '+(os==='mac'?'Mac':'Windows')}
 const chips=$$('[data-chip]'),chip=c=>{const a=$('#macGet'),old=a.dataset.get,file='Asemdotts-Mac-'+c+'.zip';a.dataset.get=file;a.href=a.href.replace(old,file);$('#macSize').textContent=c==='Apple'?'42 MB':'43 MB';for(const b of chips){const on=b.dataset.chip===c;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1}}
 chips.forEach((b,i)=>{b.onclick=()=>chip(b.dataset.chip);b.onkeydown=e=>{if(/^Arrow/.test(e.key)){e.preventDefault();const n=chips[1-i];chip(n.dataset.chip);n.focus()}}})
 if(os==='mac')navigator.userAgentData?.getHighEntropyValues?.(['architecture']).then(v=>{if(v.architecture==='x86')chip('Intel')}).catch(()=>{})
 
-const top_=$('#top'),sheet=$('#sheet'),menu=$('#menu')
-const bar=()=>top_.classList.toggle('on',scrollY>12);addEventListener('scroll',bar,{passive:true});bar()
-const open=on=>{document.body.classList.toggle('menu-on',on);sheet.inert=!on;menu.setAttribute('aria-expanded',on);menu.setAttribute('aria-label',on?'Close the menu':'Open the menu');document.dispatchEvent(new CustomEvent('menu',{detail:on}))}
-menu.onclick=()=>open(sheet.inert);sheet.onclick=e=>{if(e.target.closest('a'))open(false)};addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.inert){open(false);menu.focus()}});matchMedia('(min-width:961px)').addEventListener('change',()=>open(false))
+/* Header: the notice folds away and the name appears once you move */
+const head=$('#top'),sheet=$('#sheet'),menu=$('#menu'),drops=$$('#nav button'),root=document.documentElement
+const bar=()=>{const on=scrollY>120;head.classList.toggle('on',on);$('#notice').classList.toggle('open',!on&&sheet.inert)};addEventListener('scroll',bar,{passive:true});bar()
+const drop=b=>{for(const o of drops)o.setAttribute('aria-expanded',o===b&&o.getAttribute('aria-expanded')!=='true')}
+for(const b of drops)b.onclick=()=>drop(b)
+addEventListener('pointerdown',e=>{if(!e.target.closest('#nav'))drop()});$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))drop()})
+const open=on=>{root.classList.toggle('menu-on',on);sheet.inert=!on;menu.setAttribute('aria-expanded',on);menu.setAttribute('aria-label',on?'Close the menu':'Open the menu');bar()}
+menu.onclick=()=>open(sheet.inert);sheet.onclick=e=>{if(e.target.closest('a'))open(false)};matchMedia('(min-width:1024px)').addEventListener('change',()=>open(false))
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;const b=drops.find(o=>o.getAttribute('aria-expanded')==='true');drop();b?.focus();if(!sheet.inert){open(false);menu.focus()}})
 
-const rail=$('#rail');for(const a of [...rail.children,...rail.children]){const c=a.cloneNode(true);c.setAttribute('aria-hidden','true');rail.append(c)}
-$('#find').onsubmit=e=>{e.preventDefault();location.href='playground.html'}
-$('#want').oninput=e=>{const w=e.target.value.toLowerCase().split(/\W+/).filter(x=>x.length>2);for(const a of $$('#pit a'))a.classList.toggle('hit',w.some(x=>a.textContent.toLowerCase().includes(x)))}
-for(const b of $$('#faq button'))b.onclick=()=>{const on=b.getAttribute('aria-expanded')==='true';for(const o of $$('#faq button')){const y=o===b&&!on;o.setAttribute('aria-expanded',y);o.closest('#faq>div').classList.toggle('on',y)}}
+/* An idea is copied, ready to paste into the app */
+const want=$('#want');for(const b of $$('#pit button'))b.onclick=()=>{want.value=b.textContent;want.focus({preventScroll:true});$('#got').classList.remove('open')}
+want.oninput=()=>$('#got').classList.remove('open')
+$('#idea').onsubmit=async e=>{e.preventDefault();const v=want.value.trim();if(!v){want.focus();return}let ok=true;try{await navigator.clipboard.writeText(v)}catch{ok=false}$('#gotText').textContent=ok?'Your idea is copied. Paste it into Asemdotts once it’s open.':'Good one. Type it into Asemdotts once it’s open.';$('#got').classList.add('open')}
+for(const b of $$('#faq button'))b.onclick=()=>{const on=b.getAttribute('aria-expanded')==='true';for(const o of $$('#faq button')){const y=o===b&&!on;o.setAttribute('aria-expanded',y);o.closest('.q').classList.toggle('on',y);$('.fold',o.closest('.q')).classList.toggle('open',y)}}
 </script>
 <script src="assets/home.js" defer></script>
 </body>
